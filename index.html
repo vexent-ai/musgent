@@ -693,7 +693,7 @@ function jobCard(x){
   :`<div class="jcv">−$${Math.abs(cost).toFixed(2)}</div>
     <div class="jcb">${costBnb!=null?Math.abs(costBnb).toFixed(5)+' BNB':''}</div>`;
  return `<div class="jobcard">
-  <div class="jt"><div class="jn">Zus Pay ${x.jobNo?`<span>#${x.jobNo}</span>`:''}</div>
+  <div class="jt"><div class="jn">${esc(name)} ${x.jobNo?`<span>#${x.jobNo}</span>`:''}</div>
   <div class="done">${t('jobDone')}</div></div>
   <div class="jm"><div><div class="jl">${t('reward')}</div>
    <div class="jr">+${money(x.reward||0)}</div></div>
