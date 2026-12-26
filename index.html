@@ -1,62 +1,89 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Zus Bot — Agentic Offers</title>
-<meta name="description" content="Zus Bot: complete agentic offers, submit proof, earn USDT.">
+<title>Zus Pay — Agentic Offers</title>
+<meta name="description" content="Zus Pay: complete agentic offers, submit proof, earn USDT.">
 <link rel="icon" href="logo.jpg">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--bg:#1b0f33;--card:#2a1850;--card2:#341d63;--gold:#ffc233;--teal:#2dd4bf;--txt:#fff;--mut:#b9a8e3;--red:#fb7185;--grn:#34d399}
-body{background:linear-gradient(180deg,#241145,#150a2b);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;padding-bottom:86px}
-.wrap{max-width:520px;margin:0 auto;padding:16px}
-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-header img{width:54px;height:54px;border-radius:16px;object-fit:cover;border:2px solid var(--gold)}
-h1{font-size:22px} h1 span{color:var(--gold)} .sub{color:var(--mut);font-size:13px}
-.lang{margin-left:auto;display:flex;gap:4px}
-.lang button{background:var(--card);color:var(--mut);border:1px solid #4c2f8f;border-radius:10px;padding:6px 8px;font-size:12px;cursor:pointer}
-.lang button.on{background:var(--gold);color:#241145;font-weight:700}
-.card{background:var(--card);border:1px solid #452a82;border-radius:18px;padding:16px;margin-bottom:14px}
-.hero{text-align:center;background:radial-gradient(120% 160% at 50% 0%,#4c2a96,#2a1850)}
-.hero img{width:120px;height:120px;border-radius:24px;object-fit:cover;border:3px solid var(--gold)}
-.bal{font-size:38px;font-weight:800;color:var(--gold);margin:6px 0}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.qa{background:var(--card2);border:1px solid #4c2f8f;border-radius:16px;padding:14px 4px;text-align:center;cursor:pointer;font-size:13px}
-.qa b{display:block;font-size:22px;margin-bottom:4px}
-.tabs{display:flex;gap:8px;margin-bottom:12px}
-.tabs button{flex:1;padding:10px;border-radius:12px;border:1px solid #4c2f8f;background:var(--card);color:var(--mut);cursor:pointer;font-weight:600}
-.tabs button.on{background:var(--gold);color:#241145}
-input,textarea,select{width:100%;background:#1d0f3d;color:#fff;border:1px solid #4c2f8f;border-radius:12px;padding:12px;margin:6px 0;font-size:15px}
-.btn{width:100%;background:var(--gold);color:#241145;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px}
-.btn.teal{background:var(--teal)} .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+:root{--bg:#fff;--card:#f6f6f4;--ink:#141414;--mut:#8a8a86;--red:#e8232a;--grn:#16b364;--grnbg:#e2f5e9;--gold:#ffc233;--purple:#7c3aed}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;padding-bottom:92px}
+.wrap{max-width:520px;margin:0 auto;padding:14px 18px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+header img{width:46px;height:46px;border-radius:14px;object-fit:cover;box-shadow:0 2px 10px #0002}
+h1{font-size:21px;font-weight:800;letter-spacing:-.3px}
+.bell{margin-left:auto;width:46px;height:46px;border:0;border-radius:16px;background:var(--card);cursor:pointer;display:grid;place-items:center}
+.bell svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lang{display:flex;background:var(--card);border-radius:99px;padding:4px}
+.lang button{border:0;background:none;color:#555;padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer}
+.lang button.on{background:#141414;color:#fff}
+.hero{text-align:center;padding:34px 10px 26px;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(55% 70% at 50% 45%,#f3d7e8 0%,#e9def7 45%,transparent 75%);opacity:.85;z-index:-1}
+.hero .lbl{color:#777;font-size:15px;font-weight:600}
+.bal{font-size:64px;font-weight:900;letter-spacing:-2px;line-height:1.1}
+.earned{display:inline-block;margin-top:12px;background:#dff3e6;color:#0d8a4d;font-weight:700;font-size:15px;padding:9px 18px;border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 22px}
+.qa{text-align:center;cursor:pointer;font-size:14px;font-weight:600}
+.qa .circ{width:68px;height:68px;margin:0 auto 8px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.qa .circ.red{background:var(--red)}
+.qa svg{width:27px;height:27px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qa .red svg{stroke:#fff}
+.livecard{display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,#d9f2e2,#eaf7ee);border-radius:26px;padding:20px;margin-bottom:14px}
+.ring{width:92px;height:92px;flex:none;border-radius:50%;background:conic-gradient(var(--grn) 0 92%,#cfe9d8 92% 100%);display:grid;place-items:center}
+.ring .in{width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.ring .ic{width:52px;height:52px;border-radius:16px;background:var(--gold);display:grid;place-items:center;font-weight:900;font-size:17px;color:#141414;border:3px solid #141414}
+.livenow{color:#0d8a4d;font-weight:700;font-size:15px}
+.livecard h3{font-size:23px;font-weight:900;letter-spacing:-.3px;margin:2px 0}
+.livecard .sub{color:#6f7a72;font-size:15px}
+.start{margin-left:auto;flex:none;background:var(--grn);color:#fff;border:0;border-radius:18px;padding:14px 18px;font-size:19px;font-weight:800;cursor:pointer;text-align:center;line-height:1.15}
+.start small{display:block;font-size:13px;font-weight:700}
+h2.sec{font-size:21px;font-weight:800;margin:22px 0 12px}
+.emptybox{background:var(--card);border-radius:22px;padding:30px 16px;text-align:center;color:#777;font-size:16px;font-weight:600}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px}
+.card h3{font-size:18px;margin-bottom:6px}
+.tabs{display:flex;gap:8px;margin:10px 0 14px}
+.tabs button{flex:1;padding:12px;border-radius:14px;border:0;background:var(--card);color:#777;cursor:pointer;font-weight:700;font-size:15px}
+.tabs button.on{background:#141414;color:#fff}
+input,textarea,select{width:100%;background:#fff;color:var(--ink);border:1.5px solid #e5e5e0;border-radius:14px;padding:13px;margin:6px 0;font-size:15px;outline:none}
+input:focus,textarea:focus{border-color:var(--purple)}
+.btn{width:100%;background:var(--red);color:#fff;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px}
+.btn.grn{background:var(--grn)} .btn.dark{background:#141414}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid #ddd}
 .btn.sm{width:auto;padding:8px 14px;font-size:13px;margin:0}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #3a2270}
-.row:last-child{border:0}.mut{color:var(--mut);font-size:13px}.gold{color:var(--gold);font-weight:700}
-.pill{font-size:11px;padding:3px 9px;border-radius:99px;background:#134e4a;color:var(--teal);font-weight:700}
-.pill.end{background:#4c1d2f;color:var(--red)} .pill.pend{background:#57400a;color:var(--gold)}
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(24,12,51,.97);border-top:1px solid #452a82;display:flex;z-index:9}
-nav button{flex:1;background:none;border:0;color:var(--mut);padding:10px 2px 14px;font-size:11px;cursor:pointer}
-nav button b{display:block;font-size:20px} nav button.on{color:var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #e8e8e3}
+.row:last-child{border:0}.mut{color:var(--mut);font-size:13px}.gold{color:#b8860b;font-weight:800}
+.pill{font-size:11px;padding:4px 10px;border-radius:99px;background:#dff3e6;color:#0d8a4d;font-weight:800;white-space:nowrap}
+.pill.end{background:#fde3e4;color:var(--red)} .pill.pend{background:#fff3d6;color:#b8860b}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;z-index:9;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:#999;padding:9px 2px 12px;font-size:12px;font-weight:600;cursor:pointer}
+nav button .nic{width:52px;height:34px;margin:0 auto 3px;border-radius:99px;display:grid;place-items:center}
+nav button svg{width:23px;height:23px;stroke:#999;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--ink)}
+nav button.on .nic{background:var(--red)} nav button.on svg{stroke:#fff}
 .page{display:none}.page.on{display:block}
-.empty{text-align:center;color:var(--mut);padding:28px 10px}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#000c;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;display:none;z-index:20;max-width:90vw;text-align:center}
-a{color:var(--teal)} .mono{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all}
+.empty{text-align:center;color:var(--mut);padding:26px 10px;font-weight:600}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:#141414;color:#fff;padding:11px 20px;border-radius:99px;font-size:14px;display:none;z-index:20;max-width:90vw;text-align:center}
+a{color:var(--purple);word-break:break-all} .mono{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all}
+.bbal{font-size:44px;font-weight:900;letter-spacing:-1.5px;text-align:center;padding:14px 0 4px}
 </style></head><body><div class="wrap">
-<header><img src="logo.jpg" alt="Zus Bot"><div><h1>ZUS <span>BOT</span></h1><div class="sub" id="tagline"></div></div>
-<div class="lang"><button data-l="en">EN</button><button data-l="bn">বাংলা</button><button data-l="zh">中文</button></div></header>
+<header><img src="logo.jpg" alt="Zus Pay"><h1>Zus Pay</h1>
+<button class="bell" onclick="toast(t('noNotif'))" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></button>
+<div class="lang"><button data-l="bn">বাং</button><button data-l="en">EN</button></div></header>
 
 <section class="page" id="p-home">
- <div class="card hero"><img src="logo.jpg" alt="Zus Earning">
-  <div class="mut" data-i="botBalance"></div><div class="bal" id="hBal">0 USDT</div>
-  <div class="mut" id="hUser"></div></div>
+ <div class="hero"><div class="lbl" data-i="botBalance"></div>
+  <div class="bal" id="hBal">$0.00</div>
+  <div><span class="earned" id="hEarned"></span></div></div>
  <div class="grid">
-  <div class="qa" onclick="go('balance')"><b>💸</b><span data-i="withdraw"></span></div>
-  <div class="qa" onclick="go('balance')"><b>🔁</b><span data-i="transfer"></span></div>
-  <div class="qa" onclick="go('balance')"><b>🧾</b><span data-i="history"></span></div>
-  <div class="qa" onclick="go('agent')"><b>🤖</b><span data-i="connect"></span></div>
+  <div class="qa" onclick="go('balance')"><div class="circ red"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div><span data-i="withdraw"></span></div>
+  <div class="qa" onclick="go('balance')"><div class="circ"><svg viewBox="0 0 24 24"><path d="M7 4v13M7 17l-3-3M7 17l3-3M17 20V7M17 7l-3 3M17 7l3 3"/></svg></div><span data-i="transfer"></span></div>
+  <div class="qa" onclick="go('balance')"><div class="circ"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></div><span data-i="history"></span></div>
+  <div class="qa" onclick="go('agent')"><div class="circ"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="9" cy="10" r=".5" fill="currentColor"/><circle cx="15" cy="10" r=".5" fill="currentColor"/><path d="M9 15c1 1.2 5 1.2 6 0"/></svg></div><span data-i="connect"></span></div>
  </div>
- <div class="card" style="margin-top:14px"><h3 data-i="liveOffers"></h3><div id="hOffers"></div>
- <button class="btn" onclick="go('offers')" data-i="viewOffers"></button></div>
+ <div id="hOffers"></div>
+ <h2 class="sec" data-i="recentTasks"></h2>
+ <div id="hTasks"></div>
 </section>
 
 <section class="page" id="p-offers">
@@ -68,26 +95,27 @@ a{color:var(--teal)} .mono{font-family:ui-monospace,monospace;font-size:12px;wor
 <section class="page" id="p-agent">
  <div class="card"><h3 data-i="agentId"></h3><p class="mut" data-i="agentHint"></p>
  <input id="wHandle" placeholder="name.ai"><input id="wAddr" placeholder="0x… (BSC address)">
- <button class="btn teal" onclick="addWallet()" data-i="connect"></button>
+ <button class="btn grn" onclick="addWallet()" data-i="connect"></button>
  <div class="mut" id="wCount" style="margin-top:8px"></div><div id="walletList"></div></div>
 </section>
 
 <section class="page" id="p-balance">
- <div class="card hero"><div class="mut" data-i="botBalance"></div><div class="bal" id="bBal">0 USDT</div></div>
+ <div class="card"><div class="lbl mut" style="text-align:center;font-weight:600" data-i="botBalance"></div><div class="bbal" id="bBal">$0.00</div>
+ <div style="text-align:center"><span class="earned" id="bEarned"></span></div></div>
  <div class="card"><h3 data-i="withdraw"></h3><p class="mut" data-i="withdrawHint"></p>
  <input id="wdAmt" type="number" min="0" step="0.01" placeholder="USDT">
  <input id="wdAddr" placeholder="0x… payout address">
  <button class="btn" onclick="withdraw()" data-i="requestWithdraw"></button></div>
  <div class="card"><h3 data-i="transfer"></h3>
  <input id="trTo" placeholder="@username / user id"><input id="trAmt" type="number" min="0" step="0.01" placeholder="USDT">
- <button class="btn teal" onclick="transfer()" data-i="transfer"></button></div>
+ <button class="btn grn" onclick="transfer()" data-i="transfer"></button></div>
  <div class="card"><h3 data-i="history"></h3><div id="histList"></div></div>
 </section>
 
 <section class="page" id="p-profile">
  <div class="card"><h3 data-i="profile"></h3><div id="profInfo"></div>
  <label class="mut" data-i="payoutWallet"></label><input id="payout" placeholder="0x…">
- <button class="btn" onclick="savePayout()" data-i="save"></button></div>
+ <button class="btn dark" onclick="savePayout()" data-i="save"></button></div>
  <div class="card"><h3>🏆 <span data-i="leaderboard"></span></h3><div id="lbList"></div></div>
  <div class="card"><h3 data-i="owner"></h3><div id="ownerBox"></div></div>
 </section>
@@ -95,36 +123,53 @@ a{color:var(--teal)} .mono{font-family:ui-monospace,monospace;font-size:12px;wor
 <nav id="nav"></nav><div id="toast"></div>
 <script>
 const I={
-en:{tag:"Agentic offers • Earn USDT",botBalance:"Bot Balance",withdraw:"Withdraw",transfer:"Transfer",history:"History",connect:"Connect",liveOffers:"Live Offers",viewOffers:"View Offers",live:"Live",ended:"Ended",agentId:"Agent ID Wallets",agentHint:"Connect up to 20 Agent ID wallets. Offers are minted from these wallets.",balance:"Balance",offers:"Offers",home:"Home",profile:"Profile",withdrawHint:"Payouts are processed manually by the owner.",requestWithdraw:"Request Withdraw",payoutWallet:"Payout Wallet (BSC)",save:"Save",leaderboard:"Leaderboard",owner:"Owner Panel",noOffers:"No offers yet. New offers coming soon!",reward:"Reward",submitProof:"Submit Proof",txHash:"Mint tx hash (0x…)",ended2:"Ended",pending:"Pending",approved:"Approved",rejected:"Rejected",paid:"Paid",saved:"Saved ✓",badAddr:"Invalid BSC address",badHandle:"Handle must end with .ai",maxW:"Max 20 wallets",dup:"Already added",noBal:"Insufficient balance",reqSent:"Withdraw requested ✓",trSent:"Transfer recorded ✓",proofSent:"Proof submitted ✓ Owner will review.",addOffer:"Add Offer",title:"Offer title",desc:"Description / mint instructions",link:"Offer link (https://…)",endOffer:"End",approve:"Approve",reject:"Reject",markPaid:"Mark Paid",unlock:"Unlock",setPin:"Set owner PIN",pin:"Owner PIN",wrongPin:"Wrong PIN",tasks:"Submitted Proofs",withdrawals:"Withdraw Requests",none:"None yet",remove:"Remove",guest:"Guest"},
-bn:{tag:"Agentic offer • USDT earn koro",botBalance:"Bot Balance",withdraw:"Withdraw",transfer:"Transfer",history:"History",connect:"Connect",liveOffers:"Live Offer",viewOffers:"Offer Dekho",live:"Live",ended:"Ended",agentId:"Agent ID Wallet",agentHint:"20 ta porjonto Agent ID wallet connect koro. Offer egula thekei mint hobe.",balance:"Balance",offers:"Offers",home:"Home",profile:"Profile",withdrawHint:"Payout owner manually pathabe.",requestWithdraw:"Withdraw Request",payoutWallet:"Payout Wallet (BSC)",save:"Save",leaderboard:"Leaderboard",owner:"Owner Panel",noOffers:"Ekhono offer nai. Shighroi asche!",reward:"Reward",submitProof:"Proof Submit",txHash:"Mint tx hash (0x…)",ended2:"Ended",pending:"Pending",approved:"Approved",rejected:"Rejected",paid:"Paid",saved:"Save hoyeche ✓",badAddr:"BSC address thik na",badHandle:"Handle .ai diye shesh hote hobe",maxW:"Max 20 wallet",dup:"Agei add kora ache",noBal:"Balance kom",reqSent:"Withdraw request geche ✓",trSent:"Transfer record hoyeche ✓",proofSent:"Proof submit hoyeche ✓ Owner check korbe.",addOffer:"Offer Add",title:"Offer title",desc:"Description / mint instruction",link:"Offer link (https://…)",endOffer:"End",approve:"Approve",reject:"Reject",markPaid:"Mark Paid",unlock:"Unlock",setPin:"Owner PIN set koro",pin:"Owner PIN",wrongPin:"PIN bhul",tasks:"Submit Kora Proof",withdrawals:"Withdraw Request",none:"Ekhono nai",remove:"Remove",guest:"Guest"},
-zh:{tag:"智能任务 • 赚取 USDT",botBalance:"机器人余额",withdraw:"提现",transfer:"转账",history:"记录",connect:"连接",liveOffers:"进行中的任务",viewOffers:"查看任务",live:"进行中",ended:"已结束",agentId:"Agent ID 钱包",agentHint:"最多连接 20 个 Agent ID 钱包，通过这些钱包完成任务。",balance:"余额",offers:"任务",home:"首页",profile:"我的",withdrawHint:"提现由管理员手动处理。",requestWithdraw:"申请提现",payoutWallet:"收款钱包 (BSC)",save:"保存",leaderboard:"排行榜",owner:"管理员面板",noOffers:"暂无任务，敬请期待！",reward:"奖励",submitProof:"提交证明",txHash:"Mint 交易哈希 (0x…)",ended2:"已结束",pending:"待审核",approved:"已通过",rejected:"已拒绝",paid:"已付款",saved:"已保存 ✓",badAddr:"BSC 地址无效",badHandle:"名称必须以 .ai 结尾",maxW:"最多 20 个钱包",dup:"已添加",noBal:"余额不足",reqSent:"提现申请已提交 ✓",trSent:"转账已记录 ✓",proofSent:"证明已提交 ✓ 等待审核。",addOffer:"添加任务",title:"任务标题",desc:"说明 / Mint 步骤",link:"任务链接 (https://…)",endOffer:"结束",approve:"通过",reject:"拒绝",markPaid:"标记已付",unlock:"解锁",setPin:"设置管理员 PIN",pin:"管理员 PIN",wrongPin:"PIN 错误",tasks:"已提交证明",withdrawals:"提现申请",none:"暂无",remove:"删除",guest:"访客"}};
+en:{botBalance:"Bot balance",earnedTotal:"earned in total",withdraw:"Withdraw",transfer:"Transfer",history:"History",connect:"Connect",liveNow:"Live now",start:"Start ›",recentTasks:"Recent tasks",finishedHere:"Your finished tasks will show here",noNotif:"No new notifications",live:"Live",ended:"Ended",agentId:"Agent ID Wallets",navAgent:"Agent ID",agentHint:"Connect up to 20 Agent ID wallets. Offers are minted from these wallets.",balance:"Balance",offers:"Offers",home:"Home",profile:"Profile",withdrawHint:"Payouts are processed manually by the owner.",requestWithdraw:"Request Withdraw",payoutWallet:"Payout Wallet (BSC)",save:"Save",leaderboard:"Leaderboard",owner:"Owner Panel",noOffers:"No offers yet. New offers coming soon!",reward:"Reward",submitProof:"Submit Proof",txHash:"Mint tx hash (0x…)",ended2:"Ended",pending:"Pending",approved:"Approved",rejected:"Rejected",paid:"Paid",saved:"Saved ✓",badAddr:"Invalid BSC address",badHandle:"Handle must end with .ai",maxW:"Max 20 wallets",dup:"Already added",noBal:"Insufficient balance",reqSent:"Withdraw requested ✓",trSent:"Transfer recorded ✓",proofSent:"Proof submitted ✓ Owner will review.",addOffer:"Add Offer",title:"Offer title",desc:"Description / mint instructions",link:"Offer link (https://…)",endOffer:"End",approve:"Approve",reject:"Reject",markPaid:"Mark Paid",unlock:"Unlock",setPin:"Set owner PIN",pin:"Owner PIN",wrongPin:"Wrong PIN",tasks:"Submitted Proofs",withdrawals:"Withdraw Requests",none:"None yet",remove:"Remove",guest:"Guest"},
+bn:{botBalance:"Bot balance",earnedTotal:"mot earn korecho",withdraw:"Withdraw",transfer:"Transfer",history:"History",connect:"Connect",liveNow:"Live ache",start:"Start ›",recentTasks:"Recent tasks",finishedHere:"Shesh kora task gula ekhane dekhabe",noNotif:"Notun notification nai",live:"Live",ended:"Ended",agentId:"Agent ID Wallet",navAgent:"Agent ID",agentHint:"20 ta porjonto Agent ID wallet connect koro. Offer egula thekei mint hobe.",balance:"Balance",offers:"Offers",home:"Home",profile:"Profile",withdrawHint:"Payout owner manually pathabe.",requestWithdraw:"Withdraw Request",payoutWallet:"Payout Wallet (BSC)",save:"Save",leaderboard:"Leaderboard",owner:"Owner Panel",noOffers:"Ekhono offer nai. Shighroi asche!",reward:"Reward",submitProof:"Proof Submit",txHash:"Mint tx hash (0x…)",ended2:"Ended",pending:"Pending",approved:"Approved",rejected:"Rejected",paid:"Paid",saved:"Save hoyeche ✓",badAddr:"BSC address thik na",badHandle:"Handle .ai diye shesh hote hobe",maxW:"Max 20 wallet",dup:"Agei add kora ache",noBal:"Balance kom",reqSent:"Withdraw request geche ✓",trSent:"Transfer record hoyeche ✓",proofSent:"Proof submit hoyeche ✓ Owner check korbe.",addOffer:"Offer Add",title:"Offer title",desc:"Description / mint instruction",link:"Offer link (https://…)",endOffer:"End",approve:"Approve",reject:"Reject",markPaid:"Mark Paid",unlock:"Unlock",setPin:"Owner PIN set koro",pin:"Owner PIN",wrongPin:"PIN bhul",tasks:"Submit Kora Proof",withdrawals:"Withdraw Request",none:"Ekhono nai",remove:"Remove",guest:"Guest"}};
 const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand();}
 const tgUser=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||null;
 let S; try{S=JSON.parse(localStorage.getItem('zus_v1'))}catch(e){}
 if(!S)S={lang:'en',balance:0,offers:[],tasks:[],wallets:[],payout:'',history:[],withdrawals:[],earned:0,pinHash:''};
+if(!I[S.lang])S.lang='en';
 const save=()=>localStorage.setItem('zus_v1',JSON.stringify(S));
 const t=k=>(I[S.lang]||I.en)[k]||k;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>(+n||0).toFixed(2).replace(/\.?0+$/,'')||'0';
+const money=n=>'$'+(+n||0).toFixed(2);
 const isAddr=a=>/^0x[0-9a-fA-F]{40}$/.test((a||'').trim());
 let page='home',oTab='live',owner=false;
 function toast(m){const e=document.getElementById('toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
 function hist(type,amt,note){S.history.unshift({type,amt,note,at:Date.now()})}
-function go(p){page=p;render()}
+function go(p){page=p;render();window.scrollTo(0,0)}
 function offerTab(x){oTab=x;render()}
-const NAV=[['home','🏠'],['offers','🎯'],['agent','🤖'],['balance','💰'],['profile','👤']];
+const IC={
+home:'<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
+offers:'<svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>',
+agent:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="9" cy="10" r=".5" fill="currentColor"/><circle cx="15" cy="10" r=".5" fill="currentColor"/><path d="M9 15c1 1.2 5 1.2 6 0"/></svg>',
+balance:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>',
+profile:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>'};
+const NAV=[['home','home'],['offers','offers'],['agent','navAgent'],['balance','balance'],['profile','profile']];
+function initials(s){return esc(String(s||'ZP').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'ZP')}
 function render(){
  document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));
  document.getElementById('p-'+page).classList.add('on');
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
- document.getElementById('tagline').textContent=t('tag');
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
- document.getElementById('nav').innerHTML=NAV.map(([p,ic])=>`<button class="${page===p?'on':''}" onclick="go('${p}')"><b>${ic}</b>${t(p==='agent'?'agentId':p)}</button>`).join('');
- const bal=fmt(S.balance)+' USDT';
+ document.getElementById('nav').innerHTML=NAV.map(([p,k])=>`<button class="${page===p?'on':''}" onclick="go('${p}')"><span class="nic">${IC[p]}</span>${t(k)}</button>`).join('');
+ const bal=money(S.balance),earn='↑ '+money(S.earned||0)+' '+t('earnedTotal');
  document.getElementById('hBal').textContent=bal;document.getElementById('bBal').textContent=bal;
- document.getElementById('hUser').textContent=tgUser?('@'+(tgUser.username||tgUser.first_name||tgUser.id)):t('guest');
+ document.getElementById('hEarned').textContent=earn;document.getElementById('bEarned').textContent=earn;
  const live=S.offers.filter(o=>o.live),ended=S.offers.filter(o=>!o.live);
- document.getElementById('hOffers').innerHTML=live.length?live.slice(0,3).map(offerRow).join(''):`<div class="empty">${t('noOffers')}</div>`;
+ document.getElementById('hOffers').innerHTML=live.length?live.map(o=>`
+  <div class="livecard"><div class="ring"><div class="in"><div class="ic">${initials(o.title)}</div></div></div>
+  <div><div class="livenow">● ${t('liveNow')}</div><h3>${esc(o.title)}</h3>
+  <div class="sub">${t('reward')} ${money(o.reward)}</div></div>
+  <button class="start" onclick="go('offers')">${money(o.reward)}<small>${t('start')}</small></button></div>`).join('')
+  :`<div class="emptybox">${t('noOffers')}</div>`;
+ document.getElementById('hTasks').innerHTML=S.tasks.length?`<div class="card">${S.tasks.slice(0,5).map(x=>{
+   const o=S.offers.find(o=>o.id===x.offerId);
+   return `<div class="row"><div><b>${esc(o?o.title:'Offer')}</b><div class="mono mut">${esc(x.tx.slice(0,18))}…</div></div>
+   <span class="pill ${x.status==='pending'?'pend':x.status==='rejected'?'end':''}">${t(x.status)}</span></div>`}).join('')}</div>`
+  :`<div class="emptybox">${t('finishedHere')}</div>`;
  document.getElementById('tLive').classList.toggle('on',oTab==='live');
  document.getElementById('tEnded').classList.toggle('on',oTab==='ended');
  const list=oTab==='live'?live:ended;
@@ -138,14 +183,13 @@ function render(){
  document.getElementById('lbList').innerHTML=`<div class="row"><span>🥇 ${esc(me.name)}</span><b class="gold">${fmt(me.earned)} USDT</b></div>`;
  renderOwner(); save();
 }
-function offerRow(o){return `<div class="row"><div><b>${esc(o.title)}</b><div class="mut">${t('reward')}: ${fmt(o.reward)} USDT</div></div><span class="pill">${t('live')}</span></div>`}
 function offerCard(o){
  const my=S.tasks.filter(x=>x.offerId===o.id);
  return `<div class="card"><div class="row" style="border:0;padding-top:0"><b>${esc(o.title)}</b><span class="pill ${o.live?'':'end'}">${o.live?t('live'):t('ended2')}</span></div>
- <p class="mut">${esc(o.desc||'')}</p><p style="margin:8px 0">${t('reward')}: <span class="gold">${fmt(o.reward)} USDT</span></p>
+ <p class="mut">${esc(o.desc||'')}</p><p style="margin:8px 0">${t('reward')}: <span class="gold">${money(o.reward)}</span></p>
  ${o.link?`<p><a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.link)}</a></p>`:''}
  ${my.map(x=>`<div class="row"><span class="mono">${esc(x.tx.slice(0,18))}…</span><span class="pill ${x.status==='pending'?'pend':x.status==='rejected'?'end':''}">${t(x.status)}</span></div>`).join('')}
- ${o.live?`<input id="tx-${o.id}" placeholder="${t('txHash')}"><button class="btn" onclick="submitProof('${o.id}')">${t('submitProof')}</button>`:''}</div>`;
+ ${o.live?`<input id="tx-${o.id}" placeholder="${t('txHash')}"><button class="btn grn" onclick="submitProof('${o.id}')">${t('submitProof')}</button>`:''}</div>`;
 }
 function submitProof(id){
  const tx=document.getElementById('tx-'+id).value.trim();
@@ -186,13 +230,13 @@ function renderOwner(){
   <button class="btn ghost" onclick="unlock()">${S.pinHash?t('unlock'):t('setPin')}</button>`;return}
  b.innerHTML=`<input id="oTitle" placeholder="${t('title')}"><textarea id="oDesc" placeholder="${t('desc')}"></textarea>
  <input id="oLink" placeholder="${t('link')}"><input id="oReward" type="number" step="0.01" placeholder="${t('reward')} USDT">
- <button class="btn" onclick="addOffer()">${t('addOffer')}</button>
+ <button class="btn dark" onclick="addOffer()">${t('addOffer')}</button>
  <h4 style="margin:16px 0 4px">${t('offers')}</h4>
  ${S.offers.length?S.offers.map(o=>`<div class="row"><span>${esc(o.title)} • ${fmt(o.reward)} USDT</span>${o.live?`<button class="btn sm ghost" onclick="endOffer('${o.id}')">${t('endOffer')}</button>`:`<span class="pill end">${t('ended2')}</span>`}</div>`).join(''):`<div class="empty">${t('none')}</div>`}
  <h4 style="margin:16px 0 4px">${t('tasks')}</h4>
- ${S.tasks.length?S.tasks.map(x=>{const o=S.offers.find(o=>o.id===x.offerId);return `<div class="row"><div>${esc(o?o.title:'?')} • ${esc(x.user)}<div class="mono mut">${esc(x.tx)}</div></div>${x.status==='pending'?`<span><button class="btn sm" onclick="review('${x.id}',1)">${t('approve')}</button> <button class="btn sm ghost" onclick="review('${x.id}',0)">${t('reject')}</button></span>`:`<span class="pill">${t(x.status)}</span>`}</div>`}).join(''):`<div class="empty">${t('none')}</div>`}
+ ${S.tasks.length?S.tasks.map(x=>{const o=S.offers.find(o=>o.id===x.offerId);return `<div class="row"><div>${esc(o?o.title:'?')} • ${esc(x.user)}<div class="mono mut">${esc(x.tx)}</div></div>${x.status==='pending'?`<span><button class="btn sm grn" onclick="review('${x.id}',1)">${t('approve')}</button> <button class="btn sm ghost" onclick="review('${x.id}',0)">${t('reject')}</button></span>`:`<span class="pill">${t(x.status)}</span>`}</div>`}).join(''):`<div class="empty">${t('none')}</div>`}
  <h4 style="margin:16px 0 4px">${t('withdrawals')}</h4>
- ${S.withdrawals.length?S.withdrawals.map(w=>`<div class="row"><div>${fmt(w.amt)} USDT • ${esc(w.user)}<div class="mono mut">${esc(w.addr)}</div></div>${w.status==='pending'?`<button class="btn sm" onclick="markPaid('${w.id}')">${t('markPaid')}</button>`:`<span class="pill">${t('paid')}</span>`}</div>`).join(''):`<div class="empty">${t('none')}</div>`}`;
+ ${S.withdrawals.length?S.withdrawals.map(w=>`<div class="row"><div>${fmt(w.amt)} USDT • ${esc(w.user)}<div class="mono mut">${esc(w.addr)}</div></div>${w.status==='pending'?`<button class="btn sm grn" onclick="markPaid('${w.id}')">${t('markPaid')}</button>`:`<span class="pill">${t('paid')}</span>`}</div>`).join(''):`<div class="empty">${t('none')}</div>`}`;
 }
 function unlock(){const p=document.getElementById('pin').value;
  if(!S.pinHash){if(p.length<4)return toast(t('setPin'));S.pinHash=hash(p);owner=true}
