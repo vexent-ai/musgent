@@ -203,29 +203,30 @@ body.dark .tokbar{background:#243528}
 .lbrow .ava{width:48px;height:48px;flex:none;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#7c3aed,#e8232a);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px}
 .lbrow b{font-size:16px}.lbrow .sub{color:var(--mut);font-size:13px;margin-top:2px}
 .lbrow .amt{margin-left:auto;color:#0d8a4d;font-weight:900;font-size:17px;white-space:nowrap}
-.upcard{display:flex;align-items:center;gap:16px;background:var(--card);border:1.5px solid #e8c96a;border-radius:26px;padding:18px 20px;margin-bottom:14px;cursor:pointer;width:100%;text-align:left;color:var(--ink)}
-.upcard img{width:64px;height:64px;flex:none;border-radius:18px;object-fit:cover;background:#fff}
-.upcard h3{font-size:23px;font-weight:900;letter-spacing:-.3px;margin:2px 0}
-.upcard .sub{color:var(--mut);font-size:15px}
+.upcard{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid #e8c96a;border-radius:18px;padding:12px 14px;margin-bottom:10px;cursor:pointer;width:100%;text-align:left;color:var(--ink)}
+.upcard img{width:44px;height:44px;flex:none;border-radius:12px;object-fit:cover;background:#fff}
+.upcard h3{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:900;letter-spacing:-.3px;margin:2px 0}
+.upcard .sub{color:var(--mut);font-size:13px}
 .upcard .sub i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#f59e0b;margin-right:7px}
-.soonpill{margin-left:auto;flex:none;background:#f7e3ac;color:#9a6b00;border-radius:99px;padding:9px 18px;font-size:15px;font-weight:800}
+.soonpill{margin-left:auto;flex:none;background:#f7e3ac;color:#9a6b00;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:800}
 body.dark .soonpill{background:#4a3a10;color:#f5c542}
-.alloffers{font-size:38px;font-weight:900;letter-spacing:-.8px;margin:18px 0 18px}
-.ofsec{color:var(--mut);font-size:14px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin:22px 2px 12px}
-.ofcard{display:flex;align-items:center;gap:16px;width:100%;text-align:left;border-radius:24px;padding:18px 20px;margin-bottom:12px;cursor:pointer;color:var(--ink)}
+#p-offers .sec{font-size:18px;margin:14px 0 8px}
+.alloffers{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:10px 0 10px}
+.ofsec{color:var(--mut);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin:14px 2px 8px}
+.ofcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:18px;padding:12px 14px;margin-bottom:10px;overflow:hidden}cursor:pointer;color:var(--ink)}
 .ofcard.live{background:linear-gradient(90deg,#dcf5e4,#eef9f1);border:1.5px solid #b9e6c8}
 body.dark .ofcard.live{color:#141414}
 .ofcard.end{background:var(--card);border:0}
-.ofcard .logo{width:60px;height:60px;flex:none;border-radius:16px;object-fit:cover;background:#fff}
-.ofcard .logoic{width:60px;height:60px;flex:none;border-radius:16px;background:var(--gold);border:3px solid #141414;display:grid;place-items:center;font-weight:900;font-size:17px;color:#141414}
-.ofcard h3{font-size:21px;font-weight:900;letter-spacing:-.3px;margin:0 0 3px}
-.ofcard .sub{color:var(--mut);font-size:14px;font-weight:600}
+.ofcard .logo{width:44px;height:44px;flex:none;border-radius:12px;object-fit:cover;background:#fff}
+.ofcard .logoic{width:44px;height:44px;flex:none;border-radius:12px;background:var(--gold);border:2px solid #141414;display:grid;place-items:center;font-weight:900;font-size:14px;color:#141414}
+.ofcard>div{min-width:0;flex:1}.ofcard h3{font-size:16px;font-weight:900;letter-spacing:-.2px;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ofcard .sub{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .ofcard.live .sub{color:#0d8a4d}
 .ofcard .right{margin-left:auto;text-align:right;flex:none}
-.ofcard .rew{color:#0d8a4d;font-size:22px;font-weight:900}
-.ofcard .per{color:var(--mut);font-size:13px;font-weight:600}
-.ofcard .join{color:var(--mut);font-size:14px;font-weight:600;white-space:nowrap}
-.ofcard .chev{color:var(--mut);font-size:22px;font-weight:800;flex:none}
+.ofcard .rew{color:#0d8a4d;font-size:17px;font-weight:900}
+.ofcard .per{color:var(--mut);font-size:11px;font-weight:600}
+.ofcard .join{color:var(--mut);font-size:12px;font-weight:600;white-space:nowrap}
+.ofcard .chev{color:var(--mut);font-size:18px;font-weight:800;flex:none}
 .endstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:8px 0 26px}
 .endstats .n{font-size:30px;font-weight:900;letter-spacing:-.5px}
 .endstats .n.grn{color:#0d8a4d}
@@ -1037,7 +1038,7 @@ function projUpcomingHTML(){
  if(!up.length)return '';
  return `<h2 class="sec">${t('upcomingOffers')}</h2>`+up.map(k=>{const off=S[k].pauseReason==='closed';return `
   <button class="upcard" onclick="openProj('${k}')">
-   ${PROJ[k].logo?`<img src="${PROJ[k].logo}" alt="">`:`<div class="ic" style="width:64px;height:64px;border-radius:18px;background:var(--gold);display:grid;place-items:center;font-weight:900">${PROJ[k].icon}</div>`}
+   ${PROJ[k].logo?`<img src="${PROJ[k].logo}" alt="">`:`<div class="ic" style="width:44px;height:44px;border-radius:12px;background:var(--gold);display:grid;place-items:center;font-weight:900">${PROJ[k].icon}</div>`}
    <div><h3>${PROJ[k].name}</h3><div class="sub"><i></i>${off?t('off'):t('comingSoon')}</div></div>
    <span class="soonpill">${off?t('off'):t('soon')}</span><span class="chev">›</span></button>`}).join('');
 }
