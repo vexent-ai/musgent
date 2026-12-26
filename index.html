@@ -937,6 +937,8 @@ let curProj='yibin';
 const P=()=>S[curProj];
 let ybWallets={yibin:null,ximflow:null},ybStarted=false,ybTab='task',ybPick=false;
 let ybLbs={yibin:null,ximflow:null},ybQueues={yibin:[],ximflow:[]},ybPoll=null,ybAgoTimer=null;
+function fmtLeftPct(v){return v===null?'—%':(v>0&&v<0.1?'<0.1%':v.toFixed(1)+'%')}
+function fmtMintedPct(v){return v===null?'—':(v>99.9&&v<100?'>99.9%':v.toFixed(1)+'%')}
 function projLeftPct(k){
  if(k==='yibin')return ybMintedPct===null?null:Math.max(0,100-ybMintedPct);
  const sp=S[k].supplyProgress;
@@ -949,7 +951,7 @@ function projLiveCards(){
    :`<div class="ic">${PROJ[k].icon}</div>`;
   return `<div class="livecard"><div class="ring" style="background:conic-gradient(var(--grn) 0 ${left===null?92:left.toFixed(1)}%,#cfe9d8 ${left===null?92:left.toFixed(1)}% 100%)"><div class="in">${icon}</div></div>
   <div><div class="livenow">● ${t('liveNow')}</div><h3>${PROJ[k].name}</h3>
-  <div class="sub">${left===null?t('reward')+' '+money(S[k].reward):left.toFixed(1)+'% '+t('leftWord')}</div></div>
+  <div class="sub">${left===null?t('reward')+' '+money(S[k].reward):fmtLeftPct(left)+' '+t('leftWord')}</div></div>
   <button class="start" onclick="openProj('${k}')">${money(S[k].reward)}<small>${t('start')}</small></button></div>`;
  }).join('');
 }
@@ -1183,9 +1185,9 @@ function renderYibin(){
  }
  document.getElementById('yibinBody').innerHTML=seg+`
  <div class="ybcard">
-  <div class="tokleft"><span class="lbl">${t('tokensLeft')}</span><span class="pct">${left===null?'—%':left.toFixed(1)+'%'}</span></div>
+  <div class="tokleft"><span class="lbl">${t('tokensLeft')}</span><span class="pct">${fmtLeftPct(left)}</span></div>
   <div class="tokbar"><i style="width:${left===null?0:left.toFixed(1)}%"></i></div>
-  <div class="tokfoot"><span class="live"><i></i>${P().paused?t('ybPaused'):t('live')}</span><span>${minted===null?'—':minted.toFixed(1)+'%'} ${t('mintedWord')}</span></div>
+  <div class="tokfoot"><span class="live"><i></i>${P().paused?t('ybPaused'):t('live')}</span><span>${fmtMintedPct(minted)} ${t('mintedWord')}</span></div>
  </div>
  <div class="ybcard">
   <div class="ybrow"><span>${t('earnPerTask')}</span><span class="v grn">${money(P().reward)}</span></div>
