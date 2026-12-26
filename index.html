@@ -370,7 +370,7 @@ async function copyText(txt){
  const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);
  ta.select();try{document.execCommand('copy');toast(t('copied'))}catch(e){}ta.remove();
 }
-function go(p){page=p;render();window.scrollTo(0,0);if(p==='agent')fetchBalances();if(['home','offers','balance','profile'].includes(p))syncAll()}
+function go(p){page=p;render();window.scrollTo(0,0);if(p==='agent')fetchBalances();if(p==='profile')syncAll(true);else if(['home','offers','balance'].includes(p))syncAll()}
 /* ===== Backend API (live) =====
    API_BASE = VPS backend. All multi-user data (offers, tasks/proofs, balance,
    withdraw/transfer, wallets, payout, leaderboard, owner admin) goes through
@@ -697,6 +697,7 @@ function render(){
  document.getElementById('lbList').innerHTML=(lbTop&&lbTop.length)
   ?lbTop.map((x,i)=>`<div class="row"><span>${i+1}. ${esc(x.name)}</span><b class="gold">${fmt(x.earned)} USDT</b></div>`).join('')
   :`<div class="row"><span>🥇 ${esc(me.name)}</span><b class="gold">${fmt(me.earned)} USDT</b></div>`;
+ document.getElementById('ownerCard').style.display=isOwner?'block':'none';
  renderOwner(); save();
 }
 function offerCard(o){
@@ -941,7 +942,7 @@ async function savePayout(){const a=document.getElementById('payout').value.trim
  try{const r=await api('/api/payout',{method:'POST',body:{addr:a}});if(!r.ok)apiErr(r)}catch(e){}}
 function renderOwner(){
  const b=document.getElementById('ownerBox');
- if(!owner){b.innerHTML=`<input id="pin" type="password" placeholder="${t('adminSession')}">
+ if(!owner){b.innerHTML=`<input id="pin" type="password" placeholder="${t('pin')}">
   <button class="btn ghost" onclick="unlock()">${t('unlock')}</button>`;return}
  const oTasks=adminSession&&A.tasks?A.tasks:S.tasks;
  const oWds=adminSession&&A.withdrawals?A.withdrawals:S.withdrawals;
