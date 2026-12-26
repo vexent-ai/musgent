@@ -157,6 +157,15 @@ a{color:var(--purple);word-break:break-all} .mono{font-family:ui-monospace,monos
 .appear button.on{background:var(--red);color:#fff}
 .rulesbody{font-size:16px;line-height:1.65;color:var(--ink)}
 .rulesbody li{margin:0 0 12px 20px}
+.steps{margin:6px 0 14px}.steps li{margin:0 0 10px 20px;line-height:1.55;font-size:15px}
+.warnbox{background:#fff3d6;color:#7a5b00;border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.5;margin:12px 0}
+body.dark .warnbox{background:#3a2f10;color:#ffd97a}
+.okbox{background:#dff3e6;color:#0d6b3f;border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.5;margin:12px 0}
+body.dark .okbox{background:#123324;color:#7fe0ae}
+textarea.prompt{height:230px;font-family:ui-monospace,monospace;font-size:12px;line-height:1.5}
+.wsel{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.wsel button{background:var(--card);color:var(--ink);border:1.5px solid transparent;border-radius:99px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.wsel button.on{border-color:var(--red)}
 </style></head><body><div class="wrap">
 <header><img src="logo.jpg" alt="Zus Pay"><h1>Zus Pay</h1>
 <button class="bell" onclick="toast(t('noNotif'))" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></button>
@@ -275,11 +284,15 @@ a{color:var(--purple);word-break:break-all} .mono{font-family:ui-monospace,monos
  <div class="sheethead"><button onclick="closeRules()" aria-label="Back">‹</button><span data-i="helpRules"></span></div>
  <div class="rulesbody" id="rulesBody"></div>
 </div></div>
+<div class="sheet" id="yibinSheet"><div class="in2">
+ <div class="sheethead"><button onclick="closeYibin()" aria-label="Back">‹</button><span>YiBin</span></div>
+ <div id="yibinBody"></div>
+</div></div>
 <nav id="nav"></nav><div id="toast"></div>
 <script>
 const I={
-en:{botBalance:"Bot balance",earnedTotal:"earned in total",withdraw:"Withdraw",transfer:"Transfer",history:"History",connect:"Connect",liveNow:"Live now",start:"Start ›",recentTasks:"Recent tasks",finishedHere:"Your finished tasks will show here",noNotif:"No new notifications",live:"Live",ended:"Ended",agentId:"Agent ID Wallets",navAgent:"Agent ID",agentHint:"Connect up to 3 Agent ID wallets. Offers are minted from these wallets.",balance:"Balance",offers:"Offers",home:"Home",profile:"Profile",withdrawHint:"Payouts are processed manually by the owner.",requestWithdraw:"Request Withdraw",payoutWallet:"Payout Wallet (BSC)",save:"Save",leaderboard:"Leaderboard",owner:"Owner Panel",noOffers:"No offers yet. New offers coming soon!",reward:"Reward",submitProof:"Submit Proof",txHash:"Mint tx hash (0x…)",ended2:"Ended",pending:"Pending",approved:"Approved",rejected:"Rejected",paid:"Paid",saved:"Saved ✓",badAddr:"Invalid BSC address",badHandle:"Handle must end with .ai",maxW:"Max 3 wallets",dup:"Already added",noBal:"Insufficient balance",reqSent:"Withdraw requested ✓",trSent:"Transfer recorded ✓",proofSent:"Proof submitted ✓ Owner will review.",addOffer:"Add Offer",title:"Offer title",desc:"Description / mint instructions",link:"Offer link (https://…)",endOffer:"End",approve:"Approve",reject:"Reject",markPaid:"Mark Paid",unlock:"Unlock",setPin:"Set owner PIN",pin:"Owner PIN",wrongPin:"Wrong PIN",tasks:"Submitted Proofs",withdrawals:"Withdraw Requests",none:"None yet",remove:"Remove",guest:"Guest",bnbAcross:"BNB · Across all wallets",usdtAcross:"USDT · Across all wallets",myWallets:"My wallets",upTo20:"Up to 3 wallets per user",connectNew:"+ Connect a new wallet",connectCaption:"To any of your wallets or any other address",connectWallet:"Connect a wallet",scanQr:"Open the Binance app and scan this QR",creatingQr:"Creating your QR code...",qrExpires:"QR expires in",qrExpired:"QR expired",refreshQr:"Refresh QR",downloadQr:"Download QR",copyLink:"Copy link",copied:"Link copied ✓",openBinance:"Open in Binance",savedQr:"Saved the QR? In Binance tap Scan and pick the picture from your gallery.",waitingScan:"⏳ Waiting for you to scan... it connects by itself",connectedOk:"Wallet connected ✓",availWithdraw:"Available to withdraw",addPayout:"Add your payout address",payoutCaption:"Your BNB Chain (BEP-20) address — saved, no need to enter it again",amountUsdt:"Amount (USDT)",all:"All",wdRules:"Minimum $0.20 · Max $20 per withdrawal · $1 or more: no fee",withdrawNow:"Withdraw now",minWd:"Minimum withdraw $0.20",maxWd:"Max $20 per withdrawal",transferLink:"Transfer to another user",memberSince:"Member since",totalEarned:"Total earned",myAccount:"My account",offersWorked:"Offers worked",offersWord:"offers",totalTasks:"Total tasks",walletsUsed:"Wallets used",withdrawal:"Withdrawal",lbSub:"Who did the most tasks — top 20",payoutHeading:"Payout wallet",language:"Language",appearance:"Appearance",light:"Light",dark:"Dark",helpRules:"Help and rules",support:"Support",rules:"<ul><li>Connect up to 3 Agent ID wallets from the Agent ID tab.</li><li>Complete a live offer, then submit your mint transaction hash as proof.</li><li>Each proof is reviewed manually. Approved rewards are added to your bot balance.</li><li>One proof per mint — duplicate or fake transaction hashes will be rejected.</li><li>Withdrawals are paid manually to your saved BSC (BEP-20) USDT payout address. Minimum $0.20, maximum $20 per withdrawal.</li><li>Never share your seed phrase or private key with anyone. Zus Pay will never ask for it.</li><li>Need help? Contact support: @Shimul004 on Telegram.</li></ul>"},
-bn:{botBalance:"বট ব্যালান্স",earnedTotal:"মোট আয় করেছ",withdraw:"উইথড্র",transfer:"ট্রান্সফার",history:"হিস্টোরি",connect:"কানেক্ট",liveNow:"এখন লাইভ",start:"শুরু ›",recentTasks:"সাম্প্রতিক টাস্ক",finishedHere:"শেষ করা টাস্কগুলো এখানে দেখা যাবে",noNotif:"নতুন কোনো নোটিফিকেশন নেই",live:"লাইভ",ended:"শেষ",agentId:"Agent ID ওয়ালেট",navAgent:"Agent ID",agentHint:"সর্বোচ্চ ৩টি Agent ID ওয়ালেট কানেক্ট করো। অফারগুলো এই ওয়ালেট থেকেই মিন্ট হবে।",balance:"ব্যালান্স",offers:"অফার",home:"হোম",profile:"প্রোফাইল",withdrawHint:"পেআউট মালিক নিজে ম্যানুয়ালি পাঠাবেন।",requestWithdraw:"উইথড্র রিকোয়েস্ট",payoutWallet:"পেআউট ওয়ালেট (BSC)",save:"সেভ করো",leaderboard:"লিডারবোর্ড",owner:"ওনার প্যানেল",noOffers:"এখনো কোনো অফার নেই। শীঘ্রই আসছে!",reward:"রিওয়ার্ড",submitProof:"প্রুফ সাবমিট করো",txHash:"মিন্ট tx hash (0x…)",ended2:"শেষ",pending:"পেন্ডিং",approved:"অনুমোদিত",rejected:"বাতিল",paid:"পেমেন্ট করা হয়েছে",saved:"সেভ হয়েছে ✓",badAddr:"BSC ঠিকানা ঠিক নয়",badHandle:"হ্যান্ডেল .ai দিয়ে শেষ হতে হবে",maxW:"সর্বোচ্চ ৩টি ওয়ালেট",dup:"আগেই যোগ করা আছে",noBal:"ব্যালান্স কম",reqSent:"উইথড্র রিকোয়েস্ট পাঠানো হয়েছে ✓",trSent:"ট্রান্সফার রেকর্ড হয়েছে ✓",proofSent:"প্রুফ সাবমিট হয়েছে ✓ মালিক যাচাই করবেন।",addOffer:"অফার যোগ করো",title:"অফারের শিরোনাম",desc:"বিবরণ / মিন্টের নির্দেশনা",link:"অফারের লিংক (https://…)",endOffer:"শেষ করো",approve:"অনুমোদন",reject:"বাতিল",markPaid:"পেমেন্ট হয়েছে",unlock:"আনলক",setPin:"ওনার PIN সেট করো",pin:"ওনার PIN",wrongPin:"PIN ভুল",tasks:"সাবমিট করা প্রুফ",withdrawals:"উইথড্র রিকোয়েস্ট",none:"এখনো নেই",remove:"মুছে ফেলো",guest:"অতিথি",bnbAcross:"BNB · সব ওয়ালেট মিলিয়ে",usdtAcross:"USDT · সব ওয়ালেট মিলিয়ে",myWallets:"আমার ওয়ালেট",upTo20:"একজন ব্যবহারকারী সর্বোচ্চ ৩টি ওয়ালেট",connectNew:"+ নতুন ওয়ালেট কানেক্ট করো",connectCaption:"তোমার যেকোনো ওয়ালেট বা অন্য যেকোনো ঠিকানায়",connectWallet:"ওয়ালেট কানেক্ট করো",scanQr:"Binance অ্যাপ খুলে এই QR স্ক্যান করো",creatingQr:"QR কোড তৈরি হচ্ছে...",qrExpires:"QR-এর মেয়াদ শেষ হবে",qrExpired:"QR-এর মেয়াদ শেষ হয়ে গেছে",refreshQr:"নতুন QR নাও",downloadQr:"QR ডাউনলোড",copyLink:"লিংক কপি করো",copied:"লিংক কপি হয়েছে ✓",openBinance:"Binance-এ খোলো",savedQr:"QR সেভ করেছ? Binance-এ Scan চাপ দিয়ে গ্যালারি থেকে ছবিটি বেছে নাও।",waitingScan:"⏳ স্ক্যানের অপেক্ষায়... নিজে নিজেই কানেক্ট হয়ে যাবে",connectedOk:"ওয়ালেট কানেক্ট হয়েছে ✓",availWithdraw:"উইথড্র করার মতো ব্যালান্স",addPayout:"পেআউট ঠিকানা দাও",payoutCaption:"তোমার BNB Chain (BEP-20) ঠিকানা — সেভ থাকবে, আবার দিতে হবে না",amountUsdt:"পরিমাণ (USDT)",all:"সব",wdRules:"সর্বনিম্ন $0.20 · একবারে সর্বোচ্চ $20 · $1 বা বেশি হলে কোনো ফি নেই",withdrawNow:"উইথড্র করো",minWd:"সর্বনিম্ন উইথড্র $0.20",maxWd:"একবারে সর্বোচ্চ $20 উইথড্র",transferLink:"অন্য ব্যবহারকারীকে ট্রান্সফার করো",memberSince:"সদস্য হয়েছ",totalEarned:"মোট আয়",myAccount:"আমার অ্যাকাউন্ট",offersWorked:"অফার করেছ",offersWord:"অফার",totalTasks:"মোট টাস্ক",walletsUsed:"ওয়ালেট ব্যবহার করেছ",withdrawal:"উইথড্র",lbSub:"কে সবচেয়ে বেশি টাস্ক করেছে — সেরা ২০",payoutHeading:"পেআউট ওয়ালেট",language:"ভাষা",appearance:"থিম",light:"লাইট",dark:"ডার্ক",helpRules:"সাহায্য ও নিয়ম",support:"সাপোর্ট",rules:"<ul><li>Agent ID ট্যাব থেকে সর্বোচ্চ ৩টি Agent ID ওয়ালেট কানেক্ট করো।</li><li>লাইভ অফার শেষ করে মিন্ট ট্রান্সাকশন হ্যাশ প্রুফ হিসেবে সাবমিট করো।</li><li>প্রতিটি প্রুফ ম্যানুয়ালি যাচাই করা হয়। অনুমোদন হলে রিওয়ার্ড বট ব্যালান্সে যোগ হবে।</li><li>একটি মিন্টে একটি প্রুফ — ডুপ্লিকেট বা ভুয়া tx hash বাতিল হবে।</li><li>উইথড্র ম্যানুয়ালি পাঠানো হয় তোমার সেভ করা BSC (BEP-20) USDT পেআউট ঠিকানায়। সর্বনিম্ন $0.20, একবারে সর্বোচ্চ $20।</li><li>সিড ফ্রেজ বা প্রাইভেট কি কারো সঙ্গে শেয়ার করো না। Zus Pay কখনো চাইবে না।</li><li>সাহায্য লাগলে সাপোর্টে যোগাযোগ করো: Telegram-এ @Shimul004।</li></ul>"}};
+en:{botBalance:"Bot balance",earnedTotal:"earned in total",withdraw:"Withdraw",transfer:"Transfer",history:"History",connect:"Connect",liveNow:"Live now",start:"Start ›",recentTasks:"Recent tasks",finishedHere:"Your finished tasks will show here",noNotif:"No new notifications",live:"Live",ended:"Ended",agentId:"Agent ID Wallets",navAgent:"Agent ID",agentHint:"Connect up to 3 Agent ID wallets. Offers are minted from these wallets.",balance:"Balance",offers:"Offers",home:"Home",profile:"Profile",withdrawHint:"Payouts are processed manually by the owner.",requestWithdraw:"Request Withdraw",payoutWallet:"Payout Wallet (BSC)",save:"Save",leaderboard:"Leaderboard",owner:"Owner Panel",noOffers:"No offers yet. New offers coming soon!",reward:"Reward",submitProof:"Submit Proof",txHash:"Mint tx hash (0x…)",ended2:"Ended",pending:"Pending",approved:"Approved",rejected:"Rejected",paid:"Paid",saved:"Saved ✓",badAddr:"Invalid BSC address",badHandle:"Handle must end with .ai",maxW:"Max 3 wallets",dup:"Already added",noBal:"Insufficient balance",reqSent:"Withdraw requested ✓",trSent:"Transfer recorded ✓",proofSent:"Proof submitted ✓ Owner will review.",addOffer:"Add Offer",title:"Offer title",desc:"Description / mint instructions",link:"Offer link (https://…)",endOffer:"End",approve:"Approve",reject:"Reject",markPaid:"Mark Paid",unlock:"Unlock",setPin:"Set owner PIN",pin:"Owner PIN",wrongPin:"Wrong PIN",tasks:"Submitted Proofs",withdrawals:"Withdraw Requests",none:"None yet",remove:"Remove",guest:"Guest",bnbAcross:"BNB · Across all wallets",usdtAcross:"USDT · Across all wallets",myWallets:"My wallets",upTo20:"Up to 3 wallets per user",connectNew:"+ Connect a new wallet",connectCaption:"To any of your wallets or any other address",connectWallet:"Connect a wallet",scanQr:"Open the Binance app and scan this QR",creatingQr:"Creating your QR code...",qrExpires:"QR expires in",qrExpired:"QR expired",refreshQr:"Refresh QR",downloadQr:"Download QR",copyLink:"Copy link",copied:"Link copied ✓",openBinance:"Open in Binance",savedQr:"Saved the QR? In Binance tap Scan and pick the picture from your gallery.",waitingScan:"⏳ Waiting for you to scan... it connects by itself",connectedOk:"Wallet connected ✓",availWithdraw:"Available to withdraw",addPayout:"Add your payout address",payoutCaption:"Your BNB Chain (BEP-20) address — saved, no need to enter it again",amountUsdt:"Amount (USDT)",all:"All",wdRules:"Minimum $0.20 · Max $20 per withdrawal · $1 or more: no fee",withdrawNow:"Withdraw now",minWd:"Minimum withdraw $0.20",maxWd:"Max $20 per withdrawal",transferLink:"Transfer to another user",memberSince:"Member since",totalEarned:"Total earned",myAccount:"My account",offersWorked:"Offers worked",offersWord:"offers",totalTasks:"Total tasks",walletsUsed:"Wallets used",withdrawal:"Withdrawal",lbSub:"Who did the most tasks — top 20",payoutHeading:"Payout wallet",language:"Language",appearance:"Appearance",light:"Light",dark:"Dark",helpRules:"Help and rules",support:"Support",yibinDesc:"Mint 10 YiBin Phase-2 shares with your Agent ID wallet, then submit proof.",yibinSteps:"<li>Connect your Agent ID wallet (Agent ID tab).</li><li>Tap Start — we pre-register your wallet first. Do not mint before this step.</li><li>Copy the mint prompt and give it to your AI agent. It mints 10 Phase-2 shares, then sells the tokens.</li><li>Submit your mint tx hash as proof. After owner approval, reward is added to your balance.</li>",yibinStart:"Start — pre-register my wallet",yibinPreregPending:"⏳ Pre-registration pending: backend is not live yet, so your wallet is recorded on this device only. Do NOT mint yet — cashback registration is not confirmed.",yibinPreregRecorded:"⏳ Recorded on server. Hub pre-registration is still pending — do NOT mint until it shows registered.",yibinPreregOk:"✅ Pre-registered. You can mint now.",yibinNoWallet:"Connect an Agent ID wallet first",yibinPickWallet:"Minting wallet",yibinPrompt:"Mint prompt (copy and give to your AI agent)",yibinCopyPrompt:"Copy prompt",yibinSettings:"YiBin settings",yibinRecipient:"Owner recipient wallet (cashback goes here)",yibinUserReward:"User reward (USDT)",yibinEnabled:"YiBin offer enabled",yibinPreregs:"YiBin pre-registrations",yibinCost:"Cost ≈ 0.0052 BNB / 10 shares (live price, verify before mint)",rules:"<ul><li>Connect up to 3 Agent ID wallets from the Agent ID tab.</li><li>Complete a live offer, then submit your mint transaction hash as proof.</li><li>Each proof is reviewed manually. Approved rewards are added to your bot balance.</li><li>One proof per mint — duplicate or fake transaction hashes will be rejected.</li><li>Withdrawals are paid manually to your saved BSC (BEP-20) USDT payout address. Minimum $0.20, maximum $20 per withdrawal.</li><li>Never share your seed phrase or private key with anyone. Zus Pay will never ask for it.</li><li>Need help? Contact support: @Shimul004 on Telegram.</li></ul>"},
+bn:{botBalance:"বট ব্যালান্স",earnedTotal:"মোট আয় করেছ",withdraw:"উইথড্র",transfer:"ট্রান্সফার",history:"হিস্টোরি",connect:"কানেক্ট",liveNow:"এখন লাইভ",start:"শুরু ›",recentTasks:"সাম্প্রতিক টাস্ক",finishedHere:"শেষ করা টাস্কগুলো এখানে দেখা যাবে",noNotif:"নতুন কোনো নোটিফিকেশন নেই",live:"লাইভ",ended:"শেষ",agentId:"Agent ID ওয়ালেট",navAgent:"Agent ID",agentHint:"সর্বোচ্চ ৩টি Agent ID ওয়ালেট কানেক্ট করো। অফারগুলো এই ওয়ালেট থেকেই মিন্ট হবে।",balance:"ব্যালান্স",offers:"অফার",home:"হোম",profile:"প্রোফাইল",withdrawHint:"পেআউট মালিক নিজে ম্যানুয়ালি পাঠাবেন।",requestWithdraw:"উইথড্র রিকোয়েস্ট",payoutWallet:"পেআউট ওয়ালেট (BSC)",save:"সেভ করো",leaderboard:"লিডারবোর্ড",owner:"ওনার প্যানেল",noOffers:"এখনো কোনো অফার নেই। শীঘ্রই আসছে!",reward:"রিওয়ার্ড",submitProof:"প্রুফ সাবমিট করো",txHash:"মিন্ট tx hash (0x…)",ended2:"শেষ",pending:"পেন্ডিং",approved:"অনুমোদিত",rejected:"বাতিল",paid:"পেমেন্ট করা হয়েছে",saved:"সেভ হয়েছে ✓",badAddr:"BSC ঠিকানা ঠিক নয়",badHandle:"হ্যান্ডেল .ai দিয়ে শেষ হতে হবে",maxW:"সর্বোচ্চ ৩টি ওয়ালেট",dup:"আগেই যোগ করা আছে",noBal:"ব্যালান্স কম",reqSent:"উইথড্র রিকোয়েস্ট পাঠানো হয়েছে ✓",trSent:"ট্রান্সফার রেকর্ড হয়েছে ✓",proofSent:"প্রুফ সাবমিট হয়েছে ✓ মালিক যাচাই করবেন।",addOffer:"অফার যোগ করো",title:"অফারের শিরোনাম",desc:"বিবরণ / মিন্টের নির্দেশনা",link:"অফারের লিংক (https://…)",endOffer:"শেষ করো",approve:"অনুমোদন",reject:"বাতিল",markPaid:"পেমেন্ট হয়েছে",unlock:"আনলক",setPin:"ওনার PIN সেট করো",pin:"ওনার PIN",wrongPin:"PIN ভুল",tasks:"সাবমিট করা প্রুফ",withdrawals:"উইথড্র রিকোয়েস্ট",none:"এখনো নেই",remove:"মুছে ফেলো",guest:"অতিথি",bnbAcross:"BNB · সব ওয়ালেট মিলিয়ে",usdtAcross:"USDT · সব ওয়ালেট মিলিয়ে",myWallets:"আমার ওয়ালেট",upTo20:"একজন ব্যবহারকারী সর্বোচ্চ ৩টি ওয়ালেট",connectNew:"+ নতুন ওয়ালেট কানেক্ট করো",connectCaption:"তোমার যেকোনো ওয়ালেট বা অন্য যেকোনো ঠিকানায়",connectWallet:"ওয়ালেট কানেক্ট করো",scanQr:"Binance অ্যাপ খুলে এই QR স্ক্যান করো",creatingQr:"QR কোড তৈরি হচ্ছে...",qrExpires:"QR-এর মেয়াদ শেষ হবে",qrExpired:"QR-এর মেয়াদ শেষ হয়ে গেছে",refreshQr:"নতুন QR নাও",downloadQr:"QR ডাউনলোড",copyLink:"লিংক কপি করো",copied:"লিংক কপি হয়েছে ✓",openBinance:"Binance-এ খোলো",savedQr:"QR সেভ করেছ? Binance-এ Scan চাপ দিয়ে গ্যালারি থেকে ছবিটি বেছে নাও।",waitingScan:"⏳ স্ক্যানের অপেক্ষায়... নিজে নিজেই কানেক্ট হয়ে যাবে",connectedOk:"ওয়ালেট কানেক্ট হয়েছে ✓",availWithdraw:"উইথড্র করার মতো ব্যালান্স",addPayout:"পেআউট ঠিকানা দাও",payoutCaption:"তোমার BNB Chain (BEP-20) ঠিকানা — সেভ থাকবে, আবার দিতে হবে না",amountUsdt:"পরিমাণ (USDT)",all:"সব",wdRules:"সর্বনিম্ন $0.20 · একবারে সর্বোচ্চ $20 · $1 বা বেশি হলে কোনো ফি নেই",withdrawNow:"উইথড্র করো",minWd:"সর্বনিম্ন উইথড্র $0.20",maxWd:"একবারে সর্বোচ্চ $20 উইথড্র",transferLink:"অন্য ব্যবহারকারীকে ট্রান্সফার করো",memberSince:"সদস্য হয়েছ",totalEarned:"মোট আয়",myAccount:"আমার অ্যাকাউন্ট",offersWorked:"অফার করেছ",offersWord:"অফার",totalTasks:"মোট টাস্ক",walletsUsed:"ওয়ালেট ব্যবহার করেছ",withdrawal:"উইথড্র",lbSub:"কে সবচেয়ে বেশি টাস্ক করেছে — সেরা ২০",payoutHeading:"পেআউট ওয়ালেট",language:"ভাষা",appearance:"থিম",light:"লাইট",dark:"ডার্ক",helpRules:"সাহায্য ও নিয়ম",support:"সাপোর্ট",yibinDesc:"Agent ID ওয়ালেট দিয়ে YiBin Phase-2-এর ১০টি শেয়ার মিন্ট করো, তারপর প্রুফ সাবমিট করো।",yibinSteps:"<li>Agent ID ট্যাব থেকে তোমার Agent ID ওয়ালেট কানেক্ট করো।</li><li>শুরু চাপ দাও — আগে তোমার ওয়ালেট প্রি-রেজিস্টার করা হবে। এই ধাপের আগে মিন্ট করো না।</li><li>মিন্ট প্রম্পট কপি করে তোমার AI agent-কে দাও। সে ১০টি Phase-2 শেয়ার মিন্ট করে টোকেন বিক্রি করে দেবে।</li><li>মিন্ট tx hash প্রুফ হিসেবে সাবমিট করো। মালিক অনুমোদন দিলে রিওয়ার্ড ব্যালান্সে যোগ হবে।</li>",yibinStart:"শুরু — আমার ওয়ালেট প্রি-রেজিস্টার করো",yibinPreregPending:"⏳ প্রি-রেজিস্ট্রেশন পেন্ডিং: ব্যাকএন্ড এখনো লাইভ হয়নি, তাই ওয়ালেট শুধু এই ডিভাইসে রেকর্ড হয়েছে। এখনো মিন্ট করো না — ক্যাশব্যাক রেজিস্ট্রেশন নিশ্চিত হয়নি।",yibinPreregRecorded:"⏳ সার্ভারে রেকর্ড হয়েছে। হাব প্রি-রেজিস্ট্রেশন এখনো পেন্ডিং — registered না দেখানো পর্যন্ত মিন্ট করো না।",yibinPreregOk:"✅ প্রি-রেজিস্টার হয়েছে। এখন মিন্ট করতে পারো।",yibinNoWallet:"আগে Agent ID ওয়ালেট কানেক্ট করো",yibinPickWallet:"মিন্ট করার ওয়ালেট",yibinPrompt:"মিন্ট প্রম্পট (কপি করে AI agent-কে দাও)",yibinCopyPrompt:"প্রম্পট কপি করো",yibinSettings:"YiBin সেটিংস",yibinRecipient:"মালিকের রিসিপিয়েন্ট ওয়ালেট (ক্যাশব্যাক এখানে আসবে)",yibinUserReward:"ব্যবহারকারীর রিওয়ার্ড (USDT)",yibinEnabled:"YiBin অফার চালু",yibinPreregs:"YiBin প্রি-রেজিস্ট্রেশন",yibinCost:"খরচ ≈ 0.0052 BNB / ১০ শেয়ার (লাইভ দাম, মিন্টের আগে যাচাই করো)",rules:"<ul><li>Agent ID ট্যাব থেকে সর্বোচ্চ ৩টি Agent ID ওয়ালেট কানেক্ট করো।</li><li>লাইভ অফার শেষ করে মিন্ট ট্রান্সাকশন হ্যাশ প্রুফ হিসেবে সাবমিট করো।</li><li>প্রতিটি প্রুফ ম্যানুয়ালি যাচাই করা হয়। অনুমোদন হলে রিওয়ার্ড বট ব্যালান্সে যোগ হবে।</li><li>একটি মিন্টে একটি প্রুফ — ডুপ্লিকেট বা ভুয়া tx hash বাতিল হবে।</li><li>উইথড্র ম্যানুয়ালি পাঠানো হয় তোমার সেভ করা BSC (BEP-20) USDT পেআউট ঠিকানায়। সর্বনিম্ন $0.20, একবারে সর্বোচ্চ $20।</li><li>সিড ফ্রেজ বা প্রাইভেট কি কারো সঙ্গে শেয়ার করো না। Zus Pay কখনো চাইবে না।</li><li>সাহায্য লাগলে সাপোর্টে যোগাযোগ করো: Telegram-এ @Shimul004।</li></ul>"}};
 const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand();}
 const tgUser=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||null;
 let S; try{S=JSON.parse(localStorage.getItem('zus_v1'))}catch(e){}
@@ -287,6 +300,8 @@ if(!S)S={lang:'en',balance:0,offers:[],tasks:[],wallets:[],payout:'',history:[],
 if(!S.firstSeen)S.firstSeen=Date.now();
 if(S.theme!=='dark')S.theme='light';
 if(!I[S.lang])S.lang='en';
+if(!S.yibin)S.yibin={enabled:true,reward:0.20,recipient:'',prereg:{}};
+if(!S.yibin.prereg)S.yibin.prereg={};
 const save=()=>localStorage.setItem('zus_v1',JSON.stringify(S));
 const t=k=>(I[S.lang]||I.en)[k]||k;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -445,7 +460,11 @@ function render(){
  document.getElementById('hBal').textContent=bal;document.getElementById('bBal').textContent=bal;
  document.getElementById('hEarned').textContent=earn;
  const live=S.offers.filter(o=>o.live),ended=S.offers.filter(o=>!o.live);
- document.getElementById('hOffers').innerHTML=live.length?live.map(o=>`
+ const ybHome=S.yibin.enabled?`<div class="livecard"><div class="ring"><div class="in"><div class="ic">YB</div></div></div>
+  <div><div class="livenow">● ${t('liveNow')}</div><h3>YiBin</h3>
+  <div class="sub">${t('reward')} ${money(S.yibin.reward)}</div></div>
+  <button class="start" onclick="openYibin()">${money(S.yibin.reward)}<small>${t('start')}</small></button></div>`:'';
+ document.getElementById('hOffers').innerHTML=(ybHome||live.length)?ybHome+live.map(o=>`
   <div class="livecard"><div class="ring"><div class="in"><div class="ic">${initials(o.title)}</div></div></div>
   <div><div class="livenow">● ${t('liveNow')}</div><h3>${esc(o.title)}</h3>
   <div class="sub">${t('reward')} ${money(o.reward)}</div></div>
@@ -453,13 +472,14 @@ function render(){
   :`<div class="emptybox">${t('noOffers')}</div>`;
  document.getElementById('hTasks').innerHTML=S.tasks.length?`<div class="card">${S.tasks.slice(0,5).map(x=>{
    const o=S.offers.find(o=>o.id===x.offerId);
-   return `<div class="row"><div><b>${esc(o?o.title:'Offer')}</b><div class="mono mut">${esc(x.tx.slice(0,18))}…</div></div>
+   return `<div class="row"><div><b>${esc(o?o.title:(x.offerId==='yibin'?'YiBin':'Offer'))}</b><div class="mono mut">${esc(x.tx.slice(0,18))}…</div></div>
    <span class="pill ${x.status==='pending'?'pend':x.status==='rejected'?'end':''}">${t(x.status)}</span></div>`}).join('')}</div>`
   :`<div class="emptybox">${t('finishedHere')}</div>`;
  document.getElementById('tLive').classList.toggle('on',oTab==='live');
  document.getElementById('tEnded').classList.toggle('on',oTab==='ended');
  const list=oTab==='live'?live:ended;
- document.getElementById('offerList').innerHTML=list.length?list.map(offerCard).join(''):`<div class="card empty">${t('noOffers')}</div>`;
+ const ybCard=(oTab==='live')===!!S.yibin.enabled?yibinCard():'';
+ document.getElementById('offerList').innerHTML=(ybCard||list.length)?ybCard+list.map(offerCard).join(''):`<div class="card empty">${t('noOffers')}</div>`;
  document.getElementById('wCount').textContent=t('myWallets')+' · '+S.wallets.length+'/3';
  document.getElementById('wBar').style.width=Math.min(100,S.wallets.length/3*100)+'%';
  document.getElementById('walletList').innerHTML=walletListHTML();
@@ -508,7 +528,9 @@ function submitProof(id){
  const tx=document.getElementById('tx-'+id).value.trim();
  if(!/^0x[0-9a-fA-F]{64}$/.test(tx))return toast(t('txHash'));
  if(S.tasks.some(x=>x.tx.toLowerCase()===tx.toLowerCase()))return toast(t('dup'));
+ const _o=S.offers.find(o=>o.id===id);
  S.tasks.unshift({id:'k'+Date.now(),offerId:id,tx,status:'pending',at:Date.now(),
+  reward:id==='yibin'?S.yibin.reward:(_o?_o.reward:0),
   user:tgUser?('@'+(tgUser.username||tgUser.id)):t('guest')});
  hist('Proof',0,tx.slice(0,14)+'…');render();toast(t('proofSent'));
 }
@@ -570,10 +592,17 @@ function renderOwner(){
  b.innerHTML=`<input id="oTitle" placeholder="${t('title')}"><textarea id="oDesc" placeholder="${t('desc')}"></textarea>
  <input id="oLink" placeholder="${t('link')}"><input id="oReward" type="number" step="0.01" placeholder="${t('reward')} USDT">
  <button class="btn dark" onclick="addOffer()">${t('addOffer')}</button>
+ <h4 style="margin:16px 0 4px">${t('yibinSettings')}</h4>
+ <input id="ybRecipient" placeholder="${t('yibinRecipient')}" value="${esc(S.yibin.recipient||'')}">
+ <input id="ybReward" type="number" step="0.01" min="0" placeholder="${t('yibinUserReward')}" value="${S.yibin.reward}">
+ <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input id="ybEnabled" type="checkbox" style="width:auto" ${S.yibin.enabled?'checked':''}> ${t('yibinEnabled')}</label>
+ <button class="btn dark" onclick="saveYibinSettings()">${t('save')}</button>
+ <h4 style="margin:16px 0 4px">${t('yibinPreregs')}</h4>
+ ${Object.keys(S.yibin.prereg).length?Object.entries(S.yibin.prereg).map(([a,r])=>`<div class="row"><div>${esc(r.handle||'')}<div class="mono mut">${esc(a)}</div></div><span class="pill pend">${esc(r.status)}</span></div>`).join(''):`<div class="empty">${t('none')}</div>`}
  <h4 style="margin:16px 0 4px">${t('offers')}</h4>
  ${S.offers.length?S.offers.map(o=>`<div class="row"><span>${esc(o.title)} • ${fmt(o.reward)} USDT</span>${o.live?`<button class="btn sm ghost" onclick="endOffer('${o.id}')">${t('endOffer')}</button>`:`<span class="pill end">${t('ended2')}</span>`}</div>`).join(''):`<div class="empty">${t('none')}</div>`}
  <h4 style="margin:16px 0 4px">${t('tasks')}</h4>
- ${S.tasks.length?S.tasks.map(x=>{const o=S.offers.find(o=>o.id===x.offerId);return `<div class="row"><div>${esc(o?o.title:'?')} • ${esc(x.user)}<div class="mono mut">${esc(x.tx)}</div></div>${x.status==='pending'?`<span><button class="btn sm grn" onclick="review('${x.id}',1)">${t('approve')}</button> <button class="btn sm ghost" onclick="review('${x.id}',0)">${t('reject')}</button></span>`:`<span class="pill">${t(x.status)}</span>`}</div>`}).join(''):`<div class="empty">${t('none')}</div>`}
+ ${S.tasks.length?S.tasks.map(x=>{const o=S.offers.find(o=>o.id===x.offerId);return `<div class="row"><div>${esc(o?o.title:(x.offerId==='yibin'?'YiBin':'?'))} • ${esc(x.user)}<div class="mono mut">${esc(x.tx)}</div></div>${x.status==='pending'?`<span><button class="btn sm grn" onclick="review('${x.id}',1)">${t('approve')}</button> <button class="btn sm ghost" onclick="review('${x.id}',0)">${t('reject')}</button></span>`:`<span class="pill">${t(x.status)}</span>`}</div>`}).join(''):`<div class="empty">${t('none')}</div>`}
  <h4 style="margin:16px 0 4px">${t('withdrawals')}</h4>
  ${S.withdrawals.length?S.withdrawals.map(w=>`<div class="row"><div>${fmt(w.amt)} USDT • ${esc(w.user)}<div class="mono mut">${esc(w.addr)}</div></div>${w.status==='pending'?`<button class="btn sm grn" onclick="markPaid('${w.id}')">${t('markPaid')}</button>`:`<span class="pill">${t('paid')}</span>`}</div>`).join(''):`<div class="empty">${t('none')}</div>`}`;
 }
@@ -590,10 +619,104 @@ function addOffer(){const title=document.getElementById('oTitle').value.trim(),
 function endOffer(id){const o=S.offers.find(o=>o.id===id);if(o)o.live=false;render()}
 function review(id,ok){const x=S.tasks.find(x=>x.id===id);if(!x||x.status!=='pending')return;
  x.status=ok?'approved':'rejected';
- if(ok){const o=S.offers.find(o=>o.id===x.offerId),r=o?o.reward:0;
-  S.balance+=r;S.earned=(S.earned||0)+r;hist(t('reward'),r,o?o.title:'')}
+ if(ok){const o=S.offers.find(o=>o.id===x.offerId),r=(x.reward!=null?x.reward:(o?o.reward:0));
+  S.balance+=r;S.earned=(S.earned||0)+r;hist(t('reward'),r,o?o.title:(x.offerId==='yibin'?'YiBin':''))}
  render()}
 function markPaid(id){const w=S.withdrawals.find(w=>w.id===id);if(w)w.status='paid';render()}
+/* ===== YiBin offer =====
+   Design: referrer stays the hub's node (their referral reward is theirs).
+   Cashback comes to the OWNER via pre-registering recipient = owner wallet
+   BEFORE the user mints. Start -> pre-register -> only then mint prompt.
+   Backend: POST /api/offers/yibin/preregister {wallet,handle}
+     -> {status:"recorded"|"pending"|"registered", registered:bool}
+   While API_BASE is empty the step is honestly "pending" (device-recorded
+   only) and the user is warned not to mint yet. No fake registered state. */
+const YIBIN_SALE='0xd3dd079b361Ee790134c89A72451bF8EBcf0a551';
+const YIBIN_TOKEN='0xA5ED4454479504891F49d61066D09D6ce8e7e35a97';
+let ybWallet=null,ybStarted=false;
+function yibinCard(){
+ const my=S.tasks.filter(x=>x.offerId==='yibin');
+ return `<div class="card"><div class="row" style="border:0;padding-top:0"><b>YiBin</b><span class="pill ${S.yibin.enabled?'':'end'}">${S.yibin.enabled?t('live'):t('ended2')}</span></div>
+ <p class="mut">${t('yibinDesc')}</p><p style="margin:8px 0">${t('reward')}: <span class="gold">${money(S.yibin.reward)}</span></p>
+ <p class="mut">${t('yibinCost')}</p>
+ ${my.map(x=>`<div class="row"><span class="mono">${esc(x.tx.slice(0,18))}…</span><span class="pill ${x.status==='pending'?'pend':x.status==='rejected'?'end':''}">${t(x.status)}</span></div>`).join('')}
+ ${S.yibin.enabled?`<button class="btn grn" onclick="openYibin()">${t('start')}</button>`:''}</div>`;
+}
+function yibinPrompt(w){
+ return `Mint the YiBin Phase-2 offer for my Agent ID wallet ${w?w.handle:''} (${w?w.addr:''}) on BNB Smart Chain.
+
+1. Verify on-chain first: YiBinSale contract ${YIBIN_SALE}, YiBin token ${YIBIN_TOKEN}. Confirm my wallet has an Agent ID handle and has NOT already completed 10 Phase-2 shares.
+2. Check the live Phase-2 price for 10 shares and my BNB balance. Show me the total cost preview and wait for my confirmation before sending anything.
+3. After I confirm, call mintPhase2(referrer) on YiBinSale 10 times (1 share per call), using the hub's active referrer node shown at aiwalletlumao.fun/#yibin. Simulate each call first; never send a failing transaction.
+4. After minting, sell the received YiBin tokens back to BNB (mind the sell tax and slippage; simulate first, preview, wait for my confirmation).
+5. Report every transaction hash, total BNB spent, and BNB received from the sale.`;
+}
+function openYibin(){
+ if(!ybWallet&&S.wallets.length)ybWallet=S.wallets[0].addr;
+ renderYibin();
+ document.getElementById('yibinSheet').classList.add('on');
+}
+function closeYibin(){document.getElementById('yibinSheet').classList.remove('on');render()}
+function renderYibin(){
+ const w=S.wallets.find(x=>x.addr===ybWallet)||S.wallets[0]||null;
+ if(w)ybWallet=w.addr;
+ const reg=w?S.yibin.prereg[w.addr.toLowerCase()]:null;
+ const started=ybStarted||!!reg;
+ let statusHtml='';
+ if(reg){
+  statusHtml=reg.status==='registered'?`<div class="okbox">${t('yibinPreregOk')}</div>`
+   :reg.status==='recorded'?`<div class="warnbox">${t('yibinPreregRecorded')}</div>`
+   :`<div class="warnbox">${t('yibinPreregPending')}</div>`;
+ }
+ document.getElementById('yibinBody').innerHTML=`
+ <p class="mut">${t('yibinDesc')}</p>
+ <p style="margin:10px 0">${t('reward')}: <span class="gold">${money(S.yibin.reward)}</span> · <span class="mut">${t('yibinCost')}</span></p>
+ <ol class="steps">${t('yibinSteps')}</ol>
+ ${S.wallets.length?`<div class="amtlbl">${t('yibinPickWallet')}</div>
+ <div class="wsel">${S.wallets.map(x=>`<button class="${w&&x.addr===w.addr?'on':''}" onclick="ybWallet='${x.addr}';renderYibin()">${esc(x.handle)}</button>`).join('')}</div>`
+ :`<div class="warnbox">${t('yibinNoWallet')}</div><button class="btn" onclick="closeYibin();go('agent')">${t('connect')}</button>`}
+ ${statusHtml}
+ ${w&&!started?`<button class="btn grn" onclick="startYibin()">${t('yibinStart')}</button>`:''}
+ ${w&&started?`<div class="amtlbl" style="margin-top:16px">${t('yibinPrompt')}</div>
+ <textarea class="prompt" id="ybPrompt" readonly>${esc(yibinPrompt(w))}</textarea>
+ <button class="btn dark" onclick="copyYibinPrompt()">${t('yibinCopyPrompt')}</button>
+ <input id="tx-yibin" placeholder="${t('txHash')}">
+ <button class="btn grn" onclick="submitProof('yibin');renderYibin()">${t('submitProof')}</button>`:''}`;
+}
+async function startYibin(){
+ const w=S.wallets.find(x=>x.addr===ybWallet)||S.wallets[0];
+ if(!w)return toast(t('yibinNoWallet'));
+ ybStarted=true;
+ let status='pending'; // API_BASE empty/unreachable: device-recorded only
+ if(API_BASE){
+  try{
+   const c=new AbortController(),tm=setTimeout(()=>c.abort(),8000);
+   const r=await fetch(API_BASE+'/api/offers/yibin/preregister',{method:'POST',
+    headers:{'Content-Type':'application/json','X-Init-Data':(tg&&tg.initData)||''},
+    body:JSON.stringify({wallet:w.addr,handle:w.handle,
+     userId:tgUser?String(tgUser.id):'guest',username:tgUser?(tgUser.username||''):''}),signal:c.signal});
+   clearTimeout(tm);
+   if(r.ok){const d=await r.json();status=d.registered?'registered':(d.status||'recorded')}
+  }catch(e){}
+ }
+ S.yibin.prereg[w.addr.toLowerCase()]={handle:w.handle,status,at:Date.now()};
+ save();renderYibin();
+}
+function copyYibinPrompt(){
+ const el=document.getElementById('ybPrompt');if(!el)return;
+ if(navigator.clipboard&&navigator.clipboard.writeText)
+  navigator.clipboard.writeText(el.value).then(()=>toast(t('copied')),()=>{el.select();toast(t('yibinCopyPrompt'))});
+ else{el.select();toast(t('yibinCopyPrompt'))}
+}
+function saveYibinSettings(){
+ const rec=document.getElementById('ybRecipient').value.trim();
+ const rew=parseFloat(document.getElementById('ybReward').value);
+ if(rec&&!isAddr(rec))return toast(t('badAddr'));
+ if(!(rew>=0))return toast(t('yibinUserReward'));
+ S.yibin.recipient=rec;S.yibin.reward=rew;
+ S.yibin.enabled=document.getElementById('ybEnabled').checked;
+ render();toast(t('saved'));
+}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;render()});
 render();fetchBalances();
 setInterval(()=>{if(page==='agent')fetchBalances()},60000);
