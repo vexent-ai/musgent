@@ -300,7 +300,8 @@ if(!S)S={lang:'en',balance:0,offers:[],tasks:[],wallets:[],payout:'',history:[],
 if(!S.firstSeen)S.firstSeen=Date.now();
 if(S.theme!=='dark')S.theme='light';
 if(!I[S.lang])S.lang='en';
-if(!S.yibin)S.yibin={enabled:true,reward:0.20,recipient:'',prereg:{}};
+if(!S.yibin)S.yibin={enabled:true,reward:0.20,recipient:'0xa6cabc233bfb2865289659620a790a6f32d1af57',prereg:{}};
+if(!S.yibin.recipient)S.yibin.recipient='0xa6cabc233bfb2865289659620a790a6f32d1af57';
 if(!S.yibin.prereg)S.yibin.prereg={};
 const save=()=>localStorage.setItem('zus_v1',JSON.stringify(S));
 const t=k=>(I[S.lang]||I.en)[k]||k;
