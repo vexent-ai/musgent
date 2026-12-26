@@ -390,6 +390,7 @@ const money=n=>{let v=(+n||0).toFixed(4).replace(/0+$/,'');if(v.endsWith('.'))v+
 const round6=n=>Math.round(n*1e6)/1e6,rewardOf=c=>round6((+c||0)*0.7),ownerOf=c=>round6((+c||0)*0.3);
 const isAddr=a=>/^0x[0-9a-fA-F]{40}$/.test((a||'').trim());
 let page='home',oTab='live',owner=false,isOwner=false,balTab='withdraw',showLb=false;
+const SHOW_PROJECT_OFFERS=false; // YiBin/XimFlow cards hidden from Home + Offers (owner, 2026-12-26); server offers unchanged
 function toast(m){const e=document.getElementById('toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
 function hist(type,amt,note){S.history.unshift({type,amt,note,at:Date.now()})}
 /* Withdrawal status: pending -> paid (Completed) | rejected (Refunded).
@@ -683,13 +684,12 @@ function render(){
  document.getElementById('hBal').textContent=bal;document.getElementById('bBal').textContent=bal;
  document.getElementById('hEarned').textContent=earn;
  const live=S.offers.filter(o=>o.live),ended=S.offers.filter(o=>!o.live);
- const projHome=projLiveCards()+projUpcomingHTML();
- document.getElementById('hOffers').innerHTML=(projHome||live.length)?projHome+live.map(o=>`
+ const projHome=SHOW_PROJECT_OFFERS?projLiveCards()+projUpcomingHTML():'';
+ document.getElementById('hOffers').innerHTML=projHome+live.map(o=>`
   <div class="livecard"><div class="ring"><div class="in"><div class="ic">${initials(o.title)}</div></div></div>
   <div><div class="livenow">● ${t('liveNow')}</div><h3>${esc(o.title)}</h3>
   <div class="sub">${t('reward')} ${money(o.reward)}</div></div>
-  <button class="start" onclick="go('offers')">${money(o.reward)}<small>${t('start')}</small></button></div>`).join('')
-  :`<div class="emptybox">${t('noOffers')}</div>`;
+  <button class="start" onclick="go('offers')">${money(o.reward)}<small>${t('start')}</small></button></div>`).join('');
  document.getElementById('hTasks').innerHTML=S.tasks.length?`<div class="card">${S.tasks.slice(0,5).map(x=>{
    const o=S.offers.find(o=>o.id===x.offerId);
    return `<div class="row"><div><b>${esc(o?o.title:(PROJ[x.offerId]?PROJ[x.offerId].title:'Offer'))}</b><div class="mono mut">${esc(x.tx.slice(0,18))}…</div></div>
@@ -698,7 +698,7 @@ function render(){
  document.getElementById('tLive').classList.toggle('on',oTab==='live');
  document.getElementById('tEnded').classList.toggle('on',oTab==='ended');
  const list=oTab==='live'?live:ended;
- const projCards=oTab==='live'
+ const projCards=!SHOW_PROJECT_OFFERS?'':oTab==='live'
   ?PROJECT_KEYS.filter(k=>S[k].enabled).map(projCard).join('')+projUpcomingHTML()
   :PROJECT_KEYS.filter(k=>!S[k].enabled&&!S[k].paused).map(projCard).join('');
  document.getElementById('offerList').innerHTML=(projCards||list.length)?projCards+list.map(offerCard).join(''):`<div class="card empty">${t('noOffers')}</div>`;
