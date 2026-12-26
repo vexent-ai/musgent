@@ -861,10 +861,9 @@ function renderOwner(){
 function ownerStatsLocal(){
  const stats=(id,title,live,joinedIds)=>{
   const tasks=S.tasks.filter(x=>x.offerId===id);
-  const started=new Set([...joinedIds,...tasks.map(x=>String(x.userId||x.wallet||x.id))]);
-  const completed=new Set(tasks.filter(x=>x.status==='approved')
-   .map(x=>String(x.userId||x.wallet||x.id)));
-  return{id,title,live:!!live,joined:started.size,started:started.size,completed:completed.size};
+  const joined=new Set([...joinedIds,...tasks.map(x=>String(x.userId||x.wallet||x.id))]);
+  return{id,title,live:!!live,joined:joined.size,started:tasks.length,
+   completed:tasks.filter(x=>x.status==='approved').length};
  };
  return{offers:[
    ...PROJECT_KEYS.map(k=>stats(k,PROJ[k].title,S[k].enabled,Object.keys(S[k].prereg||{}))),
@@ -911,6 +910,12 @@ async function openOwnerPage(){
  await fetchAdmin();renderOwnerPage();
 }
 function closeOwnerPage(){document.getElementById('ownerSheet').classList.remove('on');render()}
+setInterval(async()=>{const sh=document.getElementById('ownerSheet');
+ if(!owner||!sh||!sh.classList.contains('on'))return;
+ const inp=document.activeElement;
+ if(inp&&inp.tagName==='INPUT'&&inp.value)return;
+ const before=JSON.stringify(A.stats);await fetchAdmin();
+ if(JSON.stringify(A.stats)!==before)renderOwnerPage()},15000);
 async function fetchAdmin(){
  if(!adminSession)return;
  try{
