@@ -349,10 +349,10 @@ if(!(S.yibin.cost>0))S.yibin.cost=0.00514;
 if(!(S.yibin.costUpdatedAt>0))S.yibin.costUpdatedAt=0;
 if(!(S.yibin.cashback>0))S.yibin.cashback=0.29;
 S.yibin.reward=Math.round(S.yibin.cashback*0.8*1e6)/1e6; // user reward computed from cashback
-if(!S.ximflow)S.ximflow={enabled:false,paused:true,cashback:1.5,reward:1.2,recipient:'0xa6cabc233bfb2865289659620a790a6f32d1af57',prereg:{},cost:0.02146,costUpdatedAt:0};
+if(!S.ximflow)S.ximflow={enabled:false,paused:true,pauseReason:'ended',soldOut:true,cashback:3,reward:2.4,recipient:'0xa6cabc233bfb2865289659620a790a6f32d1af57',prereg:{},cost:0.06482,costUpdatedAt:0};
 if(!S.ximflow.prereg)S.ximflow.prereg={};
-if(!(S.ximflow.cost>0))S.ximflow.cost=0.02146;
-if(!(S.ximflow.cashback>0))S.ximflow.cashback=1.5;
+if(!(S.ximflow.cost>0))S.ximflow.cost=0.06482;
+if(!(S.ximflow.cashback>0))S.ximflow.cashback=3;
 S.ximflow.reward=Math.round(S.ximflow.cashback*0.8*1e6)/1e6;
 const save=()=>localStorage.setItem('zus_v1',JSON.stringify(S));
 const t=k=>(I[S.lang]||I.en)[k]||k;
@@ -362,7 +362,7 @@ const money=n=>{let v=(+n||0).toFixed(4).replace(/0+$/,'');if(v.endsWith('.'))v+
 const round6=n=>Math.round(n*1e6)/1e6,rewardOf=c=>round6((+c||0)*0.8),ownerOf=c=>round6((+c||0)*0.2);
 const isAddr=a=>/^0x[0-9a-fA-F]{40}$/.test((a||'').trim());
 let page='home',oTab='live',owner=false,isOwner=false,balTab='withdraw',showLb=false;
-const SHOW_PROJECT_OFFERS=true; // YiBin/XimFlow cards restored (owner, 2026-12-26)
+const SHOW_PROJECT_OFFERS=true; // YiBin live card; XimFlow in Offers>Ended (owner, 2026-12-26)
 function toast(m){const e=document.getElementById('toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
 function hist(type,amt,note){S.history.unshift({type,amt,note,at:Date.now()})}
 /* Withdrawal status: pending -> paid (Completed) | rejected (Refunded).
@@ -669,8 +669,8 @@ function render(){
  document.getElementById('tEnded').classList.toggle('on',oTab==='ended');
  const list=oTab==='live'?live:ended;
  const projCards=!SHOW_PROJECT_OFFERS?'':oTab==='live'
-  ?PROJECT_KEYS.filter(k=>S[k].enabled).map(projCard).join('')+projUpcomingHTML()
-  :PROJECT_KEYS.filter(k=>!S[k].enabled&&!S[k].paused).map(projCard).join('');
+  ?PROJECT_KEYS.filter(k=>S[k].enabled&&!projEnded(k)).map(projCard).join('')+projUpcomingHTML()
+  :PROJECT_KEYS.filter(k=>projEnded(k)||(!S[k].enabled&&!S[k].paused)).map(projCard).join('');
  document.getElementById('offerList').innerHTML=(projCards||list.length)?projCards+list.map(offerCard).join(''):`<div class="card empty">${t('noOffers')}</div>`;
  document.getElementById('wCount').textContent=t('myWallets')+' · '+S.wallets.length+'/1';
  const cb=document.getElementById('connectBtn');
@@ -908,7 +908,7 @@ async function rejectWd(id){
  if(w&&w.status==='pending'){w.status='rejected';w.rejectedAt=Date.now();
   S.balance=round6(S.balance+w.amt)}
  render();renderOwnerPage()}
-/* ===== Hub offers (YiBin + XimFlow, same rules) =====
+/* ===== Hub offers (YiBin + XimFlow; sold-out/ended -> Offers>Ended) =====
    Design: referrer stays the hub's node (their referral reward is theirs).
    Cashback comes to the OWNER via pre-registering recipient = owner wallet
    BEFORE the user mints. Start -> pre-register -> only then mint prompt.
@@ -937,6 +937,9 @@ let curProj='yibin';
 const P=()=>S[curProj];
 let ybWallets={yibin:null,ximflow:null},ybStarted=false,ybTab='task',ybPick=false;
 let ybLbs={yibin:null,ximflow:null},ybQueues={yibin:[],ximflow:[]},ybPoll=null,ybAgoTimer=null;
+/* Sold-out / ended projects leave Home + Offers>Live and show only in
+   Offers>Ended (auto, from server soldOut/pauseReason/supply). */
+function projEnded(k){const x=S[k]||{};return !!x.soldOut||['ended','sold out','archived','sale ended'].includes(x.pauseReason)||(x.supplyProgress!=null&&x.supplyProgress>=0.9999)}
 function fmtLeftPct(v){return v===null?'—%':(v>0&&v<0.1?'<0.1%':v.toFixed(1)+'%')}
 function fmtMintedPct(v){return v===null?'—':(v>99.9&&v<100?'>99.9%':v.toFixed(1)+'%')}
 function projLeftPct(k){
@@ -945,7 +948,7 @@ function projLeftPct(k){
  return (sp!=null&&sp>0)?Math.max(0,100-sp*100):null;
 }
 function projLiveCards(){
- return PROJECT_KEYS.filter(k=>S[k].enabled).map(k=>{
+ return PROJECT_KEYS.filter(k=>S[k].enabled&&!projEnded(k)).map(k=>{
   const left=projLeftPct(k);
   const icon=PROJ[k].logo?`<img src="${PROJ[k].logo}" alt="" style="width:52px;height:52px;border-radius:16px;object-fit:cover">`
    :`<div class="ic">${PROJ[k].icon}</div>`;
@@ -956,7 +959,7 @@ function projLiveCards(){
  }).join('');
 }
 function projUpcomingHTML(){
- const up=PROJECT_KEYS.filter(k=>!S[k].enabled&&S[k].paused);
+ const up=PROJECT_KEYS.filter(k=>!S[k].enabled&&S[k].paused&&!projEnded(k));
  if(!up.length)return '';
  return `<h2 class="sec">${t('upcomingOffers')}</h2>`+up.map(k=>{const off=S[k].pauseReason==='closed';return `
   <button class="upcard" onclick="openProj('${k}')">
@@ -964,11 +967,11 @@ function projUpcomingHTML(){
    <div><h3>${PROJ[k].name}</h3><div class="sub"><i></i>${off?t('off'):t('comingSoon')}</div></div>
    <span class="soonpill">${off?t('off'):t('soon')}</span><span class="chev">›</span></button>`}).join('');
 }
-function projCard(k){
- return `<div class="card"><div class="row" style="border:0;padding-top:0"><b>${PROJ[k].title}</b><span class="pill ${S[k].enabled?'':'end'}">${S[k].enabled?t('live'):t('ended2')}</span></div>
+function projCard(k){const ended=projEnded(k)||!S[k].enabled;
+ return `<div class="card"><div class="row" style="border:0;padding-top:0"><b>${PROJ[k].name}</b><span class="pill ${ended?'end':''}">${ended?t('ended2'):t('live')}</span></div>
  <p class="mut">${t(PROJ[k].desc)}</p><p style="margin:8px 0">${t('reward')}: <span class="gold">${money(S[k].reward)}</span></p>
  <p class="mut">${t('yibinCost')}</p>
- ${S[k].enabled?`<button class="btn grn" onclick="openProj('${k}')">${t('start')}</button>`:''}</div>`;
+ ${!ended?`<button class="btn grn" onclick="openProj('${k}')">${t('start')}</button>`:''}</div>`;
 }
 function yibinPrompt(w){
  return `Mint the YiBin Phase-2 offer for my Agent ID wallet ${w?w.handle:''} (${w?w.addr:''}) on BNB Smart Chain.
@@ -1089,7 +1092,7 @@ async function fetchYibinQueue(){
 }
 async function fetchYibinConfig(){
  try{const r=await api('/api/offers/'+curProj);
-  if(r.ok&&r.data){P().enabled=!!r.data.enabled;P().paused=!!r.data.paused;P().pauseReason=r.data.pauseReason||'';
+  if(r.ok&&r.data){P().enabled=!!r.data.enabled;P().paused=!!r.data.paused;P().pauseReason=r.data.pauseReason||'';P().soldOut=!!r.data.soldOut;
    if(r.data.cashback>0)P().cashback=r.data.cashback;
    if(r.data.reward!=null)P().reward=r.data.reward;
    if(r.data.cost>0)P().cost=r.data.cost;
@@ -1269,7 +1272,7 @@ async function syncAll(force){
     S[k].reward=r.data.reward;
     if(r.data.cost>0)S[k].cost=r.data.cost;
     if(r.data.costUpdatedAt>0)S[k].costUpdatedAt=r.data.costUpdatedAt;
-    if(r.data.supplyProgress!=null)S[k].supplyProgress=r.data.supplyProgress;
+    if(r.data.supplyProgress!=null)S[k].supplyProgress=r.data.supplyProgress;S[k].soldOut=!!r.data.soldOut;
     if(r.data.liquidityUsd!=null)S[k].liquidityUsd=r.data.liquidityUsd;
     if(r.data.estLossUsd!=null)S[k].estLossUsd=r.data.estLossUsd}
   }
