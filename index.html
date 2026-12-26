@@ -691,10 +691,10 @@ function fmtDateTime(ts){if(!ts)return '';
   +', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false})}
 function jobCard(x){
  const name=PROJ[x.offerId]?PROJ[x.offerId].name:(x.offerId||'Offer');
- const loss=x.lossUsd,lossBnb=x.lossBnb;
- const costHtml=loss==null?`<div class="jcv">—</div>`
-  :`<div class="jcv">${loss>=0?'−':'+'}$${Math.abs(loss).toFixed(2)}</div>
-    <div class="jcb">${lossBnb!=null?Math.abs(lossBnb).toFixed(5)+' BNB':''}</div>`;
+ const cost=x.lossUsd,costBnb=x.lossBnb;
+ const costHtml=cost==null?`<div class="jcv">—</div>`
+  :`<div class="jcv">−$${Math.abs(cost).toFixed(2)}</div>
+    <div class="jcb">${costBnb!=null?Math.abs(costBnb).toFixed(5)+' BNB':''}</div>`;
  return `<div class="jobcard">
   <div class="jt"><div class="jn">Zus Pay ${x.jobNo?`<span>#${x.jobNo}</span>`:''}</div>
   <div class="done">${t('jobDone')}</div></div>
