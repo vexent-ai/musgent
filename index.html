@@ -8,7 +8,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--bg:#fff;--card:#f6f6f4;--ink:#141414;--mut:#8a8a86;--red:#e8232a;--grn:#16b364;--grnbg:#e2f5e9;--gold:#ffc233;--purple:#7c3aed}
+:root{--bg:#fff;--card:#f6f6f4;--ink:#141414;--mut:#8a8a86;--red:#e8232a;--grn:#16b364;--grnbg:#e2f5e9;--gold:#ffc233;--purple:#7c3aed;--line:#e8e8e3;--segon:#fff}
+body.dark{--bg:#121211;--card:#1f1f1d;--ink:#f5f5f1;--mut:#a9a9a2;--line:#2c2c2a;--segon:#343431;color-scheme:dark}
+body.dark .hero:before{opacity:.28}
+body.dark .livecard{color:#141414}
+body.dark .paycard{background:var(--card);border-color:transparent}
 body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;padding-bottom:92px}
 .wrap{max-width:520px;margin:0 auto;padding:14px 18px}
 header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
@@ -18,10 +22,10 @@ h1{font-size:21px;font-weight:800;letter-spacing:-.3px}
 .bell svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .lang{display:flex;background:var(--card);border-radius:99px;padding:4px}
 .lang button{border:0;background:none;color:#555;padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer}
-.lang button.on{background:#141414;color:#fff}
+.lang button.on{background:var(--ink);color:var(--bg)}
 .hero{text-align:center;padding:34px 10px 26px;position:relative}
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(55% 70% at 50% 45%,#f3d7e8 0%,#e9def7 45%,transparent 75%);opacity:.85;z-index:-1}
-.hero .lbl{color:#777;font-size:15px;font-weight:600}
+.hero .lbl{color:var(--mut);font-size:15px;font-weight:600}
 .bal{font-size:64px;font-weight:900;letter-spacing:-2px;line-height:1.1}
 .earned{display:inline-block;margin-top:12px;background:#dff3e6;color:#0d8a4d;font-weight:700;font-size:15px;padding:9px 18px;border-radius:99px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 22px}
@@ -40,23 +44,23 @@ h1{font-size:21px;font-weight:800;letter-spacing:-.3px}
 .start{margin-left:auto;flex:none;background:var(--grn);color:#fff;border:0;border-radius:18px;padding:14px 18px;font-size:19px;font-weight:800;cursor:pointer;text-align:center;line-height:1.15}
 .start small{display:block;font-size:13px;font-weight:700}
 h2.sec{font-size:21px;font-weight:800;margin:22px 0 12px}
-.emptybox{background:var(--card);border-radius:22px;padding:30px 16px;text-align:center;color:#777;font-size:16px;font-weight:600}
+.emptybox{background:var(--card);border-radius:22px;padding:30px 16px;text-align:center;color:var(--mut);font-size:16px;font-weight:600}
 .card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px}
 .card h3{font-size:18px;margin-bottom:6px}
 .tabs{display:flex;gap:8px;margin:10px 0 14px}
 .tabs button{flex:1;padding:12px;border-radius:14px;border:0;background:var(--card);color:#777;cursor:pointer;font-weight:700;font-size:15px}
-.tabs button.on{background:#141414;color:#fff}
-input,textarea,select{width:100%;background:#fff;color:var(--ink);border:1.5px solid #e5e5e0;border-radius:14px;padding:13px;margin:6px 0;font-size:15px;outline:none}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+input,textarea,select{width:100%;background:var(--bg);color:var(--ink);border:1.5px solid #e5e5e0;border-radius:14px;padding:13px;margin:6px 0;font-size:15px;outline:none}
 input:focus,textarea:focus{border-color:var(--purple)}
 .btn{width:100%;background:var(--red);color:#fff;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px}
 .btn.grn{background:var(--grn)} .btn.dark{background:#141414}
-.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid #ddd}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1.5px solid #ddd}
 .btn.sm{width:auto;padding:8px 14px;font-size:13px;margin:0}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #e8e8e3}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border:0}.mut{color:var(--mut);font-size:13px}.gold{color:#b8860b;font-weight:800}
 .pill{font-size:11px;padding:4px 10px;border-radius:99px;background:#dff3e6;color:#0d8a4d;font-weight:800;white-space:nowrap}
 .pill.end{background:#fde3e4;color:var(--red)} .pill.pend{background:#fff3d6;color:#b8860b}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;z-index:9;padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;z-index:9;padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;background:none;border:0;color:#999;padding:9px 2px 12px;font-size:12px;font-weight:600;cursor:pointer}
 nav button .nic{width:52px;height:34px;margin:0 auto 3px;border-radius:99px;display:grid;place-items:center}
 nav button svg{width:23px;height:23px;stroke:#999;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -72,33 +76,33 @@ a{color:var(--purple);word-break:break-all} .mono{font-family:ui-monospace,monos
 .statcard{background:var(--card);border-radius:24px;padding:22px 18px}
 .statcard .amt{font-size:30px;font-weight:900;letter-spacing:-.5px}
 .statcard .amt.bnb{color:#b8860b}.statcard .amt.usdt{color:#0d8a4d}
-.statcard .sub{color:#777;font-size:15px;margin-top:6px;line-height:1.35}
+.statcard .sub{color:var(--mut);font-size:15px;margin-top:6px;line-height:1.35}
 .wrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 2px 10px}
 .wrow b{font-size:16px}.wrow span{color:var(--mut);font-size:14px;text-align:right}
 .pbar{height:6px;background:#f0f0ec;border-radius:99px;overflow:hidden;margin-bottom:20px}
 .pbar i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .3s}
 .bigbtn{width:100%;background:var(--red);color:#fff;border:0;border-radius:20px;padding:20px;font-size:18px;font-weight:800;cursor:pointer}
-.caption{text-align:center;color:#777;font-size:15px;margin:16px 0 8px}
+.caption{text-align:center;color:var(--mut);font-size:15px;margin:16px 0 8px}
 .connectbox{display:none}.connectbox.on{display:block}
 .wbal{text-align:right;font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap}
 .wbal .b{color:#b8860b}.wbal .u{color:#0d8a4d}
-.sheet{position:fixed;inset:0;background:#fff;z-index:30;display:none;overflow-y:auto}
+.sheet{position:fixed;inset:0;background:var(--bg);color:var(--ink);z-index:30;display:none;overflow-y:auto}
 .sheet.on{display:block}
 .sheet .in2{max-width:520px;margin:0 auto;padding:16px 18px 40px}
 .sheethead{display:flex;align-items:center;gap:14px;font-size:20px;font-weight:800;margin:6px 0 26px}
-.sheethead button{background:none;border:0;font-size:30px;line-height:1;cursor:pointer;padding:2px 6px}
+.sheethead button{background:none;border:0;color:var(--ink);font-size:30px;line-height:1;cursor:pointer;padding:2px 6px}
 .qrhead{text-align:center;font-size:19px;font-weight:800;margin-bottom:26px}
 .qrbox{display:grid;place-items:center;min-height:248px}
 .qrbox img,.qrbox canvas{width:248px;height:248px}
 .spin{width:54px;height:54px;border-radius:50%;border:4px solid #eee;border-top-color:var(--red);animation:sp 0.9s linear infinite;margin:40px auto 18px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .creating{text-align:center;font-size:18px;font-weight:700}
-.exp{text-align:center;color:#777;font-weight:600;margin:22px 0 8px}
+.exp{text-align:center;color:var(--mut);font-weight:600;margin:22px 0 8px}
 .expbar{height:5px;background:#e8f5ec;border-radius:99px;overflow:hidden;margin:0 6px 18px}
 .expbar i{display:block;height:100%;background:#22c55e;border-radius:99px;transition:width 1s linear}
 .qrbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.qrbtns button{background:var(--card);border:0;border-radius:18px;padding:17px 8px;font-size:16px;font-weight:800;cursor:pointer}
-.waiting{text-align:center;color:#777;font-size:15px;margin:18px 0}
+.qrbtns button{background:var(--card);color:var(--ink);border:0;border-radius:18px;padding:17px 8px;font-size:16px;font-weight:800;cursor:pointer}
+.waiting{text-align:center;color:var(--mut);font-size:15px;margin:18px 0}
 .balcard{position:relative;overflow:hidden;border-radius:28px;padding:26px 24px 24px;color:#fff;background:linear-gradient(120deg,#241536 0%,#3d1530 55%,#7a1626 100%);margin-bottom:16px}
 .balcard .avail{color:#e8dce4;font-size:16px;font-weight:600}
 .balcard .bbal{text-align:left;padding:6px 0 14px;color:#fff}
@@ -107,22 +111,51 @@ a{color:var(--purple);word-break:break-all} .mono{font-family:ui-monospace,monos
 .balcard img{position:absolute;right:18px;top:50%;transform:translateY(-50%);width:96px;height:96px;object-fit:cover;border-radius:24px;opacity:.95}
 .seg{display:flex;background:var(--card);border-radius:20px;padding:6px;margin-bottom:16px}
 .seg button{flex:1;border:0;background:none;padding:15px;border-radius:16px;font-size:17px;font-weight:700;color:#777;cursor:pointer}
-.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 10px #0001}
+.seg button.on{background:var(--segon);color:var(--ink);box-shadow:0 2px 10px #0001}
 .paycard{background:#fbfbf8;border:1px solid #f0f0ea;border-radius:26px;padding:22px 20px;margin-bottom:20px}
 .paycard h3{font-size:19px;margin-bottom:10px}
 .paycard input{background:var(--card);border:0;border-radius:18px;padding:18px;font-size:17px}
-.paycap{color:#666;font-size:15px;line-height:1.45;margin:8px 2px 4px}
+.paycap{color:var(--mut);font-size:15px;line-height:1.45;margin:8px 2px 4px}
 .amtlbl{font-size:17px;font-weight:700;margin:4px 0 10px}
 .amtbox{position:relative}
 .amtbox input{background:var(--card);border:0;border-radius:20px;padding:20px 84px 20px 20px;font-size:24px;font-weight:800;margin:0}
 .amtbox span{position:absolute;right:20px;top:50%;transform:translateY(-50%);color:#777;font-weight:800;font-size:17px}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
-.chips button{background:var(--card);border:0;border-radius:18px;padding:17px 4px;font-size:17px;font-weight:800;cursor:pointer}
-.wdrules{color:#666;font-size:15px;line-height:1.45;margin:6px 2px 16px}
+.chips button{background:var(--card);color:var(--ink);border:0;border-radius:18px;padding:17px 4px;font-size:17px;font-weight:800;cursor:pointer}
+.wdrules{color:var(--mut);font-size:15px;line-height:1.45;margin:6px 2px 16px}
 .wdbtn{width:100%;background:var(--red);color:#fff;border:0;border-radius:20px;padding:20px;font-size:18px;font-weight:800;cursor:pointer}
 .wdbtn:disabled{background:#f3a7ab;cursor:not-allowed}
 .trlink{display:block;margin:16px auto 0;background:none;border:0;color:var(--purple);font-size:15px;font-weight:700;cursor:pointer}
 
+
+.profhead{display:flex;align-items:center;gap:16px;margin:20px 0 20px}
+.profava{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;background:linear-gradient(135deg,#7c3aed,#e8232a);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:900}
+.profhead .pname{font-size:24px;font-weight:900;letter-spacing:-.3px}
+.profhead .puser{color:var(--mut);font-size:16px;margin-top:2px}
+.profhead .psince{color:var(--mut);font-size:15px;margin-top:2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duocard{background:var(--card);border-radius:24px;padding:22px 18px;cursor:pointer}
+.duocard .amt{font-size:30px;font-weight:900;letter-spacing:-.5px}
+.duocard .sub{color:var(--mut);font-size:15px;margin-top:6px}
+.statcard .big{font-size:26px;font-weight:900;letter-spacing:-.3px}
+.lbcard{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:24px;padding:20px 18px;margin-top:14px;cursor:pointer}
+.lbcard .trophy{font-size:34px}
+.lbcard b{font-size:19px}
+.lbcard .sub{color:var(--mut);font-size:15px;margin-top:3px;line-height:1.35}
+.lbcard .rank{margin-left:auto;font-weight:900;font-size:17px;white-space:nowrap}
+.setrow{display:flex;align-items:center;gap:16px;padding:18px 2px;border-bottom:1px solid var(--line);cursor:pointer;color:var(--ink);text-decoration:none}
+.setrow:last-of-type{border-bottom:0}
+.setrow .sic{width:52px;height:52px;flex:none;border-radius:16px;background:var(--card);display:grid;place-items:center;overflow:hidden}
+.setrow .sic svg{width:25px;height:25px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.setrow .sic img{width:52px;height:52px;object-fit:cover}
+.setrow b{font-size:18px}
+.setrow .sub{color:var(--mut);font-size:15px;margin-top:2px}
+.setrow .ext{margin-left:auto;color:var(--mut);font-size:20px}
+.appear{display:flex;background:var(--card);border-radius:16px;padding:4px;margin-left:auto}
+.appear button{border:0;background:none;color:var(--mut);padding:10px 18px;border-radius:13px;font-size:15px;font-weight:700;cursor:pointer}
+.appear button.on{background:var(--red);color:#fff}
+.rulesbody{font-size:16px;line-height:1.65;color:var(--ink)}
+.rulesbody li{margin:0 0 12px 20px}
 </style></head><body><div class="wrap">
 <header><img src="logo.jpg" alt="Zus Pay"><h1>Zus Pay</h1>
 <button class="bell" onclick="toast(t('noNotif'))" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></button>
@@ -190,11 +223,37 @@ a{color:var(--purple);word-break:break-all} .mono{font-family:ui-monospace,monos
 </section>
 
 <section class="page" id="p-profile">
- <div class="card"><h3 data-i="profile"></h3><div id="profInfo"></div>
- <label class="mut" data-i="payoutWallet"></label><input id="payout" placeholder="0x…">
- <button class="btn dark" onclick="savePayout()" data-i="save"></button></div>
- <div class="card"><h3>🏆 <span data-i="leaderboard"></span></h3><div id="lbList"></div></div>
- <div class="card"><h3 data-i="owner"></h3><div id="ownerBox"></div></div>
+ <div id="profInfo"></div>
+ <div class="duo">
+  <div class="duocard" onclick="go('balance')"><div class="amt" id="profBal">$0.00</div><div class="sub"><span data-i="botBalance"></span> ›</div></div>
+  <div class="duocard" onclick="go('balance')"><div class="amt" id="profEarned">$0.00</div><div class="sub"><span data-i="totalEarned"></span> ›</div></div>
+ </div>
+ <h2 class="sec" data-i="myAccount"></h2>
+ <div class="duo" id="profStats"></div>
+ <div class="lbcard" onclick="toggleLb()"><div class="trophy">🏆</div>
+  <div><b data-i="leaderboard"></b><div class="sub" data-i="lbSub"></div></div>
+  <div class="rank">#- ›</div></div>
+ <div class="card" id="lbBox" style="display:none;margin-top:12px"><div id="lbList"></div></div>
+ <h2 class="sec" data-i="payoutHeading"></h2>
+ <div class="paycard"><h3 data-i="addPayout"></h3>
+  <input id="payout" placeholder="0x...">
+  <p class="paycap" data-i="payoutCaption"></p>
+  <button class="btn" onclick="savePayout()" data-i="save"></button></div>
+ <div class="setrow" onclick="toggleLang()">
+  <div class="sic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div>
+  <div><b data-i="language"></b><div class="sub">বাংলা · English</div></div></div>
+ <div class="setrow" style="cursor:default">
+  <div class="sic"><svg viewBox="0 0 24 24"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></div>
+  <div><b data-i="appearance"></b></div>
+  <div class="appear"><button id="thLight" onclick="setTheme('light')" data-i="light"></button><button id="thDark" onclick="setTheme('dark')" data-i="dark"></button></div></div>
+ <div class="setrow" onclick="openRules()">
+  <div class="sic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+  <div><b data-i="helpRules"></b></div></div>
+ <a class="setrow" href="https://t.me/Shimul004" target="_blank" rel="noopener">
+  <div class="sic"><img src="logo.jpg" alt="Zus Pay"></div>
+  <div><b data-i="support"></b><div class="sub">@Shimul004</div></div>
+  <div class="ext">↗</div></a>
+ <div class="card" style="margin-top:18px"><h3 data-i="owner"></h3><div id="ownerBox"></div></div>
 </section>
 </div>
 <div class="sheet" id="connectSheet"><div class="in2">
@@ -211,15 +270,21 @@ a{color:var(--purple);word-break:break-all} .mono{font-family:ui-monospace,monos
  <p class="caption" data-i="savedQr"></p>
  <p class="waiting" id="qrWaiting"></p>
 </div></div>
+<div class="sheet" id="rulesSheet"><div class="in2">
+ <div class="sheethead"><button onclick="closeRules()" aria-label="Back">‹</button><span data-i="helpRules"></span></div>
+ <div class="rulesbody" id="rulesBody"></div>
+</div></div>
 <nav id="nav"></nav><div id="toast"></div>
 <script>
 const I={
-en:{botBalance:"Bot balance",earnedTotal:"earned in total",withdraw:"Withdraw",transfer:"Transfer",history:"History",connect:"Connect",liveNow:"Live now",start:"Start ›",recentTasks:"Recent tasks",finishedHere:"Your finished tasks will show here",noNotif:"No new notifications",live:"Live",ended:"Ended",agentId:"Agent ID Wallets",navAgent:"Agent ID",agentHint:"Connect up to 3 Agent ID wallets. Offers are minted from these wallets.",balance:"Balance",offers:"Offers",home:"Home",profile:"Profile",withdrawHint:"Payouts are processed manually by the owner.",requestWithdraw:"Request Withdraw",payoutWallet:"Payout Wallet (BSC)",save:"Save",leaderboard:"Leaderboard",owner:"Owner Panel",noOffers:"No offers yet. New offers coming soon!",reward:"Reward",submitProof:"Submit Proof",txHash:"Mint tx hash (0x…)",ended2:"Ended",pending:"Pending",approved:"Approved",rejected:"Rejected",paid:"Paid",saved:"Saved ✓",badAddr:"Invalid BSC address",badHandle:"Handle must end with .ai",maxW:"Max 3 wallets",dup:"Already added",noBal:"Insufficient balance",reqSent:"Withdraw requested ✓",trSent:"Transfer recorded ✓",proofSent:"Proof submitted ✓ Owner will review.",addOffer:"Add Offer",title:"Offer title",desc:"Description / mint instructions",link:"Offer link (https://…)",endOffer:"End",approve:"Approve",reject:"Reject",markPaid:"Mark Paid",unlock:"Unlock",setPin:"Set owner PIN",pin:"Owner PIN",wrongPin:"Wrong PIN",tasks:"Submitted Proofs",withdrawals:"Withdraw Requests",none:"None yet",remove:"Remove",guest:"Guest",bnbAcross:"BNB · Across all wallets",usdtAcross:"USDT · Across all wallets",myWallets:"My wallets",upTo20:"Up to 3 wallets per user",connectNew:"+ Connect a new wallet",connectCaption:"To any of your wallets or any other address",connectWallet:"Connect a wallet",scanQr:"Open the Binance app and scan this QR",creatingQr:"Creating your QR code...",qrExpires:"QR expires in",qrExpired:"QR expired",refreshQr:"Refresh QR",downloadQr:"Download QR",copyLink:"Copy link",copied:"Link copied ✓",openBinance:"Open in Binance",savedQr:"Saved the QR? In Binance tap Scan and pick the picture from your gallery.",waitingScan:"⏳ Waiting for you to scan... it connects by itself",connectedOk:"Wallet connected ✓",availWithdraw:"Available to withdraw",addPayout:"Add your payout address",payoutCaption:"Your BNB Chain (BEP-20) address — saved, no need to enter it again",amountUsdt:"Amount (USDT)",all:"All",wdRules:"Minimum $0.20 · Max $20 per withdrawal · $1 or more: no fee",withdrawNow:"Withdraw now",minWd:"Minimum withdraw $0.20",maxWd:"Max $20 per withdrawal",transferLink:"Transfer to another user"},
-bn:{botBalance:"Bot balance",earnedTotal:"mot earn korecho",withdraw:"Withdraw",transfer:"Transfer",history:"History",connect:"Connect",liveNow:"Live ache",start:"Start ›",recentTasks:"Recent tasks",finishedHere:"Shesh kora task gula ekhane dekhabe",noNotif:"Notun notification nai",live:"Live",ended:"Ended",agentId:"Agent ID Wallet",navAgent:"Agent ID",agentHint:"3 ta porjonto Agent ID wallet connect koro. Offer egula thekei mint hobe.",balance:"Balance",offers:"Offers",home:"Home",profile:"Profile",withdrawHint:"Payout owner manually pathabe.",requestWithdraw:"Withdraw Request",payoutWallet:"Payout Wallet (BSC)",save:"Save",leaderboard:"Leaderboard",owner:"Owner Panel",noOffers:"Ekhono offer nai. Shighroi asche!",reward:"Reward",submitProof:"Proof Submit",txHash:"Mint tx hash (0x…)",ended2:"Ended",pending:"Pending",approved:"Approved",rejected:"Rejected",paid:"Paid",saved:"Save hoyeche ✓",badAddr:"BSC address thik na",badHandle:"Handle .ai diye shesh hote hobe",maxW:"Max 3 wallet",dup:"Agei add kora ache",noBal:"Balance kom",reqSent:"Withdraw request geche ✓",trSent:"Transfer record hoyeche ✓",proofSent:"Proof submit hoyeche ✓ Owner check korbe.",addOffer:"Offer Add",title:"Offer title",desc:"Description / mint instruction",link:"Offer link (https://…)",endOffer:"End",approve:"Approve",reject:"Reject",markPaid:"Mark Paid",unlock:"Unlock",setPin:"Owner PIN set koro",pin:"Owner PIN",wrongPin:"PIN bhul",tasks:"Submit Kora Proof",withdrawals:"Withdraw Request",none:"Ekhono nai",remove:"Remove",guest:"Guest",bnbAcross:"BNB · Sob wallet miliye",usdtAcross:"USDT · Sob wallet miliye",myWallets:"Amar wallet",upTo20:"Ekjon user 3 ta porjonto wallet",connectNew:"+ Notun wallet connect koro",connectCaption:"Tomar jekono wallet ba onno jekono address-e",connectWallet:"Wallet connect koro",scanQr:"Binance app khule ei QR scan koro",creatingQr:"QR code toiri hocche...",qrExpires:"QR expire hobe",qrExpired:"QR expire hoye geche",refreshQr:"Notun QR nao",downloadQr:"QR Download",copyLink:"Link copy",copied:"Link copy hoyeche ✓",openBinance:"Binance-e kholo",savedQr:"QR save korecho? Binance-e Scan tap kore gallery theke photo ta nao.",waitingScan:"⏳ Scan-er opekkha... nijei connect hoye jabe",connectedOk:"Wallet connect hoyeche ✓",availWithdraw:"Withdraw korar moto balance",addPayout:"Payout address dao",payoutCaption:"Tomar BNB Chain (BEP-20) address — save thakbe, abar dite hobe na",amountUsdt:"Amount (USDT)",all:"All",wdRules:"Minimum $0.20 · Ekbare max $20 · $1 ba beshi hole fee nai",withdrawNow:"Withdraw koro",minWd:"Minimum withdraw $0.20",maxWd:"Ekbare max $20 withdraw",transferLink:"Onno user-ke transfer koro"}};
+en:{botBalance:"Bot balance",earnedTotal:"earned in total",withdraw:"Withdraw",transfer:"Transfer",history:"History",connect:"Connect",liveNow:"Live now",start:"Start ›",recentTasks:"Recent tasks",finishedHere:"Your finished tasks will show here",noNotif:"No new notifications",live:"Live",ended:"Ended",agentId:"Agent ID Wallets",navAgent:"Agent ID",agentHint:"Connect up to 3 Agent ID wallets. Offers are minted from these wallets.",balance:"Balance",offers:"Offers",home:"Home",profile:"Profile",withdrawHint:"Payouts are processed manually by the owner.",requestWithdraw:"Request Withdraw",payoutWallet:"Payout Wallet (BSC)",save:"Save",leaderboard:"Leaderboard",owner:"Owner Panel",noOffers:"No offers yet. New offers coming soon!",reward:"Reward",submitProof:"Submit Proof",txHash:"Mint tx hash (0x…)",ended2:"Ended",pending:"Pending",approved:"Approved",rejected:"Rejected",paid:"Paid",saved:"Saved ✓",badAddr:"Invalid BSC address",badHandle:"Handle must end with .ai",maxW:"Max 3 wallets",dup:"Already added",noBal:"Insufficient balance",reqSent:"Withdraw requested ✓",trSent:"Transfer recorded ✓",proofSent:"Proof submitted ✓ Owner will review.",addOffer:"Add Offer",title:"Offer title",desc:"Description / mint instructions",link:"Offer link (https://…)",endOffer:"End",approve:"Approve",reject:"Reject",markPaid:"Mark Paid",unlock:"Unlock",setPin:"Set owner PIN",pin:"Owner PIN",wrongPin:"Wrong PIN",tasks:"Submitted Proofs",withdrawals:"Withdraw Requests",none:"None yet",remove:"Remove",guest:"Guest",bnbAcross:"BNB · Across all wallets",usdtAcross:"USDT · Across all wallets",myWallets:"My wallets",upTo20:"Up to 3 wallets per user",connectNew:"+ Connect a new wallet",connectCaption:"To any of your wallets or any other address",connectWallet:"Connect a wallet",scanQr:"Open the Binance app and scan this QR",creatingQr:"Creating your QR code...",qrExpires:"QR expires in",qrExpired:"QR expired",refreshQr:"Refresh QR",downloadQr:"Download QR",copyLink:"Copy link",copied:"Link copied ✓",openBinance:"Open in Binance",savedQr:"Saved the QR? In Binance tap Scan and pick the picture from your gallery.",waitingScan:"⏳ Waiting for you to scan... it connects by itself",connectedOk:"Wallet connected ✓",availWithdraw:"Available to withdraw",addPayout:"Add your payout address",payoutCaption:"Your BNB Chain (BEP-20) address — saved, no need to enter it again",amountUsdt:"Amount (USDT)",all:"All",wdRules:"Minimum $0.20 · Max $20 per withdrawal · $1 or more: no fee",withdrawNow:"Withdraw now",minWd:"Minimum withdraw $0.20",maxWd:"Max $20 per withdrawal",transferLink:"Transfer to another user",memberSince:"Member since",totalEarned:"Total earned",myAccount:"My account",offersWorked:"Offers worked",offersWord:"offers",totalTasks:"Total tasks",walletsUsed:"Wallets used",withdrawal:"Withdrawal",lbSub:"Who did the most tasks — top 20",payoutHeading:"Payout wallet",language:"Language",appearance:"Appearance",light:"Light",dark:"Dark",helpRules:"Help and rules",support:"Support",rules:"<ul><li>Connect up to 3 Agent ID wallets from the Agent ID tab.</li><li>Complete a live offer, then submit your mint transaction hash as proof.</li><li>Each proof is reviewed manually. Approved rewards are added to your bot balance.</li><li>One proof per mint — duplicate or fake transaction hashes will be rejected.</li><li>Withdrawals are paid manually to your saved BSC (BEP-20) USDT payout address. Minimum $0.20, maximum $20 per withdrawal.</li><li>Never share your seed phrase or private key with anyone. Zus Pay will never ask for it.</li><li>Need help? Contact support: @Shimul004 on Telegram.</li></ul>"},
+bn:{botBalance:"Bot balance",earnedTotal:"mot earn korecho",withdraw:"Withdraw",transfer:"Transfer",history:"History",connect:"Connect",liveNow:"Live ache",start:"Start ›",recentTasks:"Recent tasks",finishedHere:"Shesh kora task gula ekhane dekhabe",noNotif:"Notun notification nai",live:"Live",ended:"Ended",agentId:"Agent ID Wallet",navAgent:"Agent ID",agentHint:"3 ta porjonto Agent ID wallet connect koro. Offer egula thekei mint hobe.",balance:"Balance",offers:"Offers",home:"Home",profile:"Profile",withdrawHint:"Payout owner manually pathabe.",requestWithdraw:"Withdraw Request",payoutWallet:"Payout Wallet (BSC)",save:"Save",leaderboard:"Leaderboard",owner:"Owner Panel",noOffers:"Ekhono offer nai. Shighroi asche!",reward:"Reward",submitProof:"Proof Submit",txHash:"Mint tx hash (0x…)",ended2:"Ended",pending:"Pending",approved:"Approved",rejected:"Rejected",paid:"Paid",saved:"Save hoyeche ✓",badAddr:"BSC address thik na",badHandle:"Handle .ai diye shesh hote hobe",maxW:"Max 3 wallet",dup:"Agei add kora ache",noBal:"Balance kom",reqSent:"Withdraw request geche ✓",trSent:"Transfer record hoyeche ✓",proofSent:"Proof submit hoyeche ✓ Owner check korbe.",addOffer:"Offer Add",title:"Offer title",desc:"Description / mint instruction",link:"Offer link (https://…)",endOffer:"End",approve:"Approve",reject:"Reject",markPaid:"Mark Paid",unlock:"Unlock",setPin:"Owner PIN set koro",pin:"Owner PIN",wrongPin:"PIN bhul",tasks:"Submit Kora Proof",withdrawals:"Withdraw Request",none:"Ekhono nai",remove:"Remove",guest:"Guest",bnbAcross:"BNB · Sob wallet miliye",usdtAcross:"USDT · Sob wallet miliye",myWallets:"Amar wallet",upTo20:"Ekjon user 3 ta porjonto wallet",connectNew:"+ Notun wallet connect koro",connectCaption:"Tomar jekono wallet ba onno jekono address-e",connectWallet:"Wallet connect koro",scanQr:"Binance app khule ei QR scan koro",creatingQr:"QR code toiri hocche...",qrExpires:"QR expire hobe",qrExpired:"QR expire hoye geche",refreshQr:"Notun QR nao",downloadQr:"QR Download",copyLink:"Link copy",copied:"Link copy hoyeche ✓",openBinance:"Binance-e kholo",savedQr:"QR save korecho? Binance-e Scan tap kore gallery theke photo ta nao.",waitingScan:"⏳ Scan-er opekkha... nijei connect hoye jabe",connectedOk:"Wallet connect hoyeche ✓",availWithdraw:"Withdraw korar moto balance",addPayout:"Payout address dao",payoutCaption:"Tomar BNB Chain (BEP-20) address — save thakbe, abar dite hobe na",amountUsdt:"Amount (USDT)",all:"All",wdRules:"Minimum $0.20 · Ekbare max $20 · $1 ba beshi hole fee nai",withdrawNow:"Withdraw koro",minWd:"Minimum withdraw $0.20",maxWd:"Ekbare max $20 withdraw",transferLink:"Onno user-ke transfer koro",memberSince:"Member since",totalEarned:"Mot earn",myAccount:"Amar account",offersWorked:"Offer korecho",offersWord:"offers",totalTasks:"Mot task",walletsUsed:"Wallet use korecho",withdrawal:"Withdrawal",lbSub:"Ke sobcheye beshi task koreche — top 20",payoutHeading:"Payout wallet",language:"Language",appearance:"Appearance",light:"Light",dark:"Dark",helpRules:"Help ar rules",support:"Support",rules:"<ul><li>Agent ID tab theke 3 ta porjonto Agent ID wallet connect koro.</li><li>Live offer complete kore mint transaction hash proof hisebe submit koro.</li><li>Prottek proof manually check kora hoy. Approve hole reward bot balance-e jog hobe.</li><li>Ek mint-e ekta proof — duplicate ba fake tx hash reject hobe.</li><li>Withdraw manually pathano hoy tomar save kora BSC (BEP-20) USDT payout address-e. Minimum $0.20, ekbare max $20.</li><li>Seed phrase ba private key karo sathe share koro na. Zus Pay kokhono chaibe na.</li><li>Help lagle support-e jogajog koro: Telegram-e @Shimul004.</li></ul>"}};
 const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand();}
 const tgUser=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||null;
 let S; try{S=JSON.parse(localStorage.getItem('zus_v1'))}catch(e){}
 if(!S)S={lang:'en',balance:0,offers:[],tasks:[],wallets:[],payout:'',history:[],withdrawals:[],earned:0,pinHash:''};
+if(!S.firstSeen)S.firstSeen=Date.now();
+if(S.theme!=='dark')S.theme='light';
 if(!I[S.lang])S.lang='en';
 const save=()=>localStorage.setItem('zus_v1',JSON.stringify(S));
 const t=k=>(I[S.lang]||I.en)[k]||k;
@@ -227,7 +292,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>(+n||0).toFixed(2).replace(/\.?0+$/,'')||'0';
 const money=n=>'$'+(+n||0).toFixed(2);
 const isAddr=a=>/^0x[0-9a-fA-F]{40}$/.test((a||'').trim());
-let page='home',oTab='live',owner=false,balTab='withdraw',showTransfer=false;
+let page='home',oTab='live',owner=false,balTab='withdraw',showTransfer=false,showLb=false;
 function toast(m){const e=document.getElementById('toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
 function hist(type,amt,note){S.history.unshift({type,amt,note,at:Date.now()})}
 function go(p){page=p;render();window.scrollTo(0,0);if(p==='agent')fetchBalances()}
@@ -399,7 +464,24 @@ function render(){
  document.getElementById('walletList').innerHTML=walletListHTML();
  updateTotals();
  document.getElementById('histList').innerHTML=S.history.length?S.history.map(h=>`<div class="row"><div>${esc(h.type)}<div class="mut">${esc(h.note||'')} • ${new Date(h.at).toLocaleString()}</div></div><b class="${h.amt>=0?'gold':''}">${h.amt>=0?'+':''}${fmt(h.amt)} USDT</b></div>`).join(''):`<div class="empty">${t('none')}</div>`;
- document.getElementById('profInfo').innerHTML=`<div class="row"><span>${tgUser?esc(tgUser.first_name||'')+' '+(tgUser.username?'@'+esc(tgUser.username):''):t('guest')}</span><b class="gold">${bal}</b></div>`;
+ document.body.classList.toggle('dark',S.theme==='dark');
+ const pname=tgUser?((tgUser.first_name||'')+' '+(tgUser.last_name||'')).trim()||t('guest'):t('guest');
+ const puser=tgUser&&tgUser.username?'@'+tgUser.username:'';
+ const since=new Date(S.firstSeen).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+ document.getElementById('profInfo').innerHTML=`<div class="profhead">${tgUser&&tgUser.photo_url?`<img class="profava" src="${esc(tgUser.photo_url)}" alt="">`:`<div class="profava">${initials(pname)}</div>`}<div><div class="pname">${esc(pname)}</div>${puser?`<div class="puser">${esc(puser)}</div>`:''}<div class="psince">${t('memberSince')} ${esc(since)}</div></div></div>`;
+ document.getElementById('profBal').textContent=bal;
+ document.getElementById('profEarned').textContent=money(S.earned||0);
+ const offersWorked=new Set(S.tasks.map(x=>x.offerId)).size;
+ const wdTotal=S.withdrawals.reduce((a,w)=>a+(+w.amt||0),0);
+ document.getElementById('profStats').innerHTML=`
+  <div class="statcard"><div class="big">${offersWorked} ${t('offersWord')}</div><div class="sub">${t('offersWorked')}</div></div>
+  <div class="statcard"><div class="big">${S.tasks.length}</div><div class="sub">${t('totalTasks')}</div></div>
+  <div class="statcard"><div class="big">${S.wallets.length}</div><div class="sub">${t('walletsUsed')}</div></div>
+  <div class="statcard"><div class="big">${money(wdTotal)}</div><div class="sub">${t('withdrawal')}</div></div>`;
+ document.getElementById('lbBox').style.display=showLb?'block':'none';
+ document.getElementById('thLight').classList.toggle('on',S.theme!=='dark');
+ document.getElementById('thDark').classList.toggle('on',S.theme==='dark');
+ document.getElementById('rulesBody').innerHTML=t('rules');
  document.getElementById('payout').value=S.payout||'';
  const wa=document.getElementById('wdAddr');
  if(wa&&document.activeElement!==wa)wa.value=S.payout||'';
@@ -472,6 +554,11 @@ function transfer(){
  if(!to)return toast('@username'); if(!(amt>0))return toast('USDT'); if(amt>S.balance)return toast(t('noBal'));
  S.balance-=amt;hist(t('transfer'),-amt,to);render();toast(t('trSent'));
 }
+function toggleLb(){showLb=!showLb;render()}
+function toggleLang(){S.lang=S.lang==='bn'?'en':'bn';render()}
+function setTheme(x){S.theme=x==='dark'?'dark':'light';render()}
+function openRules(){render();document.getElementById('rulesSheet').classList.add('on')}
+function closeRules(){document.getElementById('rulesSheet').classList.remove('on')}
 function savePayout(){const a=document.getElementById('payout').value.trim();
  if(a&&!isAddr(a))return toast(t('badAddr'));S.payout=a;render();toast(t('saved'))}
 const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return ''+h};
