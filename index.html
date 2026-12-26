@@ -66,6 +66,21 @@ nav button.on .nic{background:var(--red)} nav button.on svg{stroke:#fff}
 #toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:#141414;color:#fff;padding:11px 20px;border-radius:99px;font-size:14px;display:none;z-index:20;max-width:90vw;text-align:center}
 a{color:var(--purple);word-break:break-all} .mono{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all}
 .bbal{font-size:44px;font-weight:900;letter-spacing:-1.5px;text-align:center;padding:14px 0 4px}
+.pagehead{font-size:34px;font-weight:900;letter-spacing:-.8px;margin:18px 0 16px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.statcard{background:var(--card);border-radius:24px;padding:22px 18px}
+.statcard .amt{font-size:30px;font-weight:900;letter-spacing:-.5px}
+.statcard .amt.bnb{color:#b8860b}.statcard .amt.usdt{color:#0d8a4d}
+.statcard .sub{color:#777;font-size:15px;margin-top:6px;line-height:1.35}
+.wrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 2px 10px}
+.wrow b{font-size:16px}.wrow span{color:var(--mut);font-size:14px;text-align:right}
+.pbar{height:6px;background:#f0f0ec;border-radius:99px;overflow:hidden;margin-bottom:20px}
+.pbar i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .3s}
+.bigbtn{width:100%;background:var(--red);color:#fff;border:0;border-radius:20px;padding:20px;font-size:18px;font-weight:800;cursor:pointer}
+.caption{text-align:center;color:#777;font-size:15px;margin:16px 0 8px}
+.connectbox{display:none}.connectbox.on{display:block}
+.wbal{text-align:right;font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap}
+.wbal .b{color:#b8860b}.wbal .u{color:#0d8a4d}
 </style></head><body><div class="wrap">
 <header><img src="logo.jpg" alt="Zus Pay"><h1>Zus Pay</h1>
 <button class="bell" onclick="toast(t('noNotif'))" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></button>
@@ -93,10 +108,21 @@ a{color:var(--purple);word-break:break-all} .mono{font-family:ui-monospace,monos
 </section>
 
 <section class="page" id="p-agent">
- <div class="card"><h3 data-i="agentId"></h3><p class="mut" data-i="agentHint"></p>
- <input id="wHandle" placeholder="name.ai"><input id="wAddr" placeholder="0x… (BSC address)">
- <button class="btn grn" onclick="addWallet()" data-i="connect"></button>
- <div class="mut" id="wCount" style="margin-top:8px"></div><div id="walletList"></div></div>
+ <h2 class="pagehead" data-i="navAgent"></h2>
+ <div class="statgrid">
+  <div class="statcard"><div class="amt bnb" id="totBnb">0.0000</div><div class="sub" data-i="bnbAcross"></div></div>
+  <div class="statcard"><div class="amt usdt" id="totUsdt">$0.00</div><div class="sub" data-i="usdtAcross"></div></div>
+ </div>
+ <div class="wrow"><b id="wCount"></b><span data-i="upTo20"></span></div>
+ <div class="pbar"><i id="wBar" style="width:0%"></i></div>
+ <button class="bigbtn" onclick="toggleConnect()" data-i="connectNew"></button>
+ <p class="caption" data-i="connectCaption"></p>
+ <div class="card connectbox" id="connectBox">
+  <p class="mut" data-i="agentHint"></p>
+  <input id="wHandle" placeholder="name.ai"><input id="wAddr" placeholder="0x… (BSC address)">
+  <button class="btn grn" onclick="addWallet()" data-i="connect"></button>
+ </div>
+ <div id="walletList"></div>
 </section>
 
 <section class="page" id="p-balance">
@@ -123,8 +149,8 @@ a{color:var(--purple);word-break:break-all} .mono{font-family:ui-monospace,monos
 <nav id="nav"></nav><div id="toast"></div>
 <script>
 const I={
-en:{botBalance:"Bot balance",earnedTotal:"earned in total",withdraw:"Withdraw",transfer:"Transfer",history:"History",connect:"Connect",liveNow:"Live now",start:"Start ›",recentTasks:"Recent tasks",finishedHere:"Your finished tasks will show here",noNotif:"No new notifications",live:"Live",ended:"Ended",agentId:"Agent ID Wallets",navAgent:"Agent ID",agentHint:"Connect up to 20 Agent ID wallets. Offers are minted from these wallets.",balance:"Balance",offers:"Offers",home:"Home",profile:"Profile",withdrawHint:"Payouts are processed manually by the owner.",requestWithdraw:"Request Withdraw",payoutWallet:"Payout Wallet (BSC)",save:"Save",leaderboard:"Leaderboard",owner:"Owner Panel",noOffers:"No offers yet. New offers coming soon!",reward:"Reward",submitProof:"Submit Proof",txHash:"Mint tx hash (0x…)",ended2:"Ended",pending:"Pending",approved:"Approved",rejected:"Rejected",paid:"Paid",saved:"Saved ✓",badAddr:"Invalid BSC address",badHandle:"Handle must end with .ai",maxW:"Max 20 wallets",dup:"Already added",noBal:"Insufficient balance",reqSent:"Withdraw requested ✓",trSent:"Transfer recorded ✓",proofSent:"Proof submitted ✓ Owner will review.",addOffer:"Add Offer",title:"Offer title",desc:"Description / mint instructions",link:"Offer link (https://…)",endOffer:"End",approve:"Approve",reject:"Reject",markPaid:"Mark Paid",unlock:"Unlock",setPin:"Set owner PIN",pin:"Owner PIN",wrongPin:"Wrong PIN",tasks:"Submitted Proofs",withdrawals:"Withdraw Requests",none:"None yet",remove:"Remove",guest:"Guest"},
-bn:{botBalance:"Bot balance",earnedTotal:"mot earn korecho",withdraw:"Withdraw",transfer:"Transfer",history:"History",connect:"Connect",liveNow:"Live ache",start:"Start ›",recentTasks:"Recent tasks",finishedHere:"Shesh kora task gula ekhane dekhabe",noNotif:"Notun notification nai",live:"Live",ended:"Ended",agentId:"Agent ID Wallet",navAgent:"Agent ID",agentHint:"20 ta porjonto Agent ID wallet connect koro. Offer egula thekei mint hobe.",balance:"Balance",offers:"Offers",home:"Home",profile:"Profile",withdrawHint:"Payout owner manually pathabe.",requestWithdraw:"Withdraw Request",payoutWallet:"Payout Wallet (BSC)",save:"Save",leaderboard:"Leaderboard",owner:"Owner Panel",noOffers:"Ekhono offer nai. Shighroi asche!",reward:"Reward",submitProof:"Proof Submit",txHash:"Mint tx hash (0x…)",ended2:"Ended",pending:"Pending",approved:"Approved",rejected:"Rejected",paid:"Paid",saved:"Save hoyeche ✓",badAddr:"BSC address thik na",badHandle:"Handle .ai diye shesh hote hobe",maxW:"Max 20 wallet",dup:"Agei add kora ache",noBal:"Balance kom",reqSent:"Withdraw request geche ✓",trSent:"Transfer record hoyeche ✓",proofSent:"Proof submit hoyeche ✓ Owner check korbe.",addOffer:"Offer Add",title:"Offer title",desc:"Description / mint instruction",link:"Offer link (https://…)",endOffer:"End",approve:"Approve",reject:"Reject",markPaid:"Mark Paid",unlock:"Unlock",setPin:"Owner PIN set koro",pin:"Owner PIN",wrongPin:"PIN bhul",tasks:"Submit Kora Proof",withdrawals:"Withdraw Request",none:"Ekhono nai",remove:"Remove",guest:"Guest"}};
+en:{botBalance:"Bot balance",earnedTotal:"earned in total",withdraw:"Withdraw",transfer:"Transfer",history:"History",connect:"Connect",liveNow:"Live now",start:"Start ›",recentTasks:"Recent tasks",finishedHere:"Your finished tasks will show here",noNotif:"No new notifications",live:"Live",ended:"Ended",agentId:"Agent ID Wallets",navAgent:"Agent ID",agentHint:"Connect up to 3 Agent ID wallets. Offers are minted from these wallets.",balance:"Balance",offers:"Offers",home:"Home",profile:"Profile",withdrawHint:"Payouts are processed manually by the owner.",requestWithdraw:"Request Withdraw",payoutWallet:"Payout Wallet (BSC)",save:"Save",leaderboard:"Leaderboard",owner:"Owner Panel",noOffers:"No offers yet. New offers coming soon!",reward:"Reward",submitProof:"Submit Proof",txHash:"Mint tx hash (0x…)",ended2:"Ended",pending:"Pending",approved:"Approved",rejected:"Rejected",paid:"Paid",saved:"Saved ✓",badAddr:"Invalid BSC address",badHandle:"Handle must end with .ai",maxW:"Max 3 wallets",dup:"Already added",noBal:"Insufficient balance",reqSent:"Withdraw requested ✓",trSent:"Transfer recorded ✓",proofSent:"Proof submitted ✓ Owner will review.",addOffer:"Add Offer",title:"Offer title",desc:"Description / mint instructions",link:"Offer link (https://…)",endOffer:"End",approve:"Approve",reject:"Reject",markPaid:"Mark Paid",unlock:"Unlock",setPin:"Set owner PIN",pin:"Owner PIN",wrongPin:"Wrong PIN",tasks:"Submitted Proofs",withdrawals:"Withdraw Requests",none:"None yet",remove:"Remove",guest:"Guest",bnbAcross:"BNB · Across all wallets",usdtAcross:"USDT · Across all wallets",myWallets:"My wallets",upTo20:"Up to 3 wallets per user",connectNew:"+ Connect a new wallet",connectCaption:"To any of your wallets or any other address"},
+bn:{botBalance:"Bot balance",earnedTotal:"mot earn korecho",withdraw:"Withdraw",transfer:"Transfer",history:"History",connect:"Connect",liveNow:"Live ache",start:"Start ›",recentTasks:"Recent tasks",finishedHere:"Shesh kora task gula ekhane dekhabe",noNotif:"Notun notification nai",live:"Live",ended:"Ended",agentId:"Agent ID Wallet",navAgent:"Agent ID",agentHint:"3 ta porjonto Agent ID wallet connect koro. Offer egula thekei mint hobe.",balance:"Balance",offers:"Offers",home:"Home",profile:"Profile",withdrawHint:"Payout owner manually pathabe.",requestWithdraw:"Withdraw Request",payoutWallet:"Payout Wallet (BSC)",save:"Save",leaderboard:"Leaderboard",owner:"Owner Panel",noOffers:"Ekhono offer nai. Shighroi asche!",reward:"Reward",submitProof:"Proof Submit",txHash:"Mint tx hash (0x…)",ended2:"Ended",pending:"Pending",approved:"Approved",rejected:"Rejected",paid:"Paid",saved:"Save hoyeche ✓",badAddr:"BSC address thik na",badHandle:"Handle .ai diye shesh hote hobe",maxW:"Max 3 wallet",dup:"Agei add kora ache",noBal:"Balance kom",reqSent:"Withdraw request geche ✓",trSent:"Transfer record hoyeche ✓",proofSent:"Proof submit hoyeche ✓ Owner check korbe.",addOffer:"Offer Add",title:"Offer title",desc:"Description / mint instruction",link:"Offer link (https://…)",endOffer:"End",approve:"Approve",reject:"Reject",markPaid:"Mark Paid",unlock:"Unlock",setPin:"Owner PIN set koro",pin:"Owner PIN",wrongPin:"PIN bhul",tasks:"Submit Kora Proof",withdrawals:"Withdraw Request",none:"Ekhono nai",remove:"Remove",guest:"Guest",bnbAcross:"BNB · Sob wallet miliye",usdtAcross:"USDT · Sob wallet miliye",myWallets:"Amar wallet",upTo20:"Ekjon user 3 ta porjonto wallet",connectNew:"+ Notun wallet connect koro",connectCaption:"Tomar jekono wallet ba onno jekono address-e"}};
 const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand();}
 const tgUser=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||null;
 let S; try{S=JSON.parse(localStorage.getItem('zus_v1'))}catch(e){}
@@ -139,7 +165,55 @@ const isAddr=a=>/^0x[0-9a-fA-F]{40}$/.test((a||'').trim());
 let page='home',oTab='live',owner=false;
 function toast(m){const e=document.getElementById('toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
 function hist(type,amt,note){S.history.unshift({type,amt,note,at:Date.now()})}
-function go(p){page=p;render();window.scrollTo(0,0)}
+function go(p){page=p;render();window.scrollTo(0,0);if(p==='agent')fetchBalances()}
+function toggleConnect(){const b=document.getElementById('connectBox');b.classList.toggle('on');
+ if(b.classList.contains('on'))document.getElementById('wHandle').focus()}
+const RPCS=['https://bsc-dataseed.binance.org','https://bsc-dataseed1.bnbchain.org','https://bsc-dataseed2.bnbchain.org'];
+const USDT='0x55d398326f99059fF775485246999027B3197955';
+let WB={},fetching=false;
+async function rpc(method,params){
+ for(const url of RPCS){
+  try{
+   const c=new AbortController(),tm=setTimeout(()=>c.abort(),6000);
+   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal:c.signal});
+   clearTimeout(tm);
+   const j=await r.json();
+   if(j&&j.result!==undefined)return j.result;
+  }catch(e){}
+ }
+ return null;
+}
+const hexNum=h=>{try{return Number(BigInt(h))/1e18}catch(e){return null}};
+async function fetchBalances(){
+ if(fetching||!S.wallets.length){updateTotals();return}
+ fetching=true;
+ await Promise.all(S.wallets.map(async w=>{
+  const a=w.addr,pad=a.slice(2).toLowerCase().padStart(64,'0');
+  const [bnb,usdt]=await Promise.all([
+   rpc('eth_getBalance',[a,'latest']),
+   rpc('eth_call',[{to:USDT,data:'0x70a08231'+pad},'latest'])]);
+  const b=hexNum(bnb),u=hexNum(usdt),k=a.toLowerCase(),old=WB[k]||{bnb:0,usdt:0};
+  WB[k]={bnb:b===null?old.bnb:b,usdt:u===null?old.usdt:u};
+ }));
+ fetching=false;updateTotals();
+ const el=document.getElementById('walletList');if(el)el.innerHTML=walletListHTML();
+}
+function updateTotals(){
+ let b=0,u=0;
+ for(const w of S.wallets){const x=WB[w.addr.toLowerCase()];if(x){b+=x.bnb;u+=x.usdt}}
+ const eb=document.getElementById('totBnb'),eu=document.getElementById('totUsdt');
+ if(eb)eb.textContent=b.toFixed(4);if(eu)eu.textContent=money(u);
+}
+const shortAddr=a=>a.slice(0,6)+'…'+a.slice(-4);
+function walletListHTML(){
+ if(!S.wallets.length)return '';
+ return `<div class="card">${S.wallets.map((w,i)=>{
+  const x=WB[w.addr.toLowerCase()];
+  return `<div class="row"><div><b>${esc(w.handle)}</b><div class="mono mut">${esc(shortAddr(w.addr))}</div></div>
+  ${x?`<div class="wbal"><div class="b">${x.bnb.toFixed(4)} BNB</div><div class="u">${money(x.usdt)}</div></div>`:''}
+  <button class="btn sm ghost" onclick="delWallet(${i})">${t('remove')}</button></div>`}).join('')}</div>`;
+}
 function offerTab(x){oTab=x;render()}
 const IC={
 home:'<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
@@ -174,8 +248,10 @@ function render(){
  document.getElementById('tEnded').classList.toggle('on',oTab==='ended');
  const list=oTab==='live'?live:ended;
  document.getElementById('offerList').innerHTML=list.length?list.map(offerCard).join(''):`<div class="card empty">${t('noOffers')}</div>`;
- document.getElementById('wCount').textContent=S.wallets.length+' / 20';
- document.getElementById('walletList').innerHTML=S.wallets.map((w,i)=>`<div class="row"><div><b>${esc(w.handle)}</b><div class="mono mut">${esc(w.addr)}</div></div><button class="btn sm ghost" onclick="delWallet(${i})">${t('remove')}</button></div>`).join('');
+ document.getElementById('wCount').textContent=t('myWallets')+' · '+S.wallets.length+'/3';
+ document.getElementById('wBar').style.width=Math.min(100,S.wallets.length/3*100)+'%';
+ document.getElementById('walletList').innerHTML=walletListHTML();
+ updateTotals();
  document.getElementById('histList').innerHTML=S.history.length?S.history.map(h=>`<div class="row"><div>${esc(h.type)}<div class="mut">${esc(h.note||'')} • ${new Date(h.at).toLocaleString()}</div></div><b class="${h.amt>=0?'gold':''}">${h.amt>=0?'+':''}${fmt(h.amt)} USDT</b></div>`).join(''):`<div class="empty">${t('none')}</div>`;
  document.getElementById('profInfo').innerHTML=`<div class="row"><span>${tgUser?esc(tgUser.first_name||'')+' '+(tgUser.username?'@'+esc(tgUser.username):''):t('guest')}</span><b class="gold">${bal}</b></div>`;
  document.getElementById('payout').value=S.payout||'';
@@ -203,9 +279,12 @@ function addWallet(){
  const h=document.getElementById('wHandle').value.trim().toLowerCase(),a=document.getElementById('wAddr').value.trim();
  if(!/^[a-z0-9_-]+\.ai$/.test(h))return toast(t('badHandle'));
  if(!isAddr(a))return toast(t('badAddr'));
- if(S.wallets.length>=20)return toast(t('maxW'));
+ if(S.wallets.length>=3)return toast(t('maxW'));
  if(S.wallets.some(w=>w.handle===h||w.addr.toLowerCase()===a.toLowerCase()))return toast(t('dup'));
- S.wallets.push({handle:h,addr:a});render();toast(t('saved'));
+ S.wallets.push({handle:h,addr:a});
+ document.getElementById('wHandle').value='';document.getElementById('wAddr').value='';
+ document.getElementById('connectBox').classList.remove('on');
+ render();toast(t('saved'));fetchBalances();
 }
 function delWallet(i){S.wallets.splice(i,1);render()}
 function withdraw(){
@@ -256,5 +335,6 @@ function review(id,ok){const x=S.tasks.find(x=>x.id===id);if(!x||x.status!=='pen
  render()}
 function markPaid(id){const w=S.withdrawals.find(w=>w.id===id);if(w)w.status='paid';render()}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;render()});
-render();
+render();fetchBalances();
+setInterval(()=>{if(page==='agent')fetchBalances()},60000);
 </script></body></html>
