@@ -372,7 +372,7 @@ body.dark .ofcard.live{color:#141414}
  <div class="sheethead"><button onclick="closeOwnerPage()" aria-label="Back">‹</button><span data-i="owner"></span></div>
  <div id="ownerPageBody"></div>
 </div></div>
-<div class="gate" id="channelGate"><div class="in2">
+<div class="gate on" id="channelGate"><div class="in2">
  <img src="logo.jpg" alt="">
  <h2 id="gateTitle"></h2><p id="gateText"></p>
  <button class="bigbtn" onclick="joinChannel()" id="gateJoin"></button>
@@ -466,8 +466,8 @@ let connectDisabled=true; // server flag via /api/me; closed until server says o
 let channelJoined=null,channelUrl='https://t.me/zus_earning',gateChecking=false;
 function renderGate(){
  const g=document.getElementById('channelGate');if(!g)return;
- g.classList.toggle('on',channelJoined===false);
- if(channelJoined===false){
+ g.classList.toggle('on',channelJoined!==true);
+ if(channelJoined!==true){
   document.getElementById('gateTitle').textContent=t('gateTitle');
   document.getElementById('gateText').textContent=t('gateText');
   document.getElementById('gateJoin').textContent=t('joinChannel');
@@ -484,7 +484,7 @@ async function checkChannel(){
  try{
   const r=await api('/api/channel/check',{method:'POST',body:{}});
   if(r.ok&&r.data&&r.data.channel){
-   channelJoined=r.data.channel.joined;
+   channelJoined=r.data.channel.joined===true;
    if(r.data.channel.url)channelUrl=r.data.channel.url;
    if(channelJoined){toast(t('gateOk'));gateChecking=false;render();syncAll(true);return}
    toast(t('gateStill'));
@@ -1418,7 +1418,7 @@ function copyYibinPrompt(){
 function applyMe(d){
  isOwner=!!(d.isOwner||(d.user&&d.user.isOwner));
  if(typeof d.connectDisabled==='boolean')connectDisabled=d.connectDisabled;
- if(d.channel){channelJoined=d.channel.joined;if(d.channel.url)channelUrl=d.channel.url}
+ channelJoined=!!(d.channel&&d.channel.joined===true);if(d.channel&&d.channel.url)channelUrl=d.channel.url;
  if(!isOwner&&adminSession)lockOwner(); // non-owner: no panel, no session
  else if(isOwner&&adminSession)owner=true; // 12h session still valid
  const lt=S.tasks.filter(x=>x.localOnly),lw=S.withdrawals.filter(w=>w.localOnly);
