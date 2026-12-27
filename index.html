@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>if(location.search.indexOf('v=20261227i')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227i'+location.hash)}</script>
+<script>if(location.search.indexOf('v=20261227j')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227j'+location.hash)}</script>
 <title>Zus Pay — Gacha</title>
 <meta name="description" content="Zus Pay Gacha: open packs with simulated USDT, check the odds, collect graded cards.">
 <link rel="icon" href="logo.jpg">
@@ -197,6 +197,44 @@ h2.title{font-size:24px;font-weight:900;letter-spacing:-.4px;margin:12px 0 2px}
 .packart{width:196px;height:294px;background:none!important;box-shadow:none;overflow:visible;-webkit-box-reflect:below 6px linear-gradient(transparent 82%,#ffffff2e)}
 .packart:before,.packart:after{display:none}
 .packart svg{filter:drop-shadow(0 26px 28px #000c)}
+
+/* vault screenshot match */
+.vaulthead{display:flex;align-items:center;margin:14px 0 14px;position:relative}
+.vaulthead h2{flex:1;text-align:center;font-size:20px;font-weight:800}
+.vaulthead .vlogo{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f5c542 58%,#b8860b);display:grid;place-items:center;color:#201600;font-weight:900}
+.vaulthead .vgear{font-size:20px;color:#c7ceda}
+.vaultsum{background:#171d29;border:1px solid #232c3d;border-radius:16px;padding:16px 18px 14px}
+.vaultsum .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vaultsum .k{color:#8b95a7;font-size:13px;font-weight:600}
+.vaultsum .v{font-size:27px;font-weight:800;margin-top:2px}
+.vaultsum .pnl-pos{color:#2ebd85}.vaultsum .pnl-neg{color:#f6465d}
+.vaultsum .meta{color:#8b95a7;font-size:13px;margin-top:10px;font-weight:600}
+.vtabs{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;margin:16px 0 14px}
+.vtabs button{background:#171d29;border:1px solid #232c3d;color:#8b95a7;border-radius:12px;padding:13px 4px;font-size:14px;font-weight:700;cursor:pointer}
+.vtabs button.on{border-color:#f5c542;color:#f5c542;background:#1d1a10}
+.vrow{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.vrow .cnt{color:#8b95a7;font-size:14px;font-weight:600;flex:1}
+.vsell{border:0;border-radius:10px;padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer}
+.vsell.dark{background:#232c3d;color:#fff}.vsell.yel{background:#f5c542;color:#201600}
+.vsell:disabled{opacity:.4}
+.tierchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tierchips::-webkit-scrollbar{display:none}
+.tchip{flex:0 0 auto;background:#171d29;border:1px solid #232c3d;color:#c7ceda;border-radius:99px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.tchip.on{border-color:#f5c542;color:#f5c542;background:#1d1a10}
+.vsort{display:flex;justify-content:flex-end;margin:12px 0}
+.vsort select{background:#171d29;color:#fff;border:1px solid #232c3d;border-radius:10px;padding:11px 12px;font-size:14px;font-weight:600;max-width:230px;width:100%}
+.vempty{background:#171d29;border-radius:14px;padding:34px 16px;text-align:center;color:#8b95a7;font-size:15px;font-weight:600}
+.histrow{display:flex;gap:11px;align-items:center;background:#171d29;border:1px solid #232c3d;border-radius:14px;padding:12px;margin-bottom:9px;cursor:pointer}
+.histrow .ic{font-size:28px;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;flex:0 0 48px}
+.histrow .grow{flex:1;min-width:0}.histrow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.histrow .mut{color:#8b95a7;font-size:12px;font-weight:600;margin-top:2px}
+.histrow .amt{font-weight:900;text-align:right}
+.dexsum{background:#171d29;border:1px solid #232c3d;border-radius:16px;padding:16px;margin-bottom:12px}
+.dexbar{height:9px;background:#232c3d;border-radius:99px;overflow:hidden;margin:10px 0}
+.dexbar i{display:block;height:100%;background:linear-gradient(90deg,#b8860b,#f5c542);border-radius:99px}
+.dexrow{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:13px;font-weight:700}
+.dexrow .bar{flex:1;height:7px;background:#232c3d;border-radius:99px;overflow:hidden}
+.dexrow .bar i{display:block;height:100%;background:#f5c542}
 </style></head><body>
 <div class="phone">
  <div class="topbar"><img src="logo.jpg" alt="Zus Pay">
@@ -251,11 +289,7 @@ h2.title{font-size:24px;font-weight:900;letter-spacing:-.4px;margin:12px 0 2px}
   <button class="btn grn" id="sellAllBtn" onclick="sellAll()"></button>
  </section>
 
- <section class="view" id="view-vault">
-  <h2 class="title">🔐 <span data-i="vault"></span></h2><div class="sub" id="vaultSub"></div>
-  <div class="stats" id="vaultStats"></div>
-  <div id="vaultGrid" class="grid"></div>
- </section>
+ <section class="view" id="view-vault"><div id="vaultBody"></div></section>
 
  <div class="foot"><a href="https://t.me/zus_earning" target="_blank" rel="noopener">@zus_earning</a> · <a href="https://t.me/Shimul004" target="_blank" rel="noopener" data-i="support"></a></div>
 </div>
@@ -319,7 +353,7 @@ joinChannel:"Join channel",checkAgain:"Check again",checking:"Checking…",
 gateStill:"You have not joined yet. Join the channel, then check again.",gateOk:"Welcome! Channel joined ✓",
 noBal:"Not enough demo USDT",refill:"Refill demo balance",sold:"Sold ✓",grade:"Grade",value:"Value",
 fair:"Provably fair seed hash",win:"You win! +10 points 🎉",lose:"You lose. Try again!",needCard:"Open a pack first to get a card",
-power:"Power",cards:"cards",spent:"Spent",buyback:"Buyback",openNow:"Open Now",perUser:"1 Per user",alreadyOpened:"⚠️ You have already opened the pack.",approved:"✅ USDT approved.",soldReceived:"✅ Sold! Received ",close:"Close",decideLater:"Decide Later"},
+power:"Power",cards:"cards",spent:"Spent",buyback:"Buyback",openNow:"Open Now",perUser:"1 Per user",alreadyOpened:"⚠️ You have already opened the pack.",approved:"✅ USDT approved.",soldReceived:"✅ Sold! Received ",close:"Close",decideLater:"Decide Later",vaultValue:"Vault Value",netPnl:"Net PnL",pulls:"pulls",back:"Back",myCards:"My Cards",historyFair:"History & Fair",pokedex:"Pokédex",sellDupes:"Sell Dupes",sellCB:"Sell C/B",all:"All",sortTier:"Tier High → Low",sortValue:"Value High → Low",sortNew:"Newest first",vaultEmpty:"Vault is empty. Open a pack in Gacha!",noHistory:"No pulls yet. Open a pack in Gacha!",soldTag:"Sold",heldTag:"In Vault",dexProgress:"Full Pokédex Progress",held:"Held",unlocked:"Unlocked",undiscovered:"??? · Undiscovered"},
 bn:{title:"গাচা প্যাক",subtitle:"সিমুলেটেড USDT দিয়ে প্যাক খোলো। গ্রেডেড কার্ড, প্রুভেবলি ফেয়ার পুল, ইনস্ট্যান্ট বাইব্যাক।",
 disc:"ডেমো USDT দিয়ে ফ্রি সিমুলেটর — কার্ড আর বাইব্যাকের কোনো আসল মূল্য নেই, উইথড্র করা যাবে না। আসল Gacha Binance Wallet-এ; সেখানে দাম, প্রাইজ আর অডস Binance ঠিক করে।",
 slide:"স্লাইড করে খোলো",opening:"খুলছে…",price:"দাম",top:"টপ প্রাইজ",opened:"খুলেছ",odds:"রেয়ারিটি অডস",
@@ -333,7 +367,7 @@ joinChannel:"চ্যানেলে যোগ দাও",checkAgain:"আবা
 gateStill:"এখনো যোগ দাওনি। চ্যানেলে যোগ দিয়ে আবার চেক করো।",gateOk:"স্বাগতম! চ্যানেলে যোগ দিয়েছ ✓",
 noBal:"ডেমো USDT কম",refill:"ডেমো ব্যালান্স রিফিল",sold:"বিক্রি হয়েছে ✓",grade:"গ্রেড",value:"মূল্য",
 fair:"প্রুভেবলি ফেয়ার সিড হ্যাশ",win:"তুমি জিতেছ! +১০ পয়েন্ট 🎉",lose:"তুমি হেরেছ। আবার চেষ্টা করো!",needCard:"আগে প্যাক খুলে কার্ড নাও",
-power:"পাওয়ার",cards:"কার্ড",spent:"খরচ",buyback:"বাইব্যাক",openNow:"এখন খোলো",perUser:"১ জন প্রতি ১টি",alreadyOpened:"⚠️ তুমি আগেই এই প্যাক খুলেছ।",approved:"✅ USDT অনুমোদিত।",soldReceived:"✅ বিক্রি হয়েছে! পেয়েছ ",close:"বন্ধ করো",decideLater:"পরে ঠিক করো"}};
+power:"পাওয়ার",cards:"কার্ড",spent:"খরচ",buyback:"বাইব্যাক",openNow:"এখন খোলো",perUser:"১ জন প্রতি ১টি",alreadyOpened:"⚠️ তুমি আগেই এই প্যাক খুলেছ।",approved:"✅ USDT অনুমোদিত।",soldReceived:"✅ বিক্রি হয়েছে! পেয়েছ ",close:"বন্ধ করো",decideLater:"পরে ঠিক করো",vaultValue:"ভল্টের মূল্য",netPnl:"নেট লাভ/ক্ষতি",pulls:"পুল",back:"ফেরত",myCards:"আমার কার্ড",historyFair:"হিস্ট্রি ও ফেয়ার",pokedex:"পোকেডেক্স",sellDupes:"ডুপ বিক্রি",sellCB:"C/B বিক্রি",all:"সব",sortTier:"টিয়ার বেশি → কম",sortValue:"মূল্য বেশি → কম",sortNew:"নতুন আগে",vaultEmpty:"ভল্ট খালি। Gacha-তে প্যাক খোলো!",noHistory:"এখনো পুল নেই। Gacha-তে প্যাক খোলো!",soldTag:"বিক্রি হয়েছে",heldTag:"ভল্টে আছে",dexProgress:"পুরো পোকেডেক্স অগ্রগতি",held:"আছে",unlocked:"আনলক",undiscovered:"??? · অজানা"}};
 const TABS=[['gacha','🎁','Gacha'],['battle','⚔️','Battle'],['promo','🎟️','Promo'],['market','🏪','Market'],['vault','🔐','Vault']];
 const PACK_ART={bonus:['⚽','linear-gradient(165deg,#65a30d,#16a34a 55%,#14532d)'],vice:['⚽','linear-gradient(165deg,#db2777,#9333ea 55%,#f97316)'],
 bronze:['🥉','linear-gradient(140deg,#b45309,#451a03)'],silver:['🥈','linear-gradient(140deg,#94a3b8,#334155)'],
@@ -444,7 +478,8 @@ async function api(path,opts={}){
   clearTimeout(tm);let data=null;try{data=await r.json()}catch(e){}
   return{ok:r.ok,status:r.status,data};
  }catch(e){clearTimeout(tm);throw e}}
-let G={balance:1000,packs:FALLBACK_PACKS,cards:[],stats:{opened:0,spent:0,buybackTotal:0}};
+let G={balance:1000,packs:FALLBACK_PACKS,cards:[],history:[],stats:{opened:0,spent:0,buybackTotal:0}};
+let vaultTab='cards',vaultTier='all',vaultSort='tier';
 let channelJoined=DEMO?true:null,channelUrl='https://t.me/zus_earning',gateChecking=false,opening=false,lastCard=null;
 let revealQueue=[],revealTimers=[],revealSold=false;
 const bonusOpened=()=>!!S.bonusOpened||G.cards.some(c=>c.pack==='bonus');
@@ -517,20 +552,110 @@ function render(){
  const sa=document.getElementById('sellAllBtn');
  sa.textContent=t('sellAll')+(G.cards.length?' · '+money(G.cards.reduce((s,c)=>s+sellOf(c),0)):'');
  sa.disabled=!G.cards.length;
- document.getElementById('vaultSub').textContent=G.cards.length+' '+t('cards')+' · '+
-  money(G.cards.reduce((s,c)=>s+(+c.value||0),0));
- document.getElementById('vaultStats').innerHTML=
-  `<div class="stat"><div class="v">${G.stats.opened||0}</div><div class="k">${t('opened')}</div></div>
-   <div class="stat"><div class="v">${money(G.stats.spent||0)}</div><div class="k">${t('spent')}</div></div>
-   <div class="stat"><div class="v">${money(G.stats.buybackTotal||0)}</div><div class="k">${t('buyback')}</div></div>`;
- document.getElementById('vaultGrid').innerHTML=G.cards.length?G.cards.map(c=>
-  `<div class="vcard foil" style="background:${RAR_BG[c.rarity]}" onclick="cardSheet('${c.id}')">
-   <div class="ic">${CARD_ICON[c.rarity]}</div><b>${esc(c.name)}</b>
-   <span class="rar rar-${c.rarity}">${c.rarity}</span> <span style="font-size:12px;font-weight:800">${t('grade')} ${c.grade}</span>
-   <div class="v">${money(c.value)}</div></div>`).join('')
-  :`<div class="empty" style="grid-column:1/-1">${t('noCards')}</div>`;
+ renderVault();
  renderGate();save();
 }
+
+const TIER_RANK={L:5,S:4,A:3,B:2,C:1};
+const DEX_TOTAL={L:22,S:130,A:340,B:850,C:1367};
+function vaultHistory(){return (G.history&&G.history.length?G.history:G.cards)||[]}
+function setVaultTab(x){vaultTab=x;render()}
+function setVaultTier(x){vaultTier=x;render()}
+function setVaultSort(x){vaultSort=x;render()}
+async function sellIds(ids){if(!ids.length){toast(t('noCards'));return}
+ if(DEMO){let tot=0;ids.forEach(id=>{const c=G.cards.find(x=>x.id===id);if(c){tot+=sellOf(c);
+   const h=vaultHistory().find(x=>x.id===id);if(h){h.sold=true;h.soldAt=Date.now()}}});
+  G.balance+=tot;G.stats.buybackTotal+=tot;G.cards=G.cards.filter(c=>!ids.includes(c.id));
+  toast(t('sold')+' '+money(tot));render();return}
+ try{const r=await api('/api/gacha/buyback',{method:'POST',body:{ids}});
+  if(r.ok){toast(t('sold')+' '+money(r.data.credited));await fetchGacha()}
+  else toast((r.data&&r.data.error)||'Error')}catch(e){toast('Error')}}
+function sellDupes(){const seen={},ids=[];
+ [...G.cards].sort((a,b)=>b.value-a.value).forEach(c=>{const k=c.name+'|'+c.rarity;
+  if(seen[k])ids.push(c.id);else seen[k]=1});sellIds(ids)}
+function sellCB(){sellIds(G.cards.filter(c=>c.rarity==='C'||c.rarity==='B').map(c=>c.id))}
+function renderVault(){
+ const hist=vaultHistory(),held=G.cards;
+ const vaultValue=held.reduce((s,c)=>s+(+c.value||0),0);
+ const spent=G.stats.spent||0,back=G.stats.buybackTotal||0;
+ const pnl=back+vaultValue-spent;
+ const pulls=G.stats.opened||hist.length;
+ const tc={L:0,S:0,A:0,B:0,C:0};hist.forEach(c=>{if(tc[c.rarity]!=null)tc[c.rarity]++});
+ const fmt=n=>'$'+(+n||0).toFixed(2);
+ let h=`<div class="vaulthead"><div class="vlogo">◆</div><h2>${t('vault')}</h2><div class="vgear">⚙</div></div>
+ <div class="vaultsum"><div class="row">
+  <div><div class="k">${t('vaultValue')}</div><div class="v">${fmt(vaultValue)}</div></div>
+  <div><div class="k">${t('netPnl')}</div><div class="v ${pnl>=0?'pnl-pos':'pnl-neg'}">${pnl>=0?'+':'−'}${fmt(Math.abs(pnl))}</div></div></div>
+  <div class="meta">${pulls} ${t('pulls')} · L:${tc.L} S:${tc.S} A:${tc.A} B:${tc.B} C:${tc.C} · ${t('spent')} ${fmt(spent)} · ${t('back')} ${fmt(back)}</div></div>
+ <div class="vtabs">
+  <button class="${vaultTab==='cards'?'on':''}" onclick="setVaultTab('cards')">${t('myCards')}</button>
+  <button class="${vaultTab==='history'?'on':''}" onclick="setVaultTab('history')">${t('historyFair')}</button>
+  <button class="${vaultTab==='dex'?'on':''}" onclick="setVaultTab('dex')">${t('pokedex')}</button></div>`;
+ if(vaultTab==='cards'){
+  const counts={L:0,S:0,A:0,B:0,C:0};held.forEach(c=>counts[c.rarity]++);
+  let list=held.filter(c=>vaultTier==='all'||c.rarity===vaultTier);
+  list=[...list].sort((a,b)=>vaultSort==='value'?b.value-a.value:
+    vaultSort==='new'?(b.at||0)-(a.at||0):
+    (TIER_RANK[b.rarity]-TIER_RANK[a.rarity])||(b.value-a.value));
+  h+=`<div class="vrow"><span class="cnt">${held.length} ${t('cards')}</span>
+   <button class="vsell dark" onclick="sellDupes()">${t('sellDupes')}</button>
+   <button class="vsell yel" onclick="sellCB()">${t('sellCB')}</button></div>
+  <div class="tierchips">
+   <button class="tchip ${vaultTier==='all'?'on':''}" onclick="setVaultTier('all')">${t('all')} ${held.length}</button>
+   ${['L','S','A','B','C'].map(r=>`<button class="tchip ${vaultTier===r?'on':''}" onclick="setVaultTier('${r}')">◆ ${r} (${counts[r]})</button>`).join('')}
+  </div>
+  <div class="vsort"><select onchange="setVaultSort(this.value)">
+   <option value="tier" ${vaultSort==='tier'?'selected':''}>${t('sortTier')}</option>
+   <option value="value" ${vaultSort==='value'?'selected':''}>${t('sortValue')}</option>
+   <option value="new" ${vaultSort==='new'?'selected':''}>${t('sortNew')}</option></select></div>`;
+  h+=list.length?`<div class="grid">${list.map(c=>
+   `<div class="vcard foil" style="background:${RAR_BG[c.rarity]}" onclick="cardSheet('${c.id}')">
+    <div class="ic">${CARD_ICON[c.rarity]}</div><b>${esc(c.name)}</b>
+    <span class="rar rar-${c.rarity}">${c.rarity}</span> <span style="font-size:12px;font-weight:800">${t('grade')} ${c.grade}</span>
+    <div class="v">${money(c.value)}</div></div>`).join('')}</div>`
+   :`<div class="vempty">${t('vaultEmpty')}</div>`;
+ }else if(vaultTab==='history'){
+  h+=hist.length?hist.map(c=>`<div class="histrow" onclick="histSheet('${c.id}')">
+   <div class="ic" style="background:${RAR_BG[c.rarity]}">${CARD_ICON[c.rarity]}</div>
+   <div class="grow"><b>${esc(c.name)}</b>
+    <div class="mut"><span class="rar rar-${c.rarity}">${c.rarity}</span> ${esc(c.packName||'')} · ${c.at?new Date(c.at).toLocaleDateString():''} · ${c.sold?t('soldTag'):t('heldTag')}</div>
+    ${c.hash?`<div class="mut" style="word-break:break-all">${t('fair')}: ${esc(String(c.hash).slice(0,18))}…</div>`:''}</div>
+   <div class="amt">${money(c.value)}<div class="mut">${c.sold?'+'+money(sellOf(c)):''}</div></div></div>`).join('')
+   :`<div class="vempty">${t('noHistory')}</div>`;
+ }else{
+  const total=Object.values(DEX_TOTAL).reduce((a,b)=>a+b,0);
+  const unlockedNames=new Set(hist.map(c=>c.name+'|'+c.rarity));
+  const heldNames=new Set(held.map(c=>c.name+'|'+c.rarity));
+  const pct=total?(unlockedNames.size/total*100):0;
+  h+=`<div class="dexsum"><b>${t('dexProgress')}</b>
+   <div class="dexbar"><i style="width:${Math.max(1,pct)}%"></i></div>
+   <div class="meta" style="color:#8b95a7;font-size:13px;font-weight:600">${t('held')} ${heldNames.size} / ${total.toLocaleString()} · ${t('unlocked')} ${unlockedNames.size} (${pct.toFixed(1)}%)</div>
+   ${['L','S','A','B','C'].map(r=>{
+     const u=new Set(hist.filter(c=>c.rarity===r).map(c=>c.name)).size;
+     return `<div class="dexrow"><span class="rar rar-${r}">${r}</span>
+      <span class="bar"><i style="width:${Math.min(100,u/DEX_TOTAL[r]*100)}%"></i></span>
+      <span>${u}/${DEX_TOTAL[r]}</span></div>`}).join('')}</div>`;
+  h+=`<div class="grid">${hist.slice(0,20).map(c=>
+    `<div class="vcard foil" style="background:${RAR_BG[c.rarity]}" onclick="histSheet('${c.id}')">
+     <div class="ic">${CARD_ICON[c.rarity]}</div><b>${esc(c.name)}</b>
+     <span class="rar rar-${c.rarity}">${c.rarity}</span><div class="v">${money(c.value)}</div></div>`).join('')}
+   ${Array.from({length:6},()=>`<div class="vcard" style="background:#171d29;border:1px solid #232c3d">
+     <div class="ic">❓</div><b style="color:#8b95a7">${t('undiscovered')}</b></div>`).join('')}</div>`;
+ }
+ document.getElementById('vaultBody').innerHTML=h;
+}
+function histSheet(id){const c=vaultHistory().find(x=>x.id===id);if(!c)return;
+ openSheet(`<div class="flipcard foil" style="background:${RAR_BG[c.rarity]}">
+  <div class="ic">${CARD_ICON[c.rarity]}</div><span class="rar rar-${c.rarity}">${c.rarity}</span>
+  <h3>${esc(c.name)}</h3><div>${t('grade')} ${c.grade} · ${esc(c.packName||'')}</div>
+  <div class="val">${money(c.value)}</div></div>
+  <div class="sub" style="margin-top:12px;word-break:break-all;line-height:1.7">
+  ${c.sold?t('soldTag'):t('heldTag')}${c.at?' · '+new Date(c.at).toLocaleString():''}<br>
+  ${c.hash?t('fair')+':<br>'+esc(c.hash):''}
+  ${c.seed?'<br>Seed: '+esc(c.seed):''}${c.roll!=null?'<br>Roll: '+c.roll:''}</div>
+  ${c.sold?'':`<button class="btn grn" onclick="closeSheet();sellCard('${c.id}')">${t('sell')} ${money(sellOf(c))} (90%)</button>`}
+  <button class="btn ghost" onclick="closeSheet()">${t('close')}</button>`)}
+
 function setTab(id){S.tab=id;render();window.scrollTo({top:0})}
 function setQty(d){S.qty=Math.max(1,Math.min(10,(S.qty||1)+d));render()}
 function selectPack(id){S.pack=id;S.qty=1;render();
@@ -567,7 +692,7 @@ function demoOpen(p){ // local preview only (?demo=1), production uses server
  G.balance=Math.round((G.balance-p.price)*1e6)/1e6;G.stats.opened++;G.stats.spent+=p.price;
  const card={id:'d'+Date.now(),pack:p.id,packName:p.name,rarity,name:p.name+' Card',
   grade:rarity==='L'||rarity==='S'?10:rarity==='A'?9.5:rarity==='B'?9:8.5,value,hash:'demo'};
- G.cards.unshift(card);return card}
+ G.cards.unshift(card);G.history=G.history||[];G.history.unshift(card);return card}
 async function openPack(){if(opening)return;const p=pack();
  if(p.id==='bonus'&&bonusOpened()){toast(t('alreadyOpened'));resetSlide();return}
  const qty=p.id==='bonus'?1:Math.max(1,Math.min(10,S.qty||1));
@@ -632,7 +757,7 @@ function showCardStage(c){clearRevealTimers();stage('stageCard');
 async function sellFromReveal(c){if(revealSold)return;
  const credited=sellOf(c);
  if(DEMO){G.balance+=credited;G.stats.buybackTotal+=credited;
-  G.cards=G.cards.filter(x=>x.id!==c.id)}
+  G.cards=G.cards.filter(x=>x.id!==c.id);const hh=vaultHistory().find(x=>x.id===c.id);if(hh)hh.sold=true}
  else{try{const r=await api('/api/gacha/buyback',{method:'POST',body:{cardId:c.id}});
    if(!r.ok){toast((r.data&&r.data.error)||'Error');return}
    G.balance=r.data.balance}catch(e){toast('Error');return}}
