@@ -1364,7 +1364,7 @@ function renderYibin(){
   <div class="ybrow"><span>${t('bnbNeeded')}</span><span class="v">${need.toFixed(5)} BNB</span></div>
   <div class="ybrow"><span>${t('tokenLiquidity')}</span><span class="v">≈ ${P().liquidityUsd!=null?'$'+Number(P().liquidityUsd).toLocaleString('en-US'):'—'}</span></div>
   <div class="ybrow"><span>${t('mintSellLoss')}</span><span class="v" style="color:#e11d48">≈ ${P().estLossUsd!=null?'$'+Number(P().estLossUsd).toFixed(2):'—'}</span></div>
-  <div class="ybrow"><span>${t('profitApprox')}</span><span class="v grn">≈ ${P().estLossUsd!=null?'$'+(Number(P().reward||0)-Number(P().estLossUsd)).toFixed(2):'—'}</span></div>
+  <div class="ybrow"><span>${t('profitApprox')}</span><span class="v" style="color:${P().estLossUsd!=null&&(Number(P().reward||0)-Number(P().estLossUsd))<0?'#e11d48':'#0d8a4d'}">≈ ${P().estLossUsd!=null?'$'+(Number(P().reward||0)-Number(P().estLossUsd)).toFixed(2):'—'}</span></div>
   <div class="ybcap" style="text-align:left;margin-top:8px"><span style="color:#0d8a4d">●</span> ${t('live')}<span id="ybAgo">${ybAgoText()}</span></div>
  </div>
  ${action}
