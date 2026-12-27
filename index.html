@@ -1499,4 +1499,13 @@ async function syncAll(force){
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;render()});
 render();fetchBalances();syncAll(true);
 setInterval(()=>{if(page==='agent')fetchBalances()},60000);
+// Job-done card cost is recomputed server-side 1 minute after
+// mint+sell; while a task is fresh, re-sync so the card updates
+// in place without reopening the app.
+setInterval(()=>{
+ if(!['home','offers','profile'].includes(page))return;
+ if(document.querySelector('.sheet.on'))return;
+ const fresh=(S.tasks||[]).some(x=>x.at&&Date.now()-x.at<5*60000);
+ if(fresh)syncAll();
+},30000);
 </script></body></html>
