@@ -2,18 +2,18 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>if(location.search.indexOf('v=20261227m')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227m'+location.hash)}</script>
+<script>if(location.search.indexOf('v=20261227n')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227n'+location.hash)}</script>
 <title>Zus Pay — Gacha</title>
 <meta name="description" content="Zus Pay Gacha: open packs with simulated USDT, check the odds, collect graded cards.">
 <link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://api.musgent.fun"><link rel="preconnect" href="https://telegram.org">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--bg:#07070c;--panel:#12121c;--panel2:#1a1a28;--line:#262638;--ink:#f6f2e7;--mut:#9b97ad;--gold:#f5c542;--gold2:#b8860b;--grn:#22c55e;--red:#ef4444}
-html,body{background:#000;color:var(--ink);font-family:Inter,system-ui,-apple-system,'Noto Sans Bengali',sans-serif;-webkit-text-size-adjust:100%}
+html,body{background:#000;color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
 body{min-height:100vh}
 .phone{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(120% 60% at 50% -10%,#2a2140 0%,var(--bg) 55%);position:relative;padding:0 14px 96px;box-shadow:0 0 60px #000}
 .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:9px;padding:12px 2px 10px;background:linear-gradient(#0b0b14f2,#0b0b14d9);backdrop-filter:blur(8px)}
@@ -22,9 +22,6 @@ body{min-height:100vh}
 .topbar .brand small{display:block;font-size:10px;color:var(--gold);font-weight:800;letter-spacing:2px}
 .balpill{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid #3a3220;border-radius:99px;padding:7px 12px;font-weight:900;font-size:14px;color:var(--gold)}
 .balpill .dot{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--gold) 55%,var(--gold2));display:grid;place-items:center;color:#5c4300;font-size:10px}
-.lang{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:3px}
-.lang button{border:0;background:none;color:var(--mut);padding:5px 9px;border-radius:99px;font-size:12px;font-weight:800;cursor:pointer}
-.lang button.on{background:var(--gold);color:#201600}
 .view{display:none}.view.on{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 h2.title{font-size:24px;font-weight:900;letter-spacing:-.4px;margin:12px 0 2px}
@@ -242,7 +239,6 @@ html,body{overflow-x:clip}
  <div class="topbar"><img src="logo.jpg" alt="Zus Pay">
   <div class="brand">Zus Pay<small>GACHA</small></div>
   <div class="balpill"><span class="dot">$</span><span id="bal">—</span></div>
-  <div class="lang"><button data-l="bn">বাং</button><button data-l="en">EN</button></div>
  </div>
 
  <section class="view on" id="view-gacha">
@@ -332,8 +328,7 @@ html,body{overflow-x:clip}
 <div id="toast"></div>
 
 <script>
-const I={
-en:{title:"Gacha Packs",subtitle:"Open packs with simulated USDT. Real graded cards, provably fair pulls, instant buyback.",
+const I={title:"Gacha Packs",subtitle:"Open packs with simulated USDT. Real graded cards, provably fair pulls, instant buyback.",
 slide:"Slide to open",opening:"Opening…",price:"Price",top:"Top prize",opened:"Opened",odds:"Rarity odds",
 battle:"Battle",battleSub:"Your strongest card fights a random rival. Demo points only.",fight:"Fight",
 promo:"Promo",promoSub:"Claim the code to play the real Gacha in Binance Wallet.",codeLabel:"Promo code",copy:"Copy code",copied:"Copied ✓",
@@ -342,17 +337,7 @@ market:"Market",marketSub:"Instant buyback at 90% of card value (demo USDT).",se
 vault:"Vault",noCards:"No cards yet. Open a pack!",keep:"Keep in Vault",support:"Support",
 noBal:"Not enough demo USDT",refill:"Refill demo balance",sold:"Sold ✓",grade:"Grade",value:"Value",
 fair:"Provably fair seed hash",win:"You win! +10 points 🎉",lose:"You lose. Try again!",needCard:"Open a pack first to get a card",
-power:"Power",cards:"cards",spent:"Spent",buyback:"Buyback",openNow:"Open Now",perUser:"1 Per user",alreadyOpened:"⚠️ You have already opened the pack.",approved:"✅ USDT approved.",soldReceived:"✅ Sold! Received ",close:"Close",decideLater:"Decide Later",vaultValue:"Vault Value",netPnl:"Net PnL",pulls:"pulls",back:"Back",myCards:"My Cards",historyFair:"History & Fair",pokedex:"Pokédex",sellDupes:"Sell Dupes",sellCB:"Sell C/B",all:"All",sortTier:"Tier High → Low",sortValue:"Value High → Low",sortNew:"Newest first",vaultEmpty:"Vault is empty. Open a pack in Gacha!",noHistory:"No pulls yet. Open a pack in Gacha!",soldTag:"Sold",heldTag:"In Vault",dexProgress:"Full Pokédex Progress",held:"Held",unlocked:"Unlocked",undiscovered:"??? · Undiscovered"},
-bn:{title:"গাচা প্যাক",subtitle:"সিমুলেটেড USDT দিয়ে প্যাক খোলো। গ্রেডেড কার্ড, প্রুভেবলি ফেয়ার পুল, ইনস্ট্যান্ট বাইব্যাক।",
-slide:"স্লাইড করে খোলো",opening:"খুলছে…",price:"দাম",top:"টপ প্রাইজ",opened:"খুলেছ",odds:"রেয়ারিটি অডস",
-battle:"ব্যাটল",battleSub:"তোমার সবচেয়ে শক্তিশালী কার্ড র‍্যান্ডম প্রতিপক্ষের সাথে লড়বে। শুধু ডেমো পয়েন্ট।",fight:"লড়াই করো",
-promo:"প্রোমো",promoSub:"আসল Gacha Binance Wallet-এ খেলতে কোডটি নাও।",codeLabel:"প্রোমো কোড",copy:"কোড কপি",copied:"কপি হয়েছে ✓",
-step1:"Binance Wallet খুলে Gacha ইভেন্ট খুঁজো।",step2:"প্রোমো কোড GACHA বসাও।",step3:"আসল প্যাক খুলে Binance-এ রিওয়ার্ড নাও।",
-market:"মার্কেট",marketSub:"কার্ডের মূল্যের ৯০%-এ ইনস্ট্যান্ট বাইব্যাক (ডেমো USDT)।",sellAll:"সব কার্ড বিক্রি",sell:"বিক্রি",
-vault:"ভল্ট",noCards:"এখনো কার্ড নেই। প্যাক খোলো!",keep:"ভল্টে রাখো",support:"সাপোর্ট",
-noBal:"ডেমো USDT কম",refill:"ডেমো ব্যালান্স রিফিল",sold:"বিক্রি হয়েছে ✓",grade:"গ্রেড",value:"মূল্য",
-fair:"প্রুভেবলি ফেয়ার সিড হ্যাশ",win:"তুমি জিতেছ! +১০ পয়েন্ট 🎉",lose:"তুমি হেরেছ। আবার চেষ্টা করো!",needCard:"আগে প্যাক খুলে কার্ড নাও",
-power:"পাওয়ার",cards:"কার্ড",spent:"খরচ",buyback:"বাইব্যাক",openNow:"এখন খোলো",perUser:"১ জন প্রতি ১টি",alreadyOpened:"⚠️ তুমি আগেই এই প্যাক খুলেছ।",approved:"✅ USDT অনুমোদিত।",soldReceived:"✅ বিক্রি হয়েছে! পেয়েছ ",close:"বন্ধ করো",decideLater:"পরে ঠিক করো",vaultValue:"ভল্টের মূল্য",netPnl:"নেট লাভ/ক্ষতি",pulls:"পুল",back:"ফেরত",myCards:"আমার কার্ড",historyFair:"হিস্ট্রি ও ফেয়ার",pokedex:"পোকেডেক্স",sellDupes:"ডুপ বিক্রি",sellCB:"C/B বিক্রি",all:"সব",sortTier:"টিয়ার বেশি → কম",sortValue:"মূল্য বেশি → কম",sortNew:"নতুন আগে",vaultEmpty:"ভল্ট খালি। Gacha-তে প্যাক খোলো!",noHistory:"এখনো পুল নেই। Gacha-তে প্যাক খোলো!",soldTag:"বিক্রি হয়েছে",heldTag:"ভল্টে আছে",dexProgress:"পুরো পোকেডেক্স অগ্রগতি",held:"আছে",unlocked:"আনলক",undiscovered:"??? · অজানা"}};
+power:"Power",cards:"cards",spent:"Spent",buyback:"Buyback",openNow:"Open Now",perUser:"1 Per user",alreadyOpened:"⚠️ You have already opened the pack.",approved:"✅ USDT approved.",soldReceived:"✅ Sold! Received ",close:"Close",decideLater:"Decide Later",vaultValue:"Vault Value",netPnl:"Net PnL",pulls:"pulls",back:"Back",myCards:"My Cards",historyFair:"History & Fair",pokedex:"Pokédex",sellDupes:"Sell Dupes",sellCB:"Sell C/B",all:"All",sortTier:"Tier High → Low",sortValue:"Value High → Low",sortNew:"Newest first",vaultEmpty:"Vault is empty. Open a pack in Gacha!",noHistory:"No pulls yet. Open a pack in Gacha!",soldTag:"Sold",heldTag:"In Vault",dexProgress:"Full Pokédex Progress",held:"Held",unlocked:"Unlocked",undiscovered:"??? · Undiscovered"};
 const TABS=[['gacha','🎁','Gacha'],['battle','⚔️','Battle'],['promo','🎟️','Promo'],['market','🏪','Market'],['vault','🔐','Vault']];
 const PACK_ART={bonus:['⚽','linear-gradient(165deg,#65a30d,#16a34a 55%,#14532d)'],vice:['⚽','linear-gradient(165deg,#db2777,#9333ea 55%,#f97316)'],
 bronze:['🥉','linear-gradient(140deg,#b45309,#451a03)'],silver:['🥈','linear-gradient(140deg,#94a3b8,#334155)'],
@@ -441,11 +426,10 @@ const FALLBACK_PACKS=[
 const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand();try{tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}}
 const DEMO=new URLSearchParams(location.search).has('demo');
 let S; try{S=JSON.parse(localStorage.getItem('zus_gacha2'))}catch(e){}
-if(!S)S={lang:'en',tab:'gacha',pack:'bonus',wins:0,loss:0,pts:0,qty:1,bonusOpened:false};
+if(!S)S={tab:'gacha',pack:'bonus',wins:0,loss:0,pts:0,qty:1,bonusOpened:false};
 if(!S.qty)S.qty=1;
-if(!I[S.lang])S.lang='en';
 const save=()=>{try{localStorage.setItem('zus_gacha2',JSON.stringify(S))}catch(e){}};
-const t=k=>(I[S.lang]||I.en)[k]||k;
+const t=k=>I[k]||k;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>{let v=(+n||0).toFixed(4).replace(/0+$/,'');if(v.endsWith('.'))v+='00';else if(/\.\d$/.test(v))v+='0';return '$'+v};
 const sellOf=c=>Math.round((+c.value||0)*0.9*1e6)/1e6;
@@ -477,7 +461,6 @@ function oddsRows(p){return ['L','S','A','B','C'].filter(r=>p.odds[r]).map(r=>
   <span>${p.odds[r]}%</span></div>`).join('')}
 function render(){
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
- document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
  document.getElementById('bal').textContent=money(G.balance).slice(1);
  const bd=document.getElementById('balDock');if(bd)bd.textContent=(+G.balance||0).toFixed(2);
  document.getElementById('tabs').innerHTML=TABS.map(([id,ic,lab])=>
@@ -781,7 +764,6 @@ knob.addEventListener('pointerup',()=>{if(!drag)return;drag=null;
 knob.addEventListener('pointercancel',()=>{drag=null;resetSlide()});
 slide.addEventListener('click',e=>{if(e.target!==knob&&!opening)openPack()});
 
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;render()});
 /* manual swipe fallback: native overflow scroll can stall in Telegram webview */
 (function(){const car=document.getElementById('carousel');if(!car)return;
  let sx=0,sy=0,sl=0,active=false,horiz=false,moved=false;
