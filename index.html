@@ -15,38 +15,39 @@ body.dark .hero:before{opacity:.28}
 body.dark .livecard{color:#141414}
 body.dark .paycard{background:var(--card);border-color:transparent}
 body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Bengali',sans-serif;min-height:100vh;padding-bottom:92px}
-.wrap{max-width:520px;margin:0 auto;padding:14px 18px}
+.wrap{max-width:520px;margin:0 auto;padding:12px 14px;overflow-x:hidden}
 header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-header img{width:46px;height:46px;border-radius:14px;object-fit:cover;box-shadow:0 2px 10px #0002}
-h1{font-size:21px;font-weight:800;letter-spacing:-.3px}
-.bell{margin-left:auto;width:46px;height:46px;border:0;border-radius:16px;background:var(--card);cursor:pointer;display:grid;place-items:center}
+header img{width:40px;height:40px;border-radius:14px;object-fit:cover;box-shadow:0 2px 10px #0002}
+h1{font-size:19px;font-weight:800;letter-spacing:-.3px}
+.bell{margin-left:auto;width:40px;height:40px;border:0;border-radius:16px;background:var(--card);cursor:pointer;display:grid;place-items:center}
 .bell svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .lang{display:flex;background:var(--card);border-radius:99px;padding:4px}
 .lang button{border:0;background:none;color:#555;padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer}
 .lang button.on{background:var(--ink);color:var(--bg)}
-.hero{text-align:center;padding:34px 10px 26px;position:relative}
+.hero{text-align:center;padding:18px 8px 14px;position:relative}
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(55% 70% at 50% 45%,#f3d7e8 0%,#e9def7 45%,transparent 75%);opacity:.85;z-index:-1}
-.hero .lbl{color:var(--mut);font-size:15px;font-weight:600}
-.bal{font-size:64px;font-weight:900;letter-spacing:-2px;line-height:1.1}
-.earned{display:inline-block;margin-top:12px;background:#dff3e6;color:#0d8a4d;font-weight:700;font-size:15px;padding:9px 18px;border-radius:99px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 22px}
-.qa{text-align:center;cursor:pointer;font-size:14px;font-weight:600}
+.hero .lbl{color:var(--mut);font-size:13px;font-weight:600}
+.bal{font-size:46px;font-weight:900;letter-spacing:-2px;line-height:1.1}
+.earned{display:inline-block;margin-top:8px;background:#dff3e6;color:#0d8a4d;font-weight:700;font-size:13px;padding:7px 14px;border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 16px}
+.qa{text-align:center;cursor:pointer;font-size:12px;min-width:0;font-weight:600}
 a.qa{color:inherit;text-decoration:none}
-.qa .circ{width:68px;height:68px;margin:0 auto 8px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.qa .circ{width:54px;height:54px;margin:0 auto 6px;border-radius:50%;background:var(--card);display:grid;place-items:center}
 .qa .circ.red{background:var(--red)}
 .qa .circ img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-.qa svg{width:27px;height:27px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qa svg{width:23px;height:23px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .qa .red svg{stroke:#fff}
-.livecard{display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,#d9f2e2,#eaf7ee);border-radius:26px;padding:20px;margin-bottom:14px}
-.ring{width:92px;height:92px;flex:none;border-radius:50%;background:conic-gradient(var(--grn) 0 92%,#cfe9d8 92% 100%);display:grid;place-items:center}
-.ring .in{width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center}
-.ring .ic{width:52px;height:52px;border-radius:16px;background:var(--gold);display:grid;place-items:center;font-weight:900;font-size:17px;color:#141414;border:3px solid #141414}
-.livenow{color:#0d8a4d;font-weight:700;font-size:15px}
-.livecard h3{font-size:23px;font-weight:900;letter-spacing:-.3px;margin:2px 0}
-.livecard .sub{color:#6f7a72;font-size:15px}
-.start{margin-left:auto;flex:none;background:var(--grn);color:#fff;border:0;border-radius:18px;padding:14px 18px;font-size:19px;font-weight:800;cursor:pointer;text-align:center;line-height:1.15}
-.start small{display:block;font-size:13px;font-weight:700}
-h2.sec{font-size:21px;font-weight:800;margin:22px 0 12px}
+.livecard{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#d9f2e2,#eaf7ee);border-radius:20px;padding:14px;margin-bottom:10px;overflow:hidden;max-width:100%}
+.livecard .mid{min-width:0;flex:1}
+.ring{width:64px;height:64px;flex:none;border-radius:50%;background:conic-gradient(var(--grn) 0 92%,#cfe9d8 92% 100%);display:grid;place-items:center}
+.ring .in{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.ring .ic{width:38px;height:38px;border-radius:12px;background:var(--gold);display:grid;place-items:center;font-weight:900;font-size:13px;color:#141414;border:2px solid #141414}
+.livenow{color:#0d8a4d;font-weight:700;font-size:12px;white-space:nowrap}
+.livecard h3{font-size:17px;font-weight:900;letter-spacing:-.3px;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.livecard .sub{color:#6f7a72;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.start{margin-left:auto;flex:none;background:var(--grn);color:#fff;border:0;border-radius:14px;padding:10px 12px;font-size:15px;white-space:nowrap;font-weight:800;cursor:pointer;text-align:center;line-height:1.15}
+.start small{display:block;font-size:11px;font-weight:700}
+h2.sec{font-size:18px;font-weight:800;margin:16px 0 10px}
 .jobcard{background:linear-gradient(120deg,#063d22,#0a5c33 55%,#052e1a);color:#fff;border-radius:24px;padding:18px;margin-bottom:12px}
 .jobcard .jt{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .jobcard .jn{font-size:19px;font-weight:900}.jobcard .jn span{color:#9fd8b8;font-weight:700;font-size:15px}
@@ -214,7 +215,7 @@ body.dark .soonpill{background:#4a3a10;color:#f5c542}
 #p-offers .sec{font-size:18px;margin:14px 0 8px}
 .alloffers{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:10px 0 10px}
 .ofsec{color:var(--mut);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin:14px 2px 8px}
-.ofcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:18px;padding:12px 14px;margin-bottom:10px;overflow:hidden}cursor:pointer;color:var(--ink)}
+.ofcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:18px;padding:12px 14px;margin-bottom:10px;overflow:hidden;cursor:pointer;color:var(--ink)}
 .ofcard.live{background:linear-gradient(90deg,#dcf5e4,#eef9f1);border:1.5px solid #b9e6c8}
 body.dark .ofcard.live{color:#141414}
 .ofcard.end{background:var(--card);border:0}
@@ -743,7 +744,7 @@ function render(){
  const projHome=SHOW_PROJECT_OFFERS?projLiveCards()+projUpcomingHTML():'';
  document.getElementById('hOffers').innerHTML=projHome+live.map(o=>`
   <div class="livecard"><div class="ring"><div class="in"><div class="ic">${initials(o.title)}</div></div></div>
-  <div><div class="livenow">● ${t('liveNow')}</div><h3>${esc(o.title)}</h3>
+  <div class="mid"><div class="livenow">● ${t('liveNow')}</div><h3>${esc(o.title)}</h3>
   <div class="sub">${t('reward')} ${money(o.reward)}</div></div>
   <button class="start" onclick="go('offers')">${money(o.reward)}<small>${t('start')}</small></button></div>`).join('');
  document.getElementById('hTasks').innerHTML=S.tasks.length?S.tasks.slice(0,5).map(x=>{
@@ -1044,10 +1045,10 @@ function projLeftPct(k){
 function projLiveCards(){
  return PROJECT_KEYS.filter(k=>S[k].enabled&&!projEnded(k)).map(k=>{
   const left=projLeftPct(k);
-  const icon=PROJ[k].logo?`<img src="${PROJ[k].logo}" alt="" style="width:52px;height:52px;border-radius:16px;object-fit:cover">`
+  const icon=PROJ[k].logo?`<img src="${PROJ[k].logo}" alt="" style="width:38px;height:38px;border-radius:12px;object-fit:cover">`
    :`<div class="ic">${PROJ[k].icon}</div>`;
   return `<div class="livecard"><div class="ring" style="background:conic-gradient(var(--grn) 0 ${left===null?92:left.toFixed(1)}%,#cfe9d8 ${left===null?92:left.toFixed(1)}% 100%)"><div class="in">${icon}</div></div>
-  <div><div class="livenow">● ${t('liveNow')}</div><h3>${PROJ[k].name}</h3>
+  <div class="mid"><div class="livenow">● ${t('liveNow')}</div><h3>${PROJ[k].name}</h3>
   <div class="sub">${left===null?t('reward')+' '+money(S[k].reward):fmtLeftPct(left)+' '+t('leftWord')}</div></div>
   <button class="start" onclick="openProj('${k}')">${money(S[k].reward)}<small>${t('start')}</small></button></div>`;
  }).join('');
@@ -1058,19 +1059,19 @@ function projUpcomingHTML(){
  return `<h2 class="sec">${t('upcomingOffers')}</h2>`+up.map(k=>{const off=S[k].pauseReason==='closed';return `
   <button class="upcard" onclick="openProj('${k}')">
    ${PROJ[k].logo?`<img src="${PROJ[k].logo}" alt="">`:`<div class="ic" style="width:44px;height:44px;border-radius:12px;background:var(--gold);display:grid;place-items:center;font-weight:900">${PROJ[k].icon}</div>`}
-   <div><h3>${PROJ[k].name}</h3><div class="sub"><i></i>${off?t('off'):t('comingSoon')}</div></div>
+   <div style="min-width:0;flex:1"><h3>${PROJ[k].name}</h3><div class="sub"><i></i>${off?t('off'):t('comingSoon')}</div></div>
    <span class="soonpill">${off?t('off'):t('soon')}</span><span class="chev">›</span></button>`}).join('');
 }
 function projLogo(k,cls){return PROJ[k].logo?`<img class="${cls||'logo'}" src="${PROJ[k].logo}" alt="">`:`<div class="logoic">${PROJ[k].icon}</div>`}
 function myProjTasks(k){return S.tasks.filter(x=>x.offerId===k&&x.status==='approved')}
 function fmtDay(ts){return ts?new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''}
 function projLiveRow(k){return `<button class="ofcard live" onclick="openProj('${k}')">${projLogo(k)}
- <div><h3>${PROJ[k].name}</h3><div class="sub">● ${t('liveNow')}</div></div>
+ <div style="min-width:0;flex:1"><h3>${PROJ[k].name}</h3><div class="sub">● ${t('liveNow')}</div></div>
  <div class="right"><div class="rew">${money(S[k].reward)}</div><div class="per">${t('perTask')}</div></div><span class="chev">›</span></button>`}
 function projEndedRow(k){const mine=myProjTasks(k).length,total=S[k].totalTasks||0;
  const when=fmtDay(S[k].endedAt);
  return `<button class="ofcard end" onclick="openEnded('${k}')">${projLogo(k)}
- <div><h3>${PROJ[k].name}</h3><div class="sub">● ${when?when+' · ':''}${total} ${t('tasksWord')}</div></div>
+ <div style="min-width:0;flex:1"><h3>${PROJ[k].name}</h3><div class="sub">● ${when?when+' · ':''}${total} ${t('tasksWord')}</div></div>
  <div class="right"><span class="join">${mine?t('youJoined')+' · '+mine:t('didNotJoin')}</span></div><span class="chev">›</span></button>`}
 function offersHTML(live,ended){
  const liveKeys=SHOW_PROJECT_OFFERS?PROJECT_KEYS.filter(k=>S[k].enabled&&!projEnded(k)):[];
