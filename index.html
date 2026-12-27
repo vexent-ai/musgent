@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>if(location.search.indexOf('v=20261227l')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227l'+location.hash)}</script>
+<script>if(location.search.indexOf('v=20261227m')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227m'+location.hash)}</script>
 <title>Zus Pay — Gacha</title>
 <meta name="description" content="Zus Pay Gacha: open packs with simulated USDT, check the odds, collect graded cards.">
 <link rel="icon" href="logo.jpg">
@@ -29,7 +29,6 @@ body{min-height:100vh}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 h2.title{font-size:24px;font-weight:900;letter-spacing:-.4px;margin:12px 0 2px}
 .sub{color:var(--mut);font-size:13px;line-height:1.5}
-.disc{margin:10px 0;background:#241d08;border:1px solid #4a3d12;color:#f0d48a;border-radius:14px;padding:10px 12px;font-size:12px;line-height:1.5;font-weight:600}
 .carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 10px;scrollbar-width:none}
 .carousel::-webkit-scrollbar{display:none}
 .pack{scroll-snap-align:center;flex:0 0 104px;border-radius:18px;padding:12px 8px 10px;text-align:center;cursor:pointer;border:2px solid transparent;color:#fff;position:relative;overflow:hidden;transition:transform .2s}
@@ -248,7 +247,6 @@ html,body{overflow-x:clip}
 
  <section class="view on" id="view-gacha">
   <h2 class="title" data-i="title"></h2><div class="sub" data-i="subtitle"></div>
-  <div class="disc" data-i="disc"></div>
   <div class="carousel" id="carousel"></div>
   <div id="hero"></div>
   <div class="stats" id="stats"></div>
@@ -283,7 +281,6 @@ html,body{overflow-x:clip}
   <div class="step"><div class="n">1</div><div data-i="step1"></div></div>
   <div class="step"><div class="n">2</div><div data-i="step2"></div></div>
   <div class="step"><div class="n">3</div><div data-i="step3"></div></div>
-  <div class="disc" data-i="disc"></div>
  </section>
 
  <section class="view" id="view-market">
@@ -337,7 +334,6 @@ html,body{overflow-x:clip}
 <script>
 const I={
 en:{title:"Gacha Packs",subtitle:"Open packs with simulated USDT. Real graded cards, provably fair pulls, instant buyback.",
-disc:"Free simulator with demo USDT — cards and buyback have no real value and cannot be withdrawn. Real Gacha is in Binance Wallet; prices, prizes and odds there are set by Binance.",
 slide:"Slide to open",opening:"Opening…",price:"Price",top:"Top prize",opened:"Opened",odds:"Rarity odds",
 battle:"Battle",battleSub:"Your strongest card fights a random rival. Demo points only.",fight:"Fight",
 promo:"Promo",promoSub:"Claim the code to play the real Gacha in Binance Wallet.",codeLabel:"Promo code",copy:"Copy code",copied:"Copied ✓",
@@ -348,7 +344,6 @@ noBal:"Not enough demo USDT",refill:"Refill demo balance",sold:"Sold ✓",grade:
 fair:"Provably fair seed hash",win:"You win! +10 points 🎉",lose:"You lose. Try again!",needCard:"Open a pack first to get a card",
 power:"Power",cards:"cards",spent:"Spent",buyback:"Buyback",openNow:"Open Now",perUser:"1 Per user",alreadyOpened:"⚠️ You have already opened the pack.",approved:"✅ USDT approved.",soldReceived:"✅ Sold! Received ",close:"Close",decideLater:"Decide Later",vaultValue:"Vault Value",netPnl:"Net PnL",pulls:"pulls",back:"Back",myCards:"My Cards",historyFair:"History & Fair",pokedex:"Pokédex",sellDupes:"Sell Dupes",sellCB:"Sell C/B",all:"All",sortTier:"Tier High → Low",sortValue:"Value High → Low",sortNew:"Newest first",vaultEmpty:"Vault is empty. Open a pack in Gacha!",noHistory:"No pulls yet. Open a pack in Gacha!",soldTag:"Sold",heldTag:"In Vault",dexProgress:"Full Pokédex Progress",held:"Held",unlocked:"Unlocked",undiscovered:"??? · Undiscovered"},
 bn:{title:"গাচা প্যাক",subtitle:"সিমুলেটেড USDT দিয়ে প্যাক খোলো। গ্রেডেড কার্ড, প্রুভেবলি ফেয়ার পুল, ইনস্ট্যান্ট বাইব্যাক।",
-disc:"ডেমো USDT দিয়ে ফ্রি সিমুলেটর — কার্ড আর বাইব্যাকের কোনো আসল মূল্য নেই, উইথড্র করা যাবে না। আসল Gacha Binance Wallet-এ; সেখানে দাম, প্রাইজ আর অডস Binance ঠিক করে।",
 slide:"স্লাইড করে খোলো",opening:"খুলছে…",price:"দাম",top:"টপ প্রাইজ",opened:"খুলেছ",odds:"রেয়ারিটি অডস",
 battle:"ব্যাটল",battleSub:"তোমার সবচেয়ে শক্তিশালী কার্ড র‍্যান্ডম প্রতিপক্ষের সাথে লড়বে। শুধু ডেমো পয়েন্ট।",fight:"লড়াই করো",
 promo:"প্রোমো",promoSub:"আসল Gacha Binance Wallet-এ খেলতে কোডটি নাও।",codeLabel:"প্রোমো কোড",copy:"কোড কপি",copied:"কপি হয়েছে ✓",
