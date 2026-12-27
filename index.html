@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>if(location.search.indexOf('v=20261228c')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261228c'+location.hash)}</script>
+<script>if(location.search.indexOf('v=20261228d')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261228d'+location.hash)}</script>
 <title>Zus Pay — Gacha</title>
 <meta name="description" content="Zus Pay Gacha: open packs with simulated USDT, check the odds, collect graded cards.">
 <link rel="icon" href="logo.jpg">
@@ -46,11 +46,6 @@ h2.title{font-size:24px;font-weight:900;letter-spacing:-.4px;margin:12px 0 2px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:11px 8px;text-align:center}
 .stat .v{font-weight:900;font-size:16px;color:var(--gold)}
 .stat .k{font-size:10px;color:var(--mut);font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
-.odds{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:13px 14px;margin-bottom:14px}
-.odds h4{font-size:13px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin-bottom:9px}
-.orow{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:13px;font-weight:700}
-.orow .bar{flex:1;height:8px;background:#23233a;border-radius:99px;overflow:hidden}
-.orow .bar i{display:block;height:100%;border-radius:99px}
 .rar{font-weight:900;padding:2px 9px;border-radius:99px;color:#fff;font-size:11px;min-width:30px;text-align:center}
 .rar-L{background:linear-gradient(90deg,#f59e0b,#ef4444)}.rar-S{background:#e8232a}.rar-A{background:#7c3aed}.rar-B{background:#2563eb}.rar-C{background:#5b5b6e}
 .slide{position:relative;height:64px;border-radius:99px;background:linear-gradient(90deg,#241d08,#3a2f0d);border:1px solid #6b5716;overflow:hidden;touch-action:none;user-select:none}
@@ -260,7 +255,6 @@ button:active,.pressed{filter:brightness(1.2)}
   <div class="carousel" id="carousel"><div class="cartrack" id="carTrack"></div></div>
   <div id="hero"></div>
   <div class="stats" id="stats"></div>
-  <div class="odds" id="odds"></div>
   <div class="dock">
    <div class="dockrow"><div class="floatplus" id="floatPlus"></div>
     <div class="dockbal"><span class="usdt">₮</span><span id="balDock">—</span>
@@ -343,7 +337,7 @@ button:active,.pressed{filter:brightness(1.2)}
 
 <script>
 const I={title:"Gacha Packs",subtitle:"Open packs with simulated USDT. Real graded cards, provably fair pulls, instant buyback.",
-slide:"Slide to open",opening:"Opening…",price:"Price",top:"Top prize",opened:"Opened",odds:"Rarity odds",
+slide:"Slide to open",opening:"Opening…",price:"Price",top:"Top prize",opened:"Opened",
 battle:"Battle",battleSub:"Your strongest card fights a random rival. Demo points only.",fight:"Fight",
 promo:"Promo",promoSub:"Claim the code to play the real Gacha in Binance Wallet.",codeLabel:"Promo code",copy:"Copy code",copied:"Copied ✓",
 step1:"Open Binance Wallet and find the Gacha event.",step2:"Enter the promo code GACHA.",step3:"Open a real pack and claim your rewards in Binance.",
@@ -469,10 +463,6 @@ const bonusOpened=()=>!!S.bonusOpened||G.cards.some(c=>c.pack==='bonus');
 const pack=()=>G.packs.find(p=>p.id===S.pack)||G.packs[0];
 
 
-function oddsRows(p){return ['L','S','A','B','C'].filter(r=>p.odds[r]).map(r=>
- `<div class="orow"><span class="rar rar-${r}">${r}</span>
-  <span class="bar"><i style="width:${Math.min(100,p.odds[r])}%;background:${r==='L'?'#f59e0b':r==='S'?'#e8232a':r==='A'?'#7c3aed':r==='B'?'#2563eb':'#5b5b6e'}"></i></span>
-  <span>${p.odds[r]}%</span></div>`).join('')}
 function render(){
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
  document.getElementById('bal').textContent=money(G.balance).slice(1);
@@ -504,7 +494,7 @@ function render(){
   `<div class="stat"><div class="v">${money(p.price)}</div><div class="k">${t('price')}</div></div>
    <div class="stat"><div class="v">${money(p.top)}</div><div class="k">${t('top')}</div></div>
    <div class="stat"><div class="v">${G.stats.opened||0}</div><div class="k">${t('opened')}</div></div>`;
- document.getElementById('odds').innerHTML=`<h4>${t('odds')}</h4>`+oddsRows(p)}
+}
  document.getElementById('slideLab').textContent=opening?'··· '+t('opening'):t('openNow')+'  ₮ '+(p.price*(p.id==='bonus'?1:S.qty)).toFixed(2);
  document.getElementById('slide').classList.toggle('opening',opening);
  const rf=document.getElementById('refillBtn');
