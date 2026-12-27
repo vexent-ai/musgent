@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>if(location.search.indexOf('v=20261227o')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227o'+location.hash)}</script>
+<script>if(location.search.indexOf('v=20261228a')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261228a'+location.hash)}</script>
 <title>Zus Pay — Gacha</title>
 <meta name="description" content="Zus Pay Gacha: open packs with simulated USDT, check the odds, collect graded cards.">
 <link rel="icon" href="logo.jpg">
@@ -227,13 +227,21 @@ h2.title{font-size:24px;font-weight:900;letter-spacing:-.4px;margin:12px 0 2px}
 .dexrow .bar{flex:1;height:7px;background:#232c3d;border-radius:99px;overflow:hidden}
 .dexrow .bar i{display:block;height:100%;background:#f5c542}
 
-/* carousel fast scroll: no snap, momentum fling in JS */
+/* carousel: native momentum scroll, light chips */
 html,body{overflow-x:clip}
 .phone,.view{min-width:0}
-.carousel,.tierchips{overflow-x:auto!important;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:none!important;max-width:100%;min-width:0;scroll-behavior:auto;transform:translateZ(0)}
-.carousel .pack{flex:0 0 118px;touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;scroll-snap-align:none;transition:none}
+.carousel,.tierchips{overflow-x:auto!important;overflow-y:hidden;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:none!important;max-width:100%;min-width:0;scroll-behavior:auto;will-change:scroll-position;contain:layout style}
+.carousel .pack{flex:0 0 118px;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;scroll-snap-align:none;transition:none!important;box-shadow:none!important;contain:layout paint style}
+.carousel .pack.on{box-shadow:none!important;border-color:var(--gold)}
+.carousel .pack .art{filter:none!important}
 .carousel .pack *{pointer-events:none}
-.tierchips .tchip{touch-action:pan-x}
+.tierchips .tchip{touch-action:pan-x pan-y;transition:none!important;box-shadow:none!important}
+/* while scrolling: kill shadows, blur, animations that force repaint */
+body.car-scrolling .carousel .pack,body.car-scrolling .tierchips .tchip{box-shadow:none!important;transition:none!important}
+body.car-scrolling .packart{animation-play-state:paused;-webkit-box-reflect:none}
+body.car-scrolling .packart svg{filter:none!important}
+body.car-scrolling .topbar,body.car-scrolling .tabs{backdrop-filter:none}
+body.car-scrolling .foil:after{animation-play-state:paused}
 </style></head><body>
 <div class="phone">
  <div class="topbar"><img src="logo.jpg" alt="Zus Pay">
@@ -467,14 +475,19 @@ function render(){
   `<button class="tab ${S.tab===id?'on':''}" onclick="setTab('${id}')"><span class="ic">${ic}</span>${lab}</button>`).join('');
  TABS.forEach(([id])=>document.getElementById('view-'+id).classList.toggle('on',S.tab===id));
  const p=pack(),art=PACK_ART[p.id]||['🎁','#333'];
- const car=document.getElementById('carousel'),carSL=car.scrollLeft;
- car.innerHTML=G.packs.map(x=>
-  `<div class="pack ${x.id===p.id?'on':''}" onclick="selectPack('${x.id}')">
-   <div class="art">${packSVG(x.id,'c'+x.id)}</div><div class="pmeta"><b>${esc(x.name)}</b><div class="pr">${money(x.price)}</div></div></div>`).join('');
- car.scrollLeft=carSL;
- document.getElementById('hero').innerHTML=
-  `<div class="hero"><div class="packart">${packSVG(p.id,'h'+p.id)}</div>
-   <div class="hsub" style="margin-top:36px">${t('top')} ${money(p.top)} · ${t('price')} ${money(p.price)}</div></div>`;
+ const car=document.getElementById('carousel');
+ const carSig=G.packs.map(x=>x.id+':'+x.price).join('|');
+ if(carSig!==render._carSig){render._carSig=carSig;const carSL=car.scrollLeft;
+  car.innerHTML=G.packs.map(x=>
+   `<div class="pack" data-pack="${x.id}" onclick="selectPack('${x.id}')">
+    <div class="art">${packSVG(x.id,'c'+x.id)}</div><div class="pmeta"><b>${esc(x.name)}</b><div class="pr">${money(x.price)}</div></div></div>`).join('');
+  car.scrollLeft=carSL}
+ for(const el of car.children)el.classList.toggle('on',el.dataset.pack===p.id);
+ const heroSig=p.id+':'+p.top+':'+p.price;
+ if(heroSig!==render._heroSig){render._heroSig=heroSig;
+  document.getElementById('hero').innerHTML=
+   `<div class="hero"><div class="packart">${packSVG(p.id,'h'+p.id)}</div>
+    <div class="hsub" style="margin-top:36px">${t('top')} ${money(p.top)} · ${t('price')} ${money(p.price)}</div></div>`}
  const st=document.getElementById('stepper');
  if(st)st.innerHTML=p.id==='bonus'
   ?`<span class="peruser">${t('perUser')}</span>`
@@ -764,30 +777,37 @@ knob.addEventListener('pointerup',()=>{if(!drag)return;drag=null;
 knob.addEventListener('pointercancel',()=>{drag=null;resetSlide()});
 slide.addEventListener('click',e=>{if(e.target!==knob&&!opening)openPack()});
 
-/* fast swipe + momentum fling (native scroll stalls in Telegram webview) */
+/* carousel: native momentum (no JS touch handling). Mouse drag only for desktop. */
 (function(){const car=document.getElementById('carousel');if(!car)return;
- let sx=0,sy=0,sl=0,active=false,horiz=false,moved=false,samples=[],raf=0,vel=0,lastT=0;
- function cancel(){if(raf)cancelAnimationFrame(raf);raf=0;vel=0}
- window.__carCancelFling=cancel;
- function fling(v){cancel();vel=Math.max(-4.5,Math.min(4.5,v*1.7));if(Math.abs(vel)<0.08)return;lastT=performance.now();
-  const step=now=>{const dt=Math.min(32,now-lastT);lastT=now;const max=car.scrollWidth-car.clientWidth;
-   car.scrollLeft=Math.max(0,Math.min(max,car.scrollLeft+vel*dt));vel*=Math.exp(-dt/300);
-   if(Math.abs(vel)>0.02&&car.scrollLeft>0&&car.scrollLeft<max)raf=requestAnimationFrame(step);else raf=0};
-  raf=requestAnimationFrame(step)}
- function track(x){const now=performance.now();samples.push({x:x,t:now});while(samples.length&&now-samples[0].t>90)samples.shift()}
- function release(){if(horiz&&samples.length>1){const a=samples[0],b=samples[samples.length-1],dt=b.t-a.t;
-   if(dt>0)fling(-(b.x-a.x)/dt)}samples=[];if(moved)setTimeout(()=>{moved=false},400)}
- car.addEventListener('touchstart',e=>{cancel();const t=e.touches[0];sx=t.clientX;sy=t.clientY;sl=car.scrollLeft;active=true;horiz=false;moved=false;samples=[];track(sx)},{passive:true});
- car.addEventListener('touchmove',e=>{if(!active)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-  if(!horiz&&Math.abs(dx)>4&&Math.abs(dx)>Math.abs(dy))horiz=true;
-  if(horiz){e.preventDefault();moved=true;car.scrollLeft=sl-dx*1.12;track(t.clientX)}},{passive:false});
- car.addEventListener('touchend',()=>{active=false;release()},{passive:true});
- car.addEventListener('touchcancel',()=>{active=false;samples=[]},{passive:true});
- let mx=null,msl=0;
- car.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){cancel();mx=e.clientX;msl=car.scrollLeft;horiz=false;moved=false;samples=[];track(mx)}});
+ window.__carCancelFling=function(){};
+ // scrolling class: shadows/blur/animations off during scroll, back after idle
+ let idle=0,raf=0;
+ function onScroll(){if(!document.body.classList.contains('car-scrolling'))
+   document.body.classList.add('car-scrolling');
+  clearTimeout(idle);idle=setTimeout(()=>document.body.classList.remove('car-scrolling'),140)}
+ car.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;onScroll()})},{passive:true});
+ // desktop mouse drag (touch uses native scroll + momentum)
+ let mx=null,msl=0,moved=false,samples=[],vel=0,flingRaf=0,lastT=0;
+ function cancelFling(){if(flingRaf)cancelAnimationFrame(flingRaf);flingRaf=0;vel=0}
+ window.__carCancelFling=cancelFling;
+ function track(x){const now=performance.now();samples.push({x:x,t:now});
+  while(samples.length&&now-samples[0].t>90)samples.shift()}
+ car.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;
+  cancelFling();mx=e.clientX;msl=car.scrollLeft;moved=false;samples=[];track(mx)});
  car.addEventListener('pointermove',e=>{if(mx===null)return;const dx=e.clientX-mx;
-  if(Math.abs(dx)>4){moved=true;horiz=true}if(moved){car.scrollLeft=msl-dx*1.12;track(e.clientX)}});
- ['pointerup','pointercancel'].forEach(ev=>car.addEventListener(ev,()=>{if(mx!==null){mx=null;release()}}));
+  if(Math.abs(dx)>4)moved=true;if(moved){car.scrollLeft=msl-dx;track(e.clientX)}});
+ ['pointerup','pointercancel'].forEach(ev=>car.addEventListener(ev,()=>{
+  if(mx===null)return;mx=null;
+  if(moved&&samples.length>1){const a=samples[0],b=samples[samples.length-1],dt=b.t-a.t;
+   if(dt>0){vel=Math.max(-4,Math.min(4,-(b.x-a.x)/dt*1.6));lastT=performance.now();
+    const step=now=>{const d=Math.min(32,now-lastT);lastT=now;
+     const max=car.scrollWidth-car.clientWidth;
+     car.scrollLeft=Math.max(0,Math.min(max,car.scrollLeft+vel*d));
+     vel*=Math.exp(-d/280);
+     if(Math.abs(vel)>0.02&&car.scrollLeft>0&&car.scrollLeft<max)flingRaf=requestAnimationFrame(step);
+     else flingRaf=0};
+    if(Math.abs(vel)>0.08)flingRaf=requestAnimationFrame(step)}}
+  samples=[];if(moved)setTimeout(()=>{moved=false},350)}));
  car.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
 })();
 render();syncMe();
