@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>if(location.search.indexOf('v=20261227n')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227n'+location.hash)}</script>
+<script>if(location.search.indexOf('v=20261227o')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227o'+location.hash)}</script>
 <title>Zus Pay — Gacha</title>
 <meta name="description" content="Zus Pay Gacha: open packs with simulated USDT, check the odds, collect graded cards.">
 <link rel="icon" href="logo.jpg">
@@ -26,9 +26,9 @@ body{min-height:100vh}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 h2.title{font-size:24px;font-weight:900;letter-spacing:-.4px;margin:12px 0 2px}
 .sub{color:var(--mut);font-size:13px;line-height:1.5}
-.carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 10px;scrollbar-width:none}
+.carousel{display:flex;gap:10px;overflow-x:auto;padding:14px 2px 10px;scrollbar-width:none}
 .carousel::-webkit-scrollbar{display:none}
-.pack{scroll-snap-align:center;flex:0 0 104px;border-radius:18px;padding:12px 8px 10px;text-align:center;cursor:pointer;border:2px solid transparent;color:#fff;position:relative;overflow:hidden;transition:transform .2s}
+.pack{flex:0 0 104px;border-radius:18px;padding:12px 8px 10px;text-align:center;cursor:pointer;border:2px solid transparent;color:#fff;position:relative;overflow:hidden;transition:transform .2s}
 .pack.on{border-color:var(--gold);transform:translateY(-4px) scale(1.04);box-shadow:0 12px 28px #000a}
 .pack .art{height:64px;display:grid;place-items:center;font-size:40px;filter:drop-shadow(0 6px 10px #0008)}
 .pack b{display:block;font-size:13px;letter-spacing:.4px}
@@ -227,11 +227,11 @@ h2.title{font-size:24px;font-weight:900;letter-spacing:-.4px;margin:12px 0 2px}
 .dexrow .bar{flex:1;height:7px;background:#232c3d;border-radius:99px;overflow:hidden}
 .dexrow .bar i{display:block;height:100%;background:#f5c542}
 
-/* carousel touch-scroll fix (Telegram miniapp) */
+/* carousel fast scroll: no snap, momentum fling in JS */
 html,body{overflow-x:clip}
 .phone,.view{min-width:0}
-.carousel,.tierchips{overflow-x:auto!important;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;max-width:100%;min-width:0;scroll-behavior:auto}
-.carousel .pack{flex:0 0 118px;touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.carousel,.tierchips{overflow-x:auto!important;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:none!important;max-width:100%;min-width:0;scroll-behavior:auto;transform:translateZ(0)}
+.carousel .pack{flex:0 0 118px;touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;scroll-snap-align:none;transition:none}
 .carousel .pack *{pointer-events:none}
 .tierchips .tchip{touch-action:pan-x}
 </style></head><body>
@@ -611,7 +611,7 @@ function histSheet(id){const c=vaultHistory().find(x=>x.id===id);if(!c)return;
 
 function setTab(id){S.tab=id;render();window.scrollTo({top:0})}
 function setQty(d){S.qty=Math.max(1,Math.min(10,(S.qty||1)+d));render()}
-function selectPack(id){S.pack=id;S.qty=1;render();
+function selectPack(id){if(window.__carCancelFling)__carCancelFling();S.pack=id;S.qty=1;render();
  const car=document.getElementById('carousel'),el=document.querySelector('.pack.on');
  if(car&&el)try{car.scrollTo({left:el.offsetLeft-(car.clientWidth-el.offsetWidth)/2,behavior:'smooth'})}catch(e){}}
 function closeSheet(){document.getElementById('sheetWrap').classList.remove('on')}
@@ -764,20 +764,30 @@ knob.addEventListener('pointerup',()=>{if(!drag)return;drag=null;
 knob.addEventListener('pointercancel',()=>{drag=null;resetSlide()});
 slide.addEventListener('click',e=>{if(e.target!==knob&&!opening)openPack()});
 
-/* manual swipe fallback: native overflow scroll can stall in Telegram webview */
+/* fast swipe + momentum fling (native scroll stalls in Telegram webview) */
 (function(){const car=document.getElementById('carousel');if(!car)return;
- let sx=0,sy=0,sl=0,active=false,horiz=false,moved=false;
- car.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;sl=car.scrollLeft;active=true;horiz=false;moved=false},{passive:true});
+ let sx=0,sy=0,sl=0,active=false,horiz=false,moved=false,samples=[],raf=0,vel=0,lastT=0;
+ function cancel(){if(raf)cancelAnimationFrame(raf);raf=0;vel=0}
+ window.__carCancelFling=cancel;
+ function fling(v){cancel();vel=Math.max(-4.5,Math.min(4.5,v*1.7));if(Math.abs(vel)<0.08)return;lastT=performance.now();
+  const step=now=>{const dt=Math.min(32,now-lastT);lastT=now;const max=car.scrollWidth-car.clientWidth;
+   car.scrollLeft=Math.max(0,Math.min(max,car.scrollLeft+vel*dt));vel*=Math.exp(-dt/300);
+   if(Math.abs(vel)>0.02&&car.scrollLeft>0&&car.scrollLeft<max)raf=requestAnimationFrame(step);else raf=0};
+  raf=requestAnimationFrame(step)}
+ function track(x){const now=performance.now();samples.push({x:x,t:now});while(samples.length&&now-samples[0].t>90)samples.shift()}
+ function release(){if(horiz&&samples.length>1){const a=samples[0],b=samples[samples.length-1],dt=b.t-a.t;
+   if(dt>0)fling(-(b.x-a.x)/dt)}samples=[];if(moved)setTimeout(()=>{moved=false},400)}
+ car.addEventListener('touchstart',e=>{cancel();const t=e.touches[0];sx=t.clientX;sy=t.clientY;sl=car.scrollLeft;active=true;horiz=false;moved=false;samples=[];track(sx)},{passive:true});
  car.addEventListener('touchmove',e=>{if(!active)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-  if(!horiz&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy))horiz=true;
-  if(horiz){e.preventDefault();moved=Math.abs(dx)>8;car.scrollLeft=sl-dx}},{passive:false});
- car.addEventListener('touchend',()=>{active=false},{passive:true});
- car.addEventListener('touchcancel',()=>{active=false},{passive:true});
+  if(!horiz&&Math.abs(dx)>4&&Math.abs(dx)>Math.abs(dy))horiz=true;
+  if(horiz){e.preventDefault();moved=true;car.scrollLeft=sl-dx*1.12;track(t.clientX)}},{passive:false});
+ car.addEventListener('touchend',()=>{active=false;release()},{passive:true});
+ car.addEventListener('touchcancel',()=>{active=false;samples=[]},{passive:true});
  let mx=null,msl=0;
- car.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){mx=e.clientX;msl=car.scrollLeft;moved=false}});
+ car.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){cancel();mx=e.clientX;msl=car.scrollLeft;horiz=false;moved=false;samples=[];track(mx)}});
  car.addEventListener('pointermove',e=>{if(mx===null)return;const dx=e.clientX-mx;
-  if(Math.abs(dx)>8)moved=true;if(moved)car.scrollLeft=msl-dx});
- ['pointerup','pointercancel'].forEach(ev=>car.addEventListener(ev,()=>{mx=null}));
+  if(Math.abs(dx)>4){moved=true;horiz=true}if(moved){car.scrollLeft=msl-dx*1.12;track(e.clientX)}});
+ ['pointerup','pointercancel'].forEach(ev=>car.addEventListener(ev,()=>{if(mx!==null){mx=null;release()}}));
  car.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
 })();
 render();syncMe();
