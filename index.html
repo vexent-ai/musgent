@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>if(location.search.indexOf('v=20261227g')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227g'+location.hash)}</script>
+<script>if(location.search.indexOf('v=20261227h')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227h'+location.hash)}</script>
 <title>Zus Pay — Gacha</title>
 <meta name="description" content="Zus Pay Gacha: open packs with simulated USDT, check the odds, collect graded cards.">
 <link rel="icon" href="logo.jpg">
@@ -111,6 +111,82 @@ h2.title{font-size:24px;font-weight:900;letter-spacing:-.4px;margin:12px 0 2px}
 .gate img{width:96px;height:96px;border-radius:28px;object-fit:cover;border:1px solid var(--line)}
 .gate h2{font-size:26px;font-weight:900;margin:22px 0 10px}.gate p{color:var(--mut);line-height:1.55;margin-bottom:24px}
 .foot{text-align:center;color:var(--mut);font-size:12px;margin:16px 0 4px}.foot a{color:var(--gold);text-decoration:none;font-weight:800}
+
+/* video-matched flow */
+#toast{top:14px;bottom:auto;left:50%;transform:translateX(-50%);background:#fff;color:#111;border:0;border-radius:12px;padding:11px 16px;font-size:13px;font-weight:700;box-shadow:0 10px 30px #000c;max-width:92vw;width:max-content}
+#toast.on{animation:toastIn .3s ease}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(-14px)}to{opacity:1;transform:translateX(-50%)}}
+.carousel{padding:8px 2px 6px;gap:8px}
+.pack{flex:0 0 74px;border-radius:12px;padding:8px 4px 7px;background:#14141f!important;border:1px solid #262638}
+.pack.on{border-color:var(--gold);transform:none;box-shadow:0 0 0 1px var(--gold)}
+.pack .art{height:38px;font-size:24px}
+.pack b{font-size:11px}.pack .pr{font-size:11px;color:#cfc9b8}.pack .tp{display:none}
+.hero{background:radial-gradient(80% 70% at 50% 45%,#2b2b3d,#0a0a12 75%)!important;border:0;box-shadow:none;padding:26px 16px 8px}
+.packart{width:168px;height:252px;margin:0 auto;border-radius:10px;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 44px #000c,inset 0 0 0 2px #ffffff33,inset 0 14px 18px #ffffff2e,inset 0 -18px 22px #00000055;animation:floaty 3.2s ease-in-out infinite;overflow:hidden}
+.packart:before,.packart:after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,#0003 0 6px,#fff2 6px 12px)}
+.packart:before{top:0}.packart:after{bottom:0}
+.packart .pname{writing-mode:vertical-rl;transform:rotate(180deg);font-size:44px;font-weight:900;letter-spacing:3px;color:#fff;text-shadow:0 3px 0 #0006;z-index:2}
+.packart .picon{position:absolute;bottom:26px;right:14px;font-size:52px;filter:drop-shadow(0 8px 10px #0009);z-index:2}
+.packart .psub{position:absolute;bottom:16px;left:14px;font-size:10px;font-weight:900;letter-spacing:2px;color:#fffd;z-index:2}
+.dock{position:sticky;bottom:74px;z-index:25;background:linear-gradient(#07070c00,#07070cf2 22%);padding:14px 0 4px;margin-top:6px}
+.dockrow{display:flex;gap:10px;margin-bottom:10px;position:relative}
+.dockbal{flex:1.25;display:flex;align-items:center;gap:8px;background:#171722;border:1px solid #2c2c3e;border-radius:12px;padding:9px 12px;font-weight:900;font-size:15px}
+.dockbal .usdt{width:20px;height:20px;border-radius:50%;background:#26a17b;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:900}
+.dockbal .plus{margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#201600;display:grid;place-items:center;font-weight:900;cursor:pointer;border:0}
+.stepper{flex:1;display:flex;align-items:center;justify-content:space-between;background:#171722;border:1px solid #2c2c3e;border-radius:12px;padding:6px 10px;font-weight:900}
+.stepper button{width:30px;height:30px;border-radius:8px;border:0;background:#23233a;color:#fff;font-size:18px;font-weight:900;cursor:pointer}
+.stepper button:disabled{opacity:.35}
+.stepper .peruser{flex:1;text-align:center;font-size:13px;color:#e8e2d0}
+.floatplus{position:absolute;left:8px;top:-6px;color:#2ebd85;font-weight:900;font-size:14px;opacity:0;pointer-events:none}
+.floatplus.go{animation:floatUp 1.6s ease forwards}
+@keyframes floatUp{0%{opacity:0;transform:translateY(8px)}18%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.slide{height:56px;border-radius:12px;background:repeating-conic-gradient(#8a6a10 0 25%,#6e540c 0 50%) 0 0/14px 14px;border:1px solid #a8841a}
+.slide .lab{color:#fff;text-shadow:0 1px 3px #000;font-size:15px}
+.slide .knob{top:4px;left:4px;width:48px;height:48px;border-radius:10px;background:linear-gradient(180deg,#ffe27a,var(--gold));color:#201600;font-size:20px}
+.slide.opening{background:linear-gradient(90deg,#c9930a,#f5c542)}
+.slide.opening .knob{display:none}
+.slide.opening .lab{color:#201600;text-shadow:none}
+/* reveal stages */
+.reveal{background:#050508;place-items:stretch;padding:0}
+.reveal .in{max-width:430px;margin:0 auto;width:100%;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.stage{display:none;flex-direction:column;align-items:center;justify-content:center;width:100%;flex:1;position:relative;padding:20px}
+.stage.on{display:flex}
+.rays{position:absolute;left:50%;top:46%;width:640px;height:640px;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,#f5c54255 0 4deg,transparent 4deg 13deg);border-radius:50%;mask-image:radial-gradient(circle,#000 0%,transparent 68%);-webkit-mask-image:radial-gradient(circle,#000 0%,transparent 68%);animation:spinRays 9s linear infinite}
+@keyframes spinRays{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.glowcore{position:absolute;left:50%;top:46%;width:340px;height:340px;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffe9a8cc,#f5c54255 42%,transparent 70%);border-radius:50%}
+.blackpack{width:150px;height:228px;border-radius:12px;background:linear-gradient(160deg,#2a2a33,#050507 60%);border:1px solid #f5c54266;box-shadow:0 0 60px #f5c54288,inset 0 0 34px #f5c54233;display:grid;place-items:center;position:relative;z-index:2;animation:packPulse 1s ease-in-out infinite alternate}
+.blackpack .ring{width:92px;height:92px;border-radius:50%;border:3px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:30px;box-shadow:0 0 26px #f5c54299,inset 0 0 18px #f5c54255}
+@keyframes packPulse{from{transform:scale(1) rotate(-1.5deg)}to{transform:scale(1.05) rotate(1.5deg)}}
+.blackpack.tear{animation:tear .8s ease forwards}
+@keyframes tear{40%{transform:rotate(-13deg) scale(1.08)}100%{transform:rotate(9deg) scale(.6);opacity:0}}
+.letsgo{position:relative;z-index:3;font-size:34px;font-weight:900;letter-spacing:1px;color:#ffe9a8;text-shadow:0 0 24px #f5c542;margin-bottom:22px;animation:letsGo .5s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes letsGo{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.skipbtn{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);z-index:5;background:#0009;color:#fff;border:1px solid #ffffff44;border-radius:99px;padding:9px 26px;font-weight:800;font-size:14px;cursor:pointer}
+.starry{background:radial-gradient(90% 60% at 50% 30%,#123a4a,#050b12 72%)}
+.starry:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 78% 14%,#fff,transparent),radial-gradient(1.5px 1.5px at 34% 58%,#cfefff,transparent),radial-gradient(1px 1px at 88% 66%,#fff,transparent),radial-gradient(1px 1px at 55% 36%,#fff,transparent),radial-gradient(1.5px 1.5px at 22% 82%,#fff,transparent),radial-gradient(1px 1px at 66% 88%,#cfefff,transparent);opacity:.85}
+.cardback{width:236px;height:344px;border-radius:16px;background:linear-gradient(165deg,#a855f7,#6d28d9 55%,#4c1d95);border:3px solid #e9d5ff;box-shadow:0 26px 60px #000,inset 0 0 0 6px #ffffff22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:22px;position:relative;z-index:2}
+.cardback.rise{animation:rise 1.5s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes rise{from{transform:translateY(105%)}to{transform:translateY(0)}}
+.cardback .cb-t{font-weight:900;letter-spacing:1.5px;font-size:17px;line-height:1.45;color:#fff}
+.cardback .cb-coin{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--gold) 58%,#b8860b);display:grid;place-items:center;font-size:44px;color:#5c4300;box-shadow:0 12px 30px #0009}
+.raritybig{position:relative;z-index:2;text-align:center;margin-bottom:20px;animation:letsGo .55s cubic-bezier(.2,.9,.3,1.4)}
+.raritybig small{display:block;font-size:15px;color:#cfefff;font-weight:700;letter-spacing:2px}
+.raritybig b{font-size:46px;font-weight:900;color:#fff;text-shadow:0 0 30px #38bdf8}
+.tierpill{position:absolute;top:22px;left:50%;transform:translateX(-50%);background:#ffffff22;border:1px solid #ffffff44;color:#fff;border-radius:99px;padding:5px 16px;font-weight:800;font-size:13px;z-index:5}
+.revealx{position:absolute;top:16px;right:18px;z-index:6;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+.bigcard{width:248px;border-radius:18px;padding:24px 16px 20px;color:#fff;text-align:center;position:relative;overflow:hidden;border:1px solid #ffffff3a;box-shadow:0 26px 60px #000;animation:flip .7s cubic-bezier(.2,.8,.3,1.15);z-index:2}
+.bigcard .ic{font-size:82px;line-height:1.2}.bigcard h3{font-size:21px;font-weight:900;margin:6px 0}
+.soldribbon{position:absolute;left:-46px;right:-46px;top:46%;transform:rotate(-24deg);background:#e8232a;color:#fff;font-weight:900;letter-spacing:3px;font-size:15px;padding:7px 0;white-space:nowrap;box-shadow:0 6px 18px #000a;z-index:4;display:none}
+.bigcard.sold .soldribbon{display:block}
+.valuation{position:relative;z-index:2;text-align:center;margin-top:20px}
+.valuation .amt{font-size:38px;font-weight:900;color:#fff}
+.valuation .cap{color:#bfe3f2;font-size:13px;font-weight:700}
+.valuation .hint{color:#8fb8c9;font-size:11px;margin-top:5px}
+.revealbtns{display:flex;gap:12px;width:100%;padding:0 18px 34px;position:relative;z-index:3}
+.revealbtns button{flex:1;border:0;border-radius:12px;padding:16px 8px;font-size:15px;font-weight:900;cursor:pointer}
+.btn-later{background:#f4f1e8;color:#17171f}
+.btn-sell{background:linear-gradient(180deg,#ffe27a,var(--gold));color:#201600}
+.btn-sold{background:#8a7a2e;color:#fff8dc;cursor:default}
 </style></head><body>
 <div class="phone">
  <div class="topbar"><img src="logo.jpg" alt="Zus Pay">
@@ -126,8 +202,15 @@ h2.title{font-size:24px;font-weight:900;letter-spacing:-.4px;margin:12px 0 2px}
   <div id="hero"></div>
   <div class="stats" id="stats"></div>
   <div class="odds" id="odds"></div>
-  <div class="slide" id="slide"><div class="fill" id="slideFill"></div>
-   <div class="lab" id="slideLab"></div><div class="knob" id="knob">››</div></div>
+  <div class="dock">
+   <div class="dockrow"><div class="floatplus" id="floatPlus"></div>
+    <div class="dockbal"><span class="usdt">₮</span><span id="balDock">—</span>
+     <button class="plus" onclick="refill()" aria-label="top up">+</button></div>
+    <div class="stepper" id="stepper"></div>
+   </div>
+   <div class="slide" id="slide"><div class="fill" id="slideFill"></div>
+    <div class="lab" id="slideLab"></div><div class="knob" id="knob">➜</div></div>
+  </div>
   <button class="btn ghost" id="refillBtn" style="display:none" onclick="refill()"></button>
  </section>
 
@@ -173,9 +256,33 @@ h2.title{font-size:24px;font-weight:900;letter-spacing:-.4px;margin:12px 0 2px}
  <div class="sheet"><div class="grab"></div><div id="sheetBody"></div></div></div>
 
 <div class="reveal" id="reveal"><div class="in">
- <div class="burst" id="burst"></div><div id="revealCard"></div>
- <button class="btn grn" id="revealSell"></button>
- <button class="btn ghost" onclick="closeReveal()" data-i="keep"></button>
+ <div class="stage" id="stageBurst">
+  <div class="rays"></div><div class="glowcore"></div>
+  <div class="letsgo">Let's Go!</div>
+  <div class="blackpack" id="blackPack"><div class="ring">◆</div></div>
+  <div class="burst" id="burst"></div>
+  <button class="skipbtn" onclick="skipReveal()">Skip</button>
+ </div>
+ <div class="stage starry" id="stageBack">
+  <div id="rarityBig"></div>
+  <div class="cardback" id="cardBack">
+   <div class="cb-t">COLLECTIBLE<br>TRADING CARD<br>COLLECTION</div>
+   <div class="cb-coin">◆</div>
+  </div>
+  <button class="skipbtn" onclick="skipReveal()">Skip</button>
+ </div>
+ <div class="stage starry" id="stageCard">
+  <div class="tierpill" id="tierPill"></div>
+  <button class="revealx" onclick="closeReveal()">✕</button>
+  <div id="revealCard"></div>
+  <div class="valuation"><div class="amt" id="valAmt">$0.00</div>
+   <div class="cap">Valuation</div>
+   <div class="hint">↔ Swipe to flip 360° · Tilt for holo glint</div></div>
+ </div>
+ <div class="revealbtns" id="revealBtns" style="display:none">
+  <button class="btn-later" id="btnLater" onclick="closeReveal()">Decide Later</button>
+  <button class="btn-sell" id="revealSell"></button>
+ </div>
 </div></div>
 
 <div class="gate on" id="channelGate"><div class="in2">
@@ -202,7 +309,7 @@ joinChannel:"Join channel",checkAgain:"Check again",checking:"Checking…",
 gateStill:"You have not joined yet. Join the channel, then check again.",gateOk:"Welcome! Channel joined ✓",
 noBal:"Not enough demo USDT",refill:"Refill demo balance",sold:"Sold ✓",grade:"Grade",value:"Value",
 fair:"Provably fair seed hash",win:"You win! +10 points 🎉",lose:"You lose. Try again!",needCard:"Open a pack first to get a card",
-power:"Power",cards:"cards",spent:"Spent",buyback:"Buyback"},
+power:"Power",cards:"cards",spent:"Spent",buyback:"Buyback",openNow:"Open Now",perUser:"1 Per user",alreadyOpened:"⚠️ You have already opened the pack.",approved:"✅ USDT approved.",soldReceived:"✅ Sold! Received ",close:"Close",decideLater:"Decide Later"},
 bn:{title:"গাচা প্যাক",subtitle:"সিমুলেটেড USDT দিয়ে প্যাক খোলো। গ্রেডেড কার্ড, প্রুভেবলি ফেয়ার পুল, ইনস্ট্যান্ট বাইব্যাক।",
 disc:"ডেমো USDT দিয়ে ফ্রি সিমুলেটর — কার্ড আর বাইব্যাকের কোনো আসল মূল্য নেই, উইথড্র করা যাবে না। আসল Gacha Binance Wallet-এ; সেখানে দাম, প্রাইজ আর অডস Binance ঠিক করে।",
 slide:"স্লাইড করে খোলো",opening:"খুলছে…",price:"দাম",top:"টপ প্রাইজ",opened:"খুলেছ",odds:"রেয়ারিটি অডস",
@@ -216,9 +323,9 @@ joinChannel:"চ্যানেলে যোগ দাও",checkAgain:"আবা
 gateStill:"এখনো যোগ দাওনি। চ্যানেলে যোগ দিয়ে আবার চেক করো।",gateOk:"স্বাগতম! চ্যানেলে যোগ দিয়েছ ✓",
 noBal:"ডেমো USDT কম",refill:"ডেমো ব্যালান্স রিফিল",sold:"বিক্রি হয়েছে ✓",grade:"গ্রেড",value:"মূল্য",
 fair:"প্রুভেবলি ফেয়ার সিড হ্যাশ",win:"তুমি জিতেছ! +১০ পয়েন্ট 🎉",lose:"তুমি হেরেছ। আবার চেষ্টা করো!",needCard:"আগে প্যাক খুলে কার্ড নাও",
-power:"পাওয়ার",cards:"কার্ড",spent:"খরচ",buyback:"বাইব্যাক"}};
+power:"পাওয়ার",cards:"কার্ড",spent:"খরচ",buyback:"বাইব্যাক",openNow:"এখন খোলো",perUser:"১ জন প্রতি ১টি",alreadyOpened:"⚠️ তুমি আগেই এই প্যাক খুলেছ।",approved:"✅ USDT অনুমোদিত।",soldReceived:"✅ বিক্রি হয়েছে! পেয়েছ ",close:"বন্ধ করো",decideLater:"পরে ঠিক করো"}};
 const TABS=[['gacha','🎁','Gacha'],['battle','⚔️','Battle'],['promo','🎟️','Promo'],['market','🏪','Market'],['vault','🔐','Vault']];
-const PACK_ART={bonus:['🎈','linear-gradient(140deg,#0ea5e9,#1e3a8a)'],vice:['🕶️','linear-gradient(140deg,#111827,#7c2d12)'],
+const PACK_ART={bonus:['⚽','linear-gradient(165deg,#65a30d,#16a34a 55%,#14532d)'],vice:['⚽','linear-gradient(165deg,#db2777,#9333ea 55%,#f97316)'],
 bronze:['🥉','linear-gradient(140deg,#b45309,#451a03)'],silver:['🥈','linear-gradient(140deg,#94a3b8,#334155)'],
 navigator:['🧭','linear-gradient(140deg,#0d9488,#042f2e)'],gold:['🥇','linear-gradient(140deg,#f59e0b,#78350f)'],
 lucky:['🍀','linear-gradient(140deg,#22c55e,#052e16)'],storm:['⛈️','linear-gradient(140deg,#7c3aed,#1e1b4b)'],
@@ -239,7 +346,8 @@ const FALLBACK_PACKS=[
 const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand();}
 const DEMO=new URLSearchParams(location.search).has('demo');
 let S; try{S=JSON.parse(localStorage.getItem('zus_gacha2'))}catch(e){}
-if(!S)S={lang:'en',tab:'gacha',pack:'bonus',wins:0,loss:0,pts:0};
+if(!S)S={lang:'en',tab:'gacha',pack:'bonus',wins:0,loss:0,pts:0,qty:1,bonusOpened:false};
+if(!S.qty)S.qty=1;
 if(!I[S.lang])S.lang='en';
 const save=()=>{try{localStorage.setItem('zus_gacha2',JSON.stringify(S))}catch(e){}};
 const t=k=>(I[S.lang]||I.en)[k]||k;
@@ -262,6 +370,8 @@ async function api(path,opts={}){
  }catch(e){clearTimeout(tm);throw e}}
 let G={balance:1000,packs:FALLBACK_PACKS,cards:[],stats:{opened:0,spent:0,buybackTotal:0}};
 let channelJoined=DEMO?true:null,channelUrl='https://t.me/zus_earning',gateChecking=false,opening=false,lastCard=null;
+let revealQueue=[],revealTimers=[],revealSold=false;
+const bonusOpened=()=>!!S.bonusOpened||G.cards.some(c=>c.pack==='bonus');
 const pack=()=>G.packs.find(p=>p.id===S.pack)||G.packs[0];
 
 function renderGate(){const g=document.getElementById('channelGate');
@@ -290,6 +400,7 @@ function render(){
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
  document.getElementById('bal').textContent=money(G.balance).slice(1);
+ const bd=document.getElementById('balDock');if(bd)bd.textContent=(+G.balance||0).toFixed(2);
  document.getElementById('tabs').innerHTML=TABS.map(([id,ic,lab])=>
   `<button class="tab ${S.tab===id?'on':''}" onclick="setTab('${id}')"><span class="ic">${ic}</span>${lab}</button>`).join('');
  TABS.forEach(([id])=>document.getElementById('view-'+id).classList.toggle('on',S.tab===id));
@@ -299,14 +410,21 @@ function render(){
    <div class="art">${a[0]}</div><b>${esc(x.name)}</b><div class="pr">${money(x.price)}</div>
    <div class="tp">${t('top')} ${money(x.top)}</div></div>`}).join('');
  document.getElementById('hero').innerHTML=
-  `<div class="hero foil" style="background:${art[1]}"><div class="hart">${art[0]}</div>
-   <h3>${esc(p.name)}</h3><div class="hsub">${t('top')} ${money(p.top)} · ${t('price')} ${money(p.price)}</div></div>`;
+  `<div class="hero"><div class="packart foil" style="background:${art[1]}">
+    <span class="pname">${esc(p.name.toUpperCase())}</span><span class="picon">${art[0]}</span>
+    <span class="psub">SPORTS</span></div>
+   <div class="hsub" style="margin-top:14px">${t('top')} ${money(p.top)} · ${t('price')} ${money(p.price)}</div></div>`;
+ const st=document.getElementById('stepper');
+ if(st)st.innerHTML=p.id==='bonus'
+  ?`<span class="peruser">${t('perUser')}</span>`
+  :`<button onclick="setQty(-1)" ${S.qty<=1?'disabled':''}>−</button><span>${S.qty}</span><button onclick="setQty(1)" ${S.qty>=10?'disabled':''}>+</button>`;
  document.getElementById('stats').innerHTML=
   `<div class="stat"><div class="v">${money(p.price)}</div><div class="k">${t('price')}</div></div>
    <div class="stat"><div class="v">${money(p.top)}</div><div class="k">${t('top')}</div></div>
    <div class="stat"><div class="v">${G.stats.opened||0}</div><div class="k">${t('opened')}</div></div>`;
  document.getElementById('odds').innerHTML=`<h4>${t('odds')}</h4>`+oddsRows(p);
- document.getElementById('slideLab').textContent=opening?t('opening'):t('slide')+' · '+money(p.price);
+ document.getElementById('slideLab').textContent=opening?'··· '+t('opening'):t('openNow')+'  ₮ '+(p.price*(p.id==='bonus'?1:S.qty)).toFixed(2);
+ document.getElementById('slide').classList.toggle('opening',opening);
  const rf=document.getElementById('refillBtn');
  rf.style.display=G.balance<0.01?'block':'none';rf.textContent=t('refill');
  document.getElementById('bWins').textContent=S.wins;document.getElementById('bLoss').textContent=S.loss;
@@ -341,7 +459,8 @@ function render(){
  renderGate();save();
 }
 function setTab(id){S.tab=id;render();window.scrollTo({top:0})}
-function selectPack(id){S.pack=id;render();
+function setQty(d){S.qty=Math.max(1,Math.min(10,(S.qty||1)+d));render()}
+function selectPack(id){S.pack=id;S.qty=1;render();
  const el=document.querySelector('.pack.on');
  if(el&&el.scrollIntoView)try{el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}catch(e){}}
 function closeSheet(){document.getElementById('sheetWrap').classList.remove('on')}
@@ -377,32 +496,84 @@ function demoOpen(p){ // local preview only (?demo=1), production uses server
   grade:rarity==='L'||rarity==='S'?10:rarity==='A'?9.5:rarity==='B'?9:8.5,value,hash:'demo'};
  G.cards.unshift(card);return card}
 async function openPack(){if(opening)return;const p=pack();
- if(G.balance<p.price){toast(t('noBal'));resetSlide();return}
+ if(p.id==='bonus'&&bonusOpened()){toast(t('alreadyOpened'));resetSlide();return}
+ const qty=p.id==='bonus'?1:Math.max(1,Math.min(10,S.qty||1));
+ if(G.balance<p.price*qty){toast(t('noBal'));resetSlide();return}
  opening=true;render();
- try{let card;
-  if(DEMO){await new Promise(r=>setTimeout(r,650));card=demoOpen(p)}
-  else{const r=await api('/api/gacha/open',{method:'POST',
-    body:{pack:p.id,requestId:'r'+Date.now()+Math.random().toString(36).slice(2,8)}});
-   if(!r.ok||!r.data||!r.data.card){toast((r.data&&r.data.error)||'Error');opening=false;resetSlide();render();return}
-   card=r.data.card;G.balance=r.data.balance}
-  lastCard=card;opening=false;
+ try{const cards=[];
+  for(let i=0;i<qty;i++){
+   if(DEMO){await new Promise(r=>setTimeout(r,250));const c=demoOpen(p);if(c)cards.push(c)}
+   else{const r=await api('/api/gacha/open',{method:'POST',
+     body:{pack:p.id,requestId:'r'+Date.now()+Math.random().toString(36).slice(2,8)}});
+    if(!r.ok||!r.data||!r.data.card){toast((r.data&&r.data.error)||'Error');break}
+    cards.push(r.data.card);G.balance=r.data.balance}}
+  opening=false;
+  if(!cards.length){resetSlide();render();return}
+  if(p.id==='bonus'){S.bonusOpened=true;save()}
+  toast(t('approved'));
   if(tg&&tg.HapticFeedback)try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}
-  showReveal(card);fetchGacha();
+  lastCard=cards[cards.length-1];revealQueue=cards.slice();
+  render();showReveal(revealQueue.shift());fetchGacha();
  }catch(e){opening=false;toast('Error');resetSlide();render()}}
-function showReveal(c){
+function stage(id){['stageBurst','stageBack','stageCard'].forEach(x=>
+ document.getElementById(x).classList.toggle('on',x===id));
+ document.getElementById('revealBtns').style.display=id==='stageCard'?'flex':'none'}
+function later(fn,ms){revealTimers.push(setTimeout(fn,ms))}
+function clearRevealTimers(){revealTimers.forEach(clearTimeout);revealTimers=[]}
+function showReveal(c){lastCard=c;revealSold=false;clearRevealTimers();
+ document.getElementById('reveal').classList.add('on');
+ const bp=document.getElementById('blackPack');bp.classList.remove('tear');
+ const cols=['#f5c542','#ffe9a8','#ef4444','#fff'];
+ document.getElementById('burst').innerHTML=Array.from({length:30},(_,i)=>{
+  const a=i/30*Math.PI*2,d=120+Math.random()*110;
+  return `<i style="background:${cols[i%4]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px"></i>`}).join('');
+ stage('stageBurst');
+ later(()=>bp.classList.add('tear'),1500);
+ later(()=>{stage('stageBack');
+   document.getElementById('rarityBig').innerHTML='';
+   const cb=document.getElementById('cardBack');
+   cb.classList.remove('rise');void cb.offsetWidth;cb.classList.add('rise')},2150);
+ later(()=>{document.getElementById('rarityBig').innerHTML=
+   `<div class="raritybig"><small>Rarity</small><b>Tier ${c.rarity}</b></div>`},3400);
+ later(()=>showCardStage(c),4400);
+ resetSlide()}
+function skipReveal(){if(!lastCard)return;clearRevealTimers();showCardStage(lastCard)}
+function showCardStage(c){clearRevealTimers();stage('stageCard');
+ document.getElementById('tierPill').textContent='Tier '+c.rarity;
  document.getElementById('revealCard').innerHTML=
-  `<div class="flipcard foil" style="background:${RAR_BG[c.rarity]}">
+  `<div class="bigcard foil ${revealSold?'sold':''}" id="bigCard" style="background:${RAR_BG[c.rarity]}">
+   <div class="soldribbon">SOLD · SOLD · SOLD · SOLD</div>
    <div class="ic">${CARD_ICON[c.rarity]}</div><span class="rar rar-${c.rarity}">${c.rarity}</span>
-   <h3>${esc(c.name)}</h3><div>${t('grade')} ${c.grade}</div><div class="val">${money(c.value)}</div></div>`;
- const sb=document.getElementById('revealSell');
- sb.textContent=t('sell')+' '+money(sellOf(c))+' (90%)';
- sb.onclick=()=>{closeReveal();sellCard(c.id)};
- const cols=['#f5c542','#ef4444','#7c3aed','#22c55e','#38bdf8'];
- document.getElementById('burst').innerHTML=Array.from({length:26},(_,i)=>{
-  const a=i/26*Math.PI*2,d=110+Math.random()*90;
-  return `<i style="background:${cols[i%5]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px"></i>`}).join('');
- document.getElementById('reveal').classList.add('on');resetSlide();render()}
-function closeReveal(){document.getElementById('reveal').classList.remove('on');render()}
+   <h3>${esc(c.name)}</h3><div>${t('grade')} ${c.grade}</div></div>`;
+ const laterBtn=document.getElementById('btnLater'),sb=document.getElementById('revealSell');
+ laterBtn.textContent=revealSold?t('close'):t('decideLater');
+ sb.textContent=revealSold?'Sold':t('sell')+'  ₮ '+sellOf(c).toFixed(2);
+ sb.className=revealSold?'btn-sold':'btn-sell';sb.disabled=revealSold;
+ sb.onclick=()=>sellFromReveal(c);
+ // valuation count-up
+ const amt=document.getElementById('valAmt'),target=+c.value||0,t0=performance.now();
+ const tick=now=>{const k=Math.min(1,(now-t0)/900);
+   amt.textContent='$'+(target*(1-Math.pow(1-k,3))).toFixed(2);
+   if(k<1&&document.getElementById('stageCard').classList.contains('on'))requestAnimationFrame(tick)};
+ requestAnimationFrame(tick)}
+async function sellFromReveal(c){if(revealSold)return;
+ const credited=sellOf(c);
+ if(DEMO){G.balance+=credited;G.stats.buybackTotal+=credited;
+  G.cards=G.cards.filter(x=>x.id!==c.id)}
+ else{try{const r=await api('/api/gacha/buyback',{method:'POST',body:{cardId:c.id}});
+   if(!r.ok){toast((r.data&&r.data.error)||'Error');return}
+   G.balance=r.data.balance}catch(e){toast('Error');return}}
+ revealSold=true;
+ toast(t('soldReceived')+credited.toFixed(2)+' USDT.');
+ if(tg&&tg.HapticFeedback)try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}
+ showCardStage(c);pendingFloat=credited;fetchGacha()}
+let pendingFloat=0;
+function closeReveal(){clearRevealTimers();
+ if(revealQueue.length){showReveal(revealQueue.shift());return}
+ document.getElementById('reveal').classList.remove('on');render();
+ if(pendingFloat>0){const f=document.getElementById('floatPlus');
+  if(f){f.textContent='+'+pendingFloat.toFixed(2);f.classList.remove('go');
+   void f.offsetWidth;f.classList.add('go')}pendingFloat=0}}
 async function sellCard(id){const c=G.cards.find(x=>x.id===id);if(!c)return;
  if(DEMO){G.balance+=sellOf(c);G.stats.buybackTotal+=sellOf(c);
   G.cards=G.cards.filter(x=>x.id!==id);toast(t('sold'));render();return}
