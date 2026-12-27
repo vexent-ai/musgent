@@ -365,9 +365,9 @@ body.dark .ofcard.live{color:#141414}
 </div></div>
 <div class="gate on" id="channelGate"><div class="in2">
  <img src="logo.jpg" alt="">
- <h2 id="gateTitle"></h2><p id="gateText"></p>
- <button class="bigbtn" onclick="joinChannel()" id="gateJoin"></button>
- <button class="btn ghost" onclick="checkChannel()" id="gateCheck" style="margin-top:12px"></button>
+ <h2 id="gateTitle">Join our channel first</h2><p id="gateText">To use Zus Pay, join our Telegram channel @zus_earning first. Then tap Check again.</p>
+ <button class="bigbtn" onclick="joinChannel()" id="gateJoin">Join channel</button>
+ <button class="btn ghost" onclick="checkChannel()" id="gateCheck" style="margin-top:12px">Check again</button>
 </div></div>
 <nav id="nav"></nav><div id="toast"></div>
 <script>
@@ -909,7 +909,7 @@ function renderOwnerPage(){
     <button class="btn sm ghost" onclick="copyText('${esc(w.addr||'')}')">${t('copyAddr')}</button></span></div>
    <div class="ybrow"><span>${t('dateWord')}</span><span class="v">${new Date(w.at).toLocaleString()}</span></div>
    <div class="ybrow"><span>${t('statusWord')}</span><span>${wdPill(w)}${wdTxLink(w)}</span></div>
-   ${w.status==='pending'?`<input id="wtx-${esc(w.id)}" placeholder="${t('txHashOpt')}">`
+   ${w.status==='pending'?`<input id="wtx-${esc(w.id)}" placeholder="${t('txHashOpt')}">
    <div style="display:flex;gap:8px"><button class="btn grn" onclick="markPaid('${esc(w.id)}')">${t('markPaid')}</button>
    <button class="btn ghost" onclick="rejectWd('${esc(w.id)}')">${t('reject')}</button></div>`:''}
   </div>`}).join(''):`<div class="emptybox">${t('none')}</div>`}`;
