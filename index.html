@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>if(location.search.indexOf('v=20261227j')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227j'+location.hash)}</script>
+<script>if(location.search.indexOf('v=20261227k')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227k'+location.hash)}</script>
 <title>Zus Pay — Gacha</title>
 <meta name="description" content="Zus Pay Gacha: open packs with simulated USDT, check the odds, collect graded cards.">
 <link rel="icon" href="logo.jpg">
@@ -105,11 +105,6 @@ h2.title{font-size:24px;font-weight:900;letter-spacing:-.4px;margin:12px 0 2px}
 .flipcard .val{font-size:30px;font-weight:900;color:var(--gold)}
 #toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(16px);background:#1d1d2e;color:var(--ink);border:1px solid #4a3d12;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:700;display:none;z-index:90;max-width:90vw;text-align:center;box-shadow:0 12px 30px #000a}
 #toast.on{display:block;animation:up .25s ease}
-.gate{position:fixed;inset:0;background:var(--bg);z-index:80;display:none;overflow-y:auto}
-.gate.on{display:block}
-.gate .in2{max-width:430px;margin:0 auto;padding:70px 24px 40px;text-align:center}
-.gate img{width:96px;height:96px;border-radius:28px;object-fit:cover;border:1px solid var(--line)}
-.gate h2{font-size:26px;font-weight:900;margin:22px 0 10px}.gate p{color:var(--mut);line-height:1.55;margin-bottom:24px}
 .foot{text-align:center;color:var(--mut);font-size:12px;margin:16px 0 4px}.foot a{color:var(--gold);text-decoration:none;font-weight:800}
 
 /* video-matched flow */
@@ -329,13 +324,6 @@ h2.title{font-size:24px;font-weight:900;letter-spacing:-.4px;margin:12px 0 2px}
  </div>
 </div></div>
 
-<div class="gate on" id="channelGate"><div class="in2">
- <img src="logo.jpg" alt="Zus Pay">
- <h2 id="gateTitle">Join our channel first</h2>
- <p id="gateText">To use Zus Pay, join our Telegram channel @zus_earning first. Then tap Check again.</p>
- <button class="btn gold" onclick="joinChannel()" id="gateJoin">Join channel</button>
- <button class="btn ghost" onclick="checkChannel()" id="gateCheck">Check again</button>
-</div></div>
 <div id="toast"></div>
 
 <script>
@@ -348,9 +336,6 @@ promo:"Promo",promoSub:"Claim the code to play the real Gacha in Binance Wallet.
 step1:"Open Binance Wallet and find the Gacha event.",step2:"Enter the promo code GACHA.",step3:"Open a real pack and claim your rewards in Binance.",
 market:"Market",marketSub:"Instant buyback at 90% of card value (demo USDT).",sellAll:"Sell all cards",sell:"Sell",
 vault:"Vault",noCards:"No cards yet. Open a pack!",keep:"Keep in Vault",support:"Support",
-gateTitle:"Join our channel first",gateText:"To use Zus Pay, join our Telegram channel @zus_earning first. Then tap Check again.",
-joinChannel:"Join channel",checkAgain:"Check again",checking:"Checking…",
-gateStill:"You have not joined yet. Join the channel, then check again.",gateOk:"Welcome! Channel joined ✓",
 noBal:"Not enough demo USDT",refill:"Refill demo balance",sold:"Sold ✓",grade:"Grade",value:"Value",
 fair:"Provably fair seed hash",win:"You win! +10 points 🎉",lose:"You lose. Try again!",needCard:"Open a pack first to get a card",
 power:"Power",cards:"cards",spent:"Spent",buyback:"Buyback",openNow:"Open Now",perUser:"1 Per user",alreadyOpened:"⚠️ You have already opened the pack.",approved:"✅ USDT approved.",soldReceived:"✅ Sold! Received ",close:"Close",decideLater:"Decide Later",vaultValue:"Vault Value",netPnl:"Net PnL",pulls:"pulls",back:"Back",myCards:"My Cards",historyFair:"History & Fair",pokedex:"Pokédex",sellDupes:"Sell Dupes",sellCB:"Sell C/B",all:"All",sortTier:"Tier High → Low",sortValue:"Value High → Low",sortNew:"Newest first",vaultEmpty:"Vault is empty. Open a pack in Gacha!",noHistory:"No pulls yet. Open a pack in Gacha!",soldTag:"Sold",heldTag:"In Vault",dexProgress:"Full Pokédex Progress",held:"Held",unlocked:"Unlocked",undiscovered:"??? · Undiscovered"},
@@ -362,9 +347,6 @@ promo:"প্রোমো",promoSub:"আসল Gacha Binance Wallet-এ খে�
 step1:"Binance Wallet খুলে Gacha ইভেন্ট খুঁজো।",step2:"প্রোমো কোড GACHA বসাও।",step3:"আসল প্যাক খুলে Binance-এ রিওয়ার্ড নাও।",
 market:"মার্কেট",marketSub:"কার্ডের মূল্যের ৯০%-এ ইনস্ট্যান্ট বাইব্যাক (ডেমো USDT)।",sellAll:"সব কার্ড বিক্রি",sell:"বিক্রি",
 vault:"ভল্ট",noCards:"এখনো কার্ড নেই। প্যাক খোলো!",keep:"ভল্টে রাখো",support:"সাপোর্ট",
-gateTitle:"আগে আমাদের চ্যানেলে যোগ দাও",gateText:"Zus Pay ব্যবহার করতে আগে আমাদের Telegram চ্যানেল @zus_earning-এ যোগ দাও। তারপর আবার চেক করো চাপ দাও।",
-joinChannel:"চ্যানেলে যোগ দাও",checkAgain:"আবার চেক করো",checking:"চেক হচ্ছে…",
-gateStill:"এখনো যোগ দাওনি। চ্যানেলে যোগ দিয়ে আবার চেক করো।",gateOk:"স্বাগতম! চ্যানেলে যোগ দিয়েছ ✓",
 noBal:"ডেমো USDT কম",refill:"ডেমো ব্যালান্স রিফিল",sold:"বিক্রি হয়েছে ✓",grade:"গ্রেড",value:"মূল্য",
 fair:"প্রুভেবলি ফেয়ার সিড হ্যাশ",win:"তুমি জিতেছ! +১০ পয়েন্ট 🎉",lose:"তুমি হেরেছ। আবার চেষ্টা করো!",needCard:"আগে প্যাক খুলে কার্ড নাও",
 power:"পাওয়ার",cards:"কার্ড",spent:"খরচ",buyback:"বাইব্যাক",openNow:"এখন খোলো",perUser:"১ জন প্রতি ১টি",alreadyOpened:"⚠️ তুমি আগেই এই প্যাক খুলেছ।",approved:"✅ USDT অনুমোদিত।",soldReceived:"✅ বিক্রি হয়েছে! পেয়েছ ",close:"বন্ধ করো",decideLater:"পরে ঠিক করো",vaultValue:"ভল্টের মূল্য",netPnl:"নেট লাভ/ক্ষতি",pulls:"পুল",back:"ফেরত",myCards:"আমার কার্ড",historyFair:"হিস্ট্রি ও ফেয়ার",pokedex:"পোকেডেক্স",sellDupes:"ডুপ বিক্রি",sellCB:"C/B বিক্রি",all:"সব",sortTier:"টিয়ার বেশি → কম",sortValue:"মূল্য বেশি → কম",sortNew:"নতুন আগে",vaultEmpty:"ভল্ট খালি। Gacha-তে প্যাক খোলো!",noHistory:"এখনো পুল নেই। Gacha-তে প্যাক খোলো!",soldTag:"বিক্রি হয়েছে",heldTag:"ভল্টে আছে",dexProgress:"পুরো পোকেডেক্স অগ্রগতি",held:"আছে",unlocked:"আনলক",undiscovered:"??? · অজানা"}};
@@ -480,28 +462,11 @@ async function api(path,opts={}){
  }catch(e){clearTimeout(tm);throw e}}
 let G={balance:1000,packs:FALLBACK_PACKS,cards:[],history:[],stats:{opened:0,spent:0,buybackTotal:0}};
 let vaultTab='cards',vaultTier='all',vaultSort='tier';
-let channelJoined=DEMO?true:null,channelUrl='https://t.me/zus_earning',gateChecking=false,opening=false,lastCard=null;
+let opening=false,lastCard=null;
 let revealQueue=[],revealTimers=[],revealSold=false;
 const bonusOpened=()=>!!S.bonusOpened||G.cards.some(c=>c.pack==='bonus');
 const pack=()=>G.packs.find(p=>p.id===S.pack)||G.packs[0];
 
-function renderGate(){const g=document.getElementById('channelGate');
- g.classList.toggle('on',channelJoined!==true);
- if(channelJoined!==true){
-  document.getElementById('gateTitle').textContent=t('gateTitle');
-  document.getElementById('gateText').textContent=t('gateText');
-  document.getElementById('gateJoin').textContent=t('joinChannel');
-  const cb=document.getElementById('gateCheck');
-  cb.textContent=gateChecking?t('checking'):t('checkAgain');cb.disabled=gateChecking;}}
-function joinChannel(){if(tg&&tg.openTelegramLink){try{tg.openTelegramLink(channelUrl);return}catch(e){}}
- window.open(channelUrl,'_blank')}
-async function checkChannel(){if(gateChecking)return;gateChecking=true;renderGate();
- try{const r=await api('/api/channel/check',{method:'POST',body:{}});
-  if(r.ok&&r.data&&r.data.channel){channelJoined=r.data.channel.joined===true;
-   if(r.data.channel.url)channelUrl=r.data.channel.url;
-   if(channelJoined){toast(t('gateOk'));gateChecking=false;render();fetchGacha();return}
-   toast(t('gateStill'));}}catch(e){}
- gateChecking=false;renderGate()}
 
 function oddsRows(p){return ['L','S','A','B','C'].filter(r=>p.odds[r]).map(r=>
  `<div class="orow"><span class="rar rar-${r}">${r}</span>
@@ -553,7 +518,7 @@ function render(){
  sa.textContent=t('sellAll')+(G.cards.length?' · '+money(G.cards.reduce((s,c)=>s+sellOf(c),0)):'');
  sa.disabled=!G.cards.length;
  renderVault();
- renderGate();save();
+ save();
 }
 
 const TIER_RANK={L:5,S:4,A:3,B:2,C:1};
@@ -677,11 +642,7 @@ async function fetchGacha(){if(DEMO){render();return}
  try{const r=await api('/api/gacha');
   if(r.ok&&r.data){G=r.data;if(!G.packs.find(p=>p.id===S.pack))S.pack=G.packs[0].id}}
  catch(e){}render()}
-async function syncMe(){if(DEMO){render();return}
- try{const r=await api('/api/me');
-  if(r.ok&&r.data&&r.data.channel){channelJoined=r.data.channel.joined===true;
-   if(r.data.channel.url)channelUrl=r.data.channel.url}}catch(e){}
- render();if(channelJoined===true)fetchGacha()}
+async function syncMe(){render();fetchGacha()}
 
 function demoOpen(p){ // local preview only (?demo=1), production uses server
  if(G.balance<p.price)return null;
