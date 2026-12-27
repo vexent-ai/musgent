@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>if(location.search.indexOf('v=20261228d')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261228d'+location.hash)}</script>
+<script>if(location.search.indexOf('v=20261228e')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261228e'+location.hash)}</script>
 <title>Zus Pay — Gacha</title>
 <meta name="description" content="Zus Pay Gacha: open packs with simulated USDT, check the odds, collect graded cards.">
 <link rel="icon" href="logo.jpg">
@@ -422,7 +422,7 @@ const RAR_BG={L:'linear-gradient(140deg,#f59e0b,#ef4444,#7c3aed)',S:'linear-grad
 A:'linear-gradient(140deg,#7c3aed,#3b1470)',B:'linear-gradient(140deg,#2563eb,#123a7a)',C:'linear-gradient(140deg,#52526b,#26263a)'};
 const CARD_ICON={L:'🐉',S:'🦄',A:'🦊',B:'🐢',C:'🐸'};
 const FALLBACK_PACKS=[
-{id:'bonus',name:'Bonus',price:0.01,top:100,odds:{S:2,A:5,B:45,C:48}},
+{id:'bonus',name:'Bonus',price:0.01,top:115,odds:{S:2,A:5,B:45,C:48}},
 {id:'vice',name:'VICE',price:4.44,top:100,odds:{S:2,A:5,B:45,C:48}},
 {id:'bronze',name:'Bronze',price:28,top:280.18,odds:{S:2,A:5,B:45,C:48}},
 {id:'silver',name:'Silver',price:48,top:480,odds:{S:2,A:7,B:35,C:56}},
@@ -459,7 +459,7 @@ let G={balance:1000,packs:FALLBACK_PACKS,cards:[],history:[],stats:{opened:0,spe
 let vaultTab='cards',vaultTier='all',vaultSort='tier';
 let opening=false,lastCard=null;
 let revealQueue=[],revealTimers=[],revealSold=false;
-const bonusOpened=()=>!!S.bonusOpened||G.cards.some(c=>c.pack==='bonus');
+const bonusOpened=()=>DEMO?!!S.bonusOpened:(typeof G.bonusOpened==='boolean'?G.bonusOpened:(G.cards.some(c=>c.pack==='bonus')||(G.history||[]).some(c=>c.pack==='bonus')));
 const pack=()=>G.packs.find(p=>p.id===S.pack)||G.packs[0];
 
 
@@ -639,7 +639,7 @@ function cardSheet(id){const c=G.cards.find(x=>x.id===id);if(!c)return;
 
 async function fetchGacha(){if(DEMO){render();return}
  try{const r=await api('/api/gacha');
-  if(r.ok&&r.data){G=r.data;if(!G.packs.find(p=>p.id===S.pack))S.pack=G.packs[0].id}}
+  if(r.ok&&r.data){G=r.data;S.bonusOpened=!!G.bonusOpened;save();if(!G.packs.find(p=>p.id===S.pack))S.pack=G.packs[0].id}}
  catch(e){}render()}
 async function syncMe(){render();fetchGacha()}
 
@@ -667,7 +667,7 @@ async function openPack(){if(opening)return;const p=pack();
     cards.push(r.data.card);G.balance=r.data.balance}}
   opening=false;
   if(!cards.length){resetSlide();render();return}
-  if(p.id==='bonus'){S.bonusOpened=true;save()}
+  if(p.id==='bonus'){S.bonusOpened=true;G.bonusOpened=true;save()}
   toast(t('approved'));
   if(tg&&tg.HapticFeedback)try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}
   lastCard=cards[cards.length-1];revealQueue=cards.slice();
