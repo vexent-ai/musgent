@@ -1271,7 +1271,7 @@ async function fetchYibinConfig(){
    if(r.data.costUpdatedAt>0)P().costUpdatedAt=r.data.costUpdatedAt;
    if(r.data.supplyProgress!=null)P().supplyProgress=r.data.supplyProgress;
    if(r.data.liquidityUsd!=null)P().liquidityUsd=r.data.liquidityUsd;
-   if(r.data.estLossUsd!=null)P().estLossUsd=r.data.estLossUsd;
+   if(r.data.estLossUsd!=null)P().estLossUsd=r.data.estLossUsd;if(r.data.estLossPct!=null)P().estLossPct=r.data.estLossPct;
    save();render();
    if(document.getElementById('yibinSheet').classList.contains('on')&&ybTab==='task')renderYibin();}
  }catch(e){}
@@ -1370,7 +1370,7 @@ function renderYibin(){
   <div class="ybrow"><span>${t('earnPerTask')}</span><span class="v grn">${money(P().reward)}</span></div>
   <div class="ybrow"><span>${t('bnbNeeded')}</span><span class="v">${need.toFixed(5)} BNB</span></div>
   <div class="ybrow"><span>${t('tokenLiquidity')}</span><span class="v">≈ ${P().liquidityUsd!=null?'$'+Number(P().liquidityUsd).toLocaleString('en-US'):'—'}</span></div>
-  <div class="ybrow"><span>${t('mintSellLoss')}</span><span class="v" style="color:#e11d48">≈ ${P().estLossUsd!=null?'$'+Number(P().estLossUsd).toFixed(2):'—'}</span></div>
+  <div class="ybrow"><span>${t('mintSellLoss')}</span><span class="v" style="color:#e11d48">≈ ${P().estLossUsd!=null?'$'+Number(P().estLossUsd).toFixed(2)+(P().estLossPct!=null?' ('+Number(P().estLossPct).toFixed(2)+'%)':''):'—'}</span></div>
   <div class="ybrow"><span>${t('profitApprox')}</span><span class="v" style="color:${P().estLossUsd!=null&&(Number(P().reward||0)-Number(P().estLossUsd))<0?'#e11d48':'#0d8a4d'}">≈ ${P().estLossUsd!=null?'$'+(Number(P().reward||0)-Number(P().estLossUsd)).toFixed(2):'—'}</span></div>
   <div class="ybcap" style="text-align:left;margin-top:8px"><span style="color:#0d8a4d">●</span> ${t('live')}<span id="ybAgo">${ybAgoText()}</span></div>
  </div>
@@ -1452,7 +1452,7 @@ async function syncAll(force){
     if(d.costUpdatedAt>0)S[k].costUpdatedAt=d.costUpdatedAt;
     if(d.supplyProgress!=null)S[k].supplyProgress=d.supplyProgress;S[k].soldOut=!!d.soldOut;
     if(d.liquidityUsd!=null)S[k].liquidityUsd=d.liquidityUsd;
-    if(d.estLossUsd!=null)S[k].estLossUsd=d.estLossUsd;
+    if(d.estLossUsd!=null)S[k].estLossUsd=d.estLossUsd;if(d.estLossPct!=null)S[k].estLossPct=d.estLossPct;
     if(d.totalTasks!=null)S[k].totalTasks=d.totalTasks;
     if(d.endedAt)S[k].endedAt=d.endedAt}
   }
