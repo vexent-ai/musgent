@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>if(location.search.indexOf('v=20261228b')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261228b'+location.hash)}</script>
+<script>if(location.search.indexOf('v=20261228c')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261228c'+location.hash)}</script>
 <title>Zus Pay — Gacha</title>
 <meta name="description" content="Zus Pay Gacha: open packs with simulated USDT, check the odds, collect graded cards.">
 <link rel="icon" href="logo.jpg">
@@ -240,6 +240,14 @@ html,body{overflow-x:clip}
 .tierchips{overflow-x:auto!important;overflow-y:hidden;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
 .tierchips .tchip{touch-action:pan-x pan-y;transition:none!important;box-shadow:none!important}
 body.car-dragging .packart{animation-play-state:paused}
+/* instant touch response */
+button,.tab,.pack,.cardrow,.vcard,.histrow,.tchip,.vsell,.vtabs button,.stepper button,.plus,.skipbtn,.revealx,.sellbtn,.btn-later,.btn-sell{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button:active,.pressed{filter:brightness(1.2)}
+.tab:active,.tchip:active,.vtabs button:active,.btn:active,.sellbtn:active,.vsell:active,.stepper button:active,.plus:active,.btn-later:active,.btn-sell:active{transform:scale(.96)}
+.carousel .pack.pressed{border-color:var(--gold);background:#241d08!important;transform:scale(.96)}
+.cardrow.pressed,.vcard.pressed,.histrow.pressed{transform:scale(.985)}
+.slide .knob{touch-action:none}
+.view.on{animation-duration:.1s}
 </style></head><body>
 <div class="phone">
  <div class="topbar"><img src="logo.jpg" alt="Zus Pay">
@@ -469,8 +477,9 @@ function render(){
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
  document.getElementById('bal').textContent=money(G.balance).slice(1);
  const bd=document.getElementById('balDock');if(bd)bd.textContent=(+G.balance||0).toFixed(2);
- document.getElementById('tabs').innerHTML=TABS.map(([id,ic,lab])=>
-  `<button class="tab ${S.tab===id?'on':''}" onclick="setTab('${id}')"><span class="ic">${ic}</span>${lab}</button>`).join('');
+ if(render._tabSig!==S.tab){render._tabSig=S.tab;
+  document.getElementById('tabs').innerHTML=TABS.map(([id,ic,lab])=>
+   `<button class="tab ${S.tab===id?'on':''}" onclick="setTab('${id}')"><span class="ic">${ic}</span>${lab}</button>`).join('')}
  TABS.forEach(([id])=>document.getElementById('view-'+id).classList.toggle('on',S.tab===id));
  const p=pack(),art=PACK_ART[p.id]||['🎁','#333'];
  const car=document.getElementById('carTrack');
@@ -485,15 +494,17 @@ function render(){
   document.getElementById('hero').innerHTML=
    `<div class="hero"><div class="packart">${packSVG(p.id,'h'+p.id)}</div>
     <div class="hsub" style="margin-top:36px">${t('top')} ${money(p.top)} · ${t('price')} ${money(p.price)}</div></div>`}
- const st=document.getElementById('stepper');
- if(st)st.innerHTML=p.id==='bonus'
+ const st=document.getElementById('stepper'),stSig=p.id+':'+S.qty;
+ if(st&&render._stSig!==stSig){render._stSig=stSig;st.innerHTML=p.id==='bonus'
   ?`<span class="peruser">${t('perUser')}</span>`
-  :`<button onclick="setQty(-1)" ${S.qty<=1?'disabled':''}>−</button><span>${S.qty}</span><button onclick="setQty(1)" ${S.qty>=10?'disabled':''}>+</button>`;
+  :`<button onclick="setQty(-1)" ${S.qty<=1?'disabled':''}>−</button><span>${S.qty}</span><button onclick="setQty(1)" ${S.qty>=10?'disabled':''}>+</button>`}
+ const soSig=p.id+':'+(G.stats.opened||0);
+ if(render._soSig!==soSig){render._soSig=soSig;
  document.getElementById('stats').innerHTML=
   `<div class="stat"><div class="v">${money(p.price)}</div><div class="k">${t('price')}</div></div>
    <div class="stat"><div class="v">${money(p.top)}</div><div class="k">${t('top')}</div></div>
    <div class="stat"><div class="v">${G.stats.opened||0}</div><div class="k">${t('opened')}</div></div>`;
- document.getElementById('odds').innerHTML=`<h4>${t('odds')}</h4>`+oddsRows(p);
+ document.getElementById('odds').innerHTML=`<h4>${t('odds')}</h4>`+oddsRows(p)}
  document.getElementById('slideLab').textContent=opening?'··· '+t('opening'):t('openNow')+'  ₮ '+(p.price*(p.id==='bonus'?1:S.qty)).toFixed(2);
  document.getElementById('slide').classList.toggle('opening',opening);
  const rf=document.getElementById('refillBtn');
@@ -505,7 +516,7 @@ function render(){
  document.getElementById('myFighter').textContent=best?CARD_ICON[best.rarity]:'🃏';
  document.getElementById('battleInfo').textContent=best?
   `${best.name} · ${t('power')} ${Math.round(best.value)}` : t('needCard');
- const ml=document.getElementById('marketList');
+ if(S.tab==='market'){const ml=document.getElementById('marketList');
  ml.innerHTML=G.cards.length?G.cards.map(c=>
   `<div class="cardrow" onclick="cardSheet('${c.id}')"><div class="ic" style="background:${RAR_BG[c.rarity]}">${CARD_ICON[c.rarity]}</div>
    <div class="grow"><b>${esc(c.name)}</b><div class="mut"><span class="rar rar-${c.rarity}">${c.rarity}</span>
@@ -514,16 +525,16 @@ function render(){
   :`<div class="empty">${t('noCards')}</div>`;
  const sa=document.getElementById('sellAllBtn');
  sa.textContent=t('sellAll')+(G.cards.length?' · '+money(G.cards.reduce((s,c)=>s+sellOf(c),0)):'');
- sa.disabled=!G.cards.length;
- renderVault();
+ sa.disabled=!G.cards.length}
+ if(S.tab==='vault')renderVault();
  save();
 }
 
 const TIER_RANK={L:5,S:4,A:3,B:2,C:1};
 const DEX_TOTAL={L:22,S:130,A:340,B:850,C:1367};
 function vaultHistory(){return (G.history&&G.history.length?G.history:G.cards)||[]}
-function setVaultTab(x){vaultTab=x;render()}
-function setVaultTier(x){vaultTier=x;render()}
+function setVaultTab(x){if(vaultTab===x)return;vaultTab=x;render()}
+function setVaultTier(x){if(vaultTier===x)return;vaultTier=x;render()}
 function setVaultSort(x){vaultSort=x;render()}
 async function sellIds(ids){if(!ids.length){toast(t('noCards'));return}
  if(DEMO){let tot=0;ids.forEach(id=>{const c=G.cards.find(x=>x.id===id);if(c){tot+=sellOf(c);
@@ -619,9 +630,9 @@ function histSheet(id){const c=vaultHistory().find(x=>x.id===id);if(!c)return;
   ${c.sold?'':`<button class="btn grn" onclick="closeSheet();sellCard('${c.id}')">${t('sell')} ${money(sellOf(c))} (90%)</button>`}
   <button class="btn ghost" onclick="closeSheet()">${t('close')}</button>`)}
 
-function setTab(id){S.tab=id;render();window.scrollTo({top:0})}
-function setQty(d){S.qty=Math.max(1,Math.min(10,(S.qty||1)+d));render()}
-function selectPack(id){S.pack=id;S.qty=1;render();
+function setTab(id){if(S.tab===id){window.scrollTo({top:0});return}S.tab=id;render();window.scrollTo({top:0})}
+function setQty(d){const q=Math.max(1,Math.min(10,(S.qty||1)+d));if(q===S.qty)return;S.qty=q;render()}
+function selectPack(id){if(S.pack!==id){S.pack=id;S.qty=1;render()}
  const el=document.querySelector('.pack.on');
  if(el&&window.__carCenter)__carCenter(el)}
 function closeSheet(){document.getElementById('sheetWrap').classList.remove('on')}
@@ -766,10 +777,10 @@ knob.addEventListener('pointermove',e=>{if(!drag)return;
  const max=slide.clientWidth-knob.offsetWidth-10;
  const left=Math.max(5,Math.min(5+max,drag.left+(e.clientX-drag.x)));
  knob.style.left=left+'px';fill.style.width=(left+knob.offsetWidth/2)+'px';
- slide.classList.toggle('done',left>5+max*0.85)});
+ slide.classList.toggle('done',left>5+max*0.7)});
 knob.addEventListener('pointerup',()=>{if(!drag)return;drag=null;
  const max=slide.clientWidth-knob.offsetWidth-10;
- if(knob.offsetLeft>5+max*0.85){knob.style.left=(5+max)+'px';fill.style.width='100%';openPack()}
+ if(knob.offsetLeft>5+max*0.7){knob.style.left=(5+max)+'px';fill.style.width='100%';openPack()}
  else resetSlide()});
 knob.addEventListener('pointercancel',()=>{drag=null;resetSlide()});
 slide.addEventListener('click',e=>{if(e.target!==knob&&!opening)openPack()});
@@ -786,7 +797,7 @@ slide.addEventListener('click',e=>{if(e.target!==knob&&!opening)openPack()});
  window.__carCancelFling=stopAnim;
  function rubber(v){return v>0?v*0.35:(v<minX?minX+(v-minX)*0.35:v)}
  function springTo(target){stopAnim();const from=x,t0=performance.now();
-  const step=now=>{const k=Math.min(1,(now-t0)/260),e=1-Math.pow(1-k,3);
+  const step=now=>{const k=Math.min(1,(now-t0)/170),e=1-Math.pow(1-k,3);
    x=from+(target-from)*e;apply();
    if(k<1)raf=requestAnimationFrame(step);else{raf=0;x=target;apply()}};
   raf=requestAnimationFrame(step)}
@@ -806,17 +817,18 @@ slide.addEventListener('click',e=>{if(e.target!==knob&&!opening)openPack()});
   locked=false;moved=false;samples=[{x:e.clientX,t:performance.now()}]});
  car.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;
   const dx=e.clientX-sx,dy=e.clientY-sy;
-  if(!locked){if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)*1.2){locked=true;
+  if(!locked){if(Math.abs(dx)>3&&Math.abs(dx)>Math.abs(dy)){locked=true;
      document.body.classList.add('car-dragging');
      try{car.setPointerCapture(pid)}catch(err){}}else return}
-  if(Math.abs(dx)>8)moved=true;
+  if(Math.abs(dx)>5)moved=true;
   x=rubber(so+dx*DRAG);apply();
   const now=performance.now();samples.push({x:e.clientX,t:now});
   while(samples.length>2&&now-samples[0].t>100)samples.shift()});
  function endDrag(e,cancelled){if(e.pointerId!==pid)return;pid=null;
   document.body.classList.remove('car-dragging');
-  if(moved)setTimeout(()=>{moved=false},350);
+  if(moved)setTimeout(()=>{moved=false},80);
   if(!locked)return;locked=false;
+  if(!moved)return; /* tap already selected on pointerup; don't fling against centering */
   if(x>0||x<minX){springTo(clamp(x,minX,0));return}
   if(cancelled)return;
   const a=samples[0],b=samples[samples.length-1],dt=b.t-a.t;
@@ -834,6 +846,33 @@ slide.addEventListener('click',e=>{if(e.target!==knob&&!opening)openPack()});
  requestAnimationFrame(()=>{measure();const el=document.querySelector('.pack.on');
   if(el&&el.offsetLeft+el.offsetWidth>car.clientWidth)
    {x=clamp(-(el.offsetLeft-(car.clientWidth-el.offsetWidth)/2),minX,0);apply()}});
+})();
+/* fast tap: instant pressed feedback + activate on pointerup, swallow the native click after */
+(function(){let down=null,supEl=null,supUntil=0;
+ const SEL='[onclick],#revealSell';
+ const clear=()=>document.querySelectorAll('.pressed').forEach(x=>x.classList.remove('pressed'));
+ document.addEventListener('pointerdown',e=>{
+  const el=e.target.closest?e.target.closest(SEL):null;clear();
+  if(!el||el.id==='sheetWrap'||el.disabled){down=null;return}
+  el.classList.add('pressed');
+  down={el,x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId};
+  if(el.classList.contains('pack')||el.classList.contains('tab')){
+   if(window.tg&&tg.HapticFeedback)try{tg.HapticFeedback.selectionChanged()}catch(err){}}
+ },{passive:true,capture:true});
+ document.addEventListener('pointermove',e=>{if(!down||e.pointerId!==down.id)return;
+  if(Math.hypot(e.clientX-down.x,e.clientY-down.y)>12){down.el.classList.remove('pressed');down=null}
+ },{passive:true,capture:true});
+ document.addEventListener('pointerup',e=>{if(!down||e.pointerId!==down.id)return;
+  const d=down;down=null;d.el.classList.remove('pressed');
+  if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>12||performance.now()-d.t>600)return;
+  supEl=d.el;supUntil=performance.now()+700;d.el.click();
+ },{passive:true,capture:true});
+ document.addEventListener('pointercancel',()=>{clear();down=null},{passive:true,capture:true});
+ document.addEventListener('click',e=>{
+  if(supEl&&e.isTrusted&&performance.now()<supUntil){
+   const el=e.target.closest?e.target.closest(SEL):null;
+   if(el===supEl){e.preventDefault();e.stopPropagation();supEl=null}}
+ },true);
 })();
 render();syncMe();
 </script></body></html>
