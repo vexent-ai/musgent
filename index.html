@@ -2,202 +2,449 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>if(location.search.indexOf('v=20261227f')<0){location.replace(location.pathname+'?v=20261227f'+location.hash)}</script>
-<title>Zus Pay — Gacha Packs</title>
+<script>if(location.search.indexOf('v=20261227g')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227g'+location.hash)}</script>
+<title>Zus Pay — Gacha</title>
 <meta name="description" content="Zus Pay Gacha: open packs with simulated USDT, check the odds, collect graded cards.">
 <link rel="icon" href="logo.jpg">
-<link rel="preconnect" href="https://api.musgent.fun"><link rel="preconnect" href="https://telegram.org"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.musgent.fun"><link rel="preconnect" href="https://telegram.org">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--bg:#fff;--card:#f6f6f4;--ink:#141414;--mut:#8a8a86;--red:#e8232a;--grn:#16b364;--grnbg:#e2f5e9;--line:#e8e8e3}
-body.dark{--bg:#121211;--card:#1f1f1d;--ink:#f5f5f1;--mut:#a9a9a2;--line:#2c2c2a;color-scheme:dark}
-html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;max-width:100vw}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Bengali',sans-serif;min-height:100vh;padding-bottom:30px}
-.wrap{max-width:520px;width:100%;margin:0 auto;padding:10px 12px;overflow-x:hidden}
-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-header img{width:36px;height:36px;border-radius:12px;object-fit:cover;box-shadow:0 2px 10px #0002}
-h1{font-size:17px;font-weight:800;letter-spacing:-.3px}
-.lang{margin-left:auto;display:flex;background:var(--card);border-radius:99px;padding:4px}
-.lang button{border:0;background:none;color:#555;padding:6px 11px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer}
-.lang button.on{background:var(--ink);color:var(--bg)}
-.pagehead{font-size:26px;font-weight:900;letter-spacing:-.6px;margin:14px 0 14px}
-h2.sec{font-size:16px;font-weight:800;margin:13px 0 8px}
-.emptybox{background:var(--card);border-radius:22px;padding:30px 16px;text-align:center;color:var(--mut);font-size:16px;font-weight:600}
-.btn{width:100%;background:var(--red);color:#fff;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px}
-.btn.grn{background:var(--grn)}
-.btn.ghost{background:var(--bg);color:var(--ink);border:1.5px solid #ddd}
-.btn.sm{width:auto;padding:8px 14px;font-size:13px;margin:0}
-.bigbtn{width:100%;background:var(--red);color:#fff;border:0;border-radius:20px;padding:20px;font-size:18px;font-weight:800;cursor:pointer}
-.bigbtn:disabled{opacity:.45;cursor:not-allowed}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border:0}.mut{color:var(--mut);font-size:13px}
-#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:#141414;color:#fff;padding:11px 20px;border-radius:99px;font-size:14px;display:none;z-index:50;max-width:90vw;text-align:center}
-.gate{position:fixed;inset:0;background:var(--bg);color:var(--ink);z-index:40;display:none;overflow-y:auto}
+:root{--bg:#07070c;--panel:#12121c;--panel2:#1a1a28;--line:#262638;--ink:#f6f2e7;--mut:#9b97ad;--gold:#f5c542;--gold2:#b8860b;--grn:#22c55e;--red:#ef4444}
+html,body{background:#000;color:var(--ink);font-family:Inter,system-ui,-apple-system,'Noto Sans Bengali',sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh}
+.phone{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(120% 60% at 50% -10%,#2a2140 0%,var(--bg) 55%);position:relative;padding:0 14px 96px;box-shadow:0 0 60px #000}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:9px;padding:12px 2px 10px;background:linear-gradient(#0b0b14f2,#0b0b14d9);backdrop-filter:blur(8px)}
+.topbar img{width:34px;height:34px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+.topbar .brand{font-weight:900;font-size:16px;letter-spacing:.2px}
+.topbar .brand small{display:block;font-size:10px;color:var(--gold);font-weight:800;letter-spacing:2px}
+.balpill{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid #3a3220;border-radius:99px;padding:7px 12px;font-weight:900;font-size:14px;color:var(--gold)}
+.balpill .dot{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--gold) 55%,var(--gold2));display:grid;place-items:center;color:#5c4300;font-size:10px}
+.lang{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{border:0;background:none;color:var(--mut);padding:5px 9px;border-radius:99px;font-size:12px;font-weight:800;cursor:pointer}
+.lang button.on{background:var(--gold);color:#201600}
+.view{display:none}.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2.title{font-size:24px;font-weight:900;letter-spacing:-.4px;margin:12px 0 2px}
+.sub{color:var(--mut);font-size:13px;line-height:1.5}
+.disc{margin:10px 0;background:#241d08;border:1px solid #4a3d12;color:#f0d48a;border-radius:14px;padding:10px 12px;font-size:12px;line-height:1.5;font-weight:600}
+.carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 10px;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.pack{scroll-snap-align:center;flex:0 0 104px;border-radius:18px;padding:12px 8px 10px;text-align:center;cursor:pointer;border:2px solid transparent;color:#fff;position:relative;overflow:hidden;transition:transform .2s}
+.pack.on{border-color:var(--gold);transform:translateY(-4px) scale(1.04);box-shadow:0 12px 28px #000a}
+.pack .art{height:64px;display:grid;place-items:center;font-size:40px;filter:drop-shadow(0 6px 10px #0008)}
+.pack b{display:block;font-size:13px;letter-spacing:.4px}
+.pack .pr{font-weight:900;color:var(--gold);font-size:13px;margin-top:2px}
+.pack .tp{font-size:10px;color:#ffffffb8;font-weight:700}
+.foil{position:relative;overflow:hidden}
+.foil:after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,#ffffff38 50%,transparent 58%);animation:shine 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%{transform:translateX(-70%)}55%,100%{transform:translateX(70%)}}
+.hero{border-radius:26px;padding:20px 16px 16px;text-align:center;color:#fff;border:1px solid #ffffff2a;box-shadow:0 20px 44px #000b;position:relative}
+.hero .hart{font-size:104px;line-height:1.15;filter:drop-shadow(0 18px 24px #000a);animation:floaty 3s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.hero h3{font-size:26px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.hero .hsub{color:#ffffffc9;font-size:13px;font-weight:700;margin-top:2px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:12px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:11px 8px;text-align:center}
+.stat .v{font-weight:900;font-size:16px;color:var(--gold)}
+.stat .k{font-size:10px;color:var(--mut);font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.odds{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:13px 14px;margin-bottom:14px}
+.odds h4{font-size:13px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin-bottom:9px}
+.orow{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:13px;font-weight:700}
+.orow .bar{flex:1;height:8px;background:#23233a;border-radius:99px;overflow:hidden}
+.orow .bar i{display:block;height:100%;border-radius:99px}
+.rar{font-weight:900;padding:2px 9px;border-radius:99px;color:#fff;font-size:11px;min-width:30px;text-align:center}
+.rar-L{background:linear-gradient(90deg,#f59e0b,#ef4444)}.rar-S{background:#e8232a}.rar-A{background:#7c3aed}.rar-B{background:#2563eb}.rar-C{background:#5b5b6e}
+.slide{position:relative;height:64px;border-radius:99px;background:linear-gradient(90deg,#241d08,#3a2f0d);border:1px solid #6b5716;overflow:hidden;touch-action:none;user-select:none}
+.slide .fill{position:absolute;inset:0;width:0;background:linear-gradient(90deg,#8a6a10,var(--gold));opacity:.85}
+.slide .lab{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:.6px;color:#ffe9a8;pointer-events:none}
+.slide .knob{position:absolute;top:5px;left:5px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold) 55%,#c9930a);display:grid;place-items:center;font-size:22px;color:#5c4300;box-shadow:0 6px 16px #000a;cursor:grab;z-index:2}
+.slide.done .lab{color:#201600}
+.btn{width:100%;border:0;border-radius:16px;padding:15px;font-size:15px;font-weight:900;cursor:pointer;margin-top:9px}
+.btn.gold{background:linear-gradient(90deg,#c9930a,var(--gold));color:#201600}
+.btn.grn{background:var(--grn);color:#04160a}
+.btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:#0d0d17f5;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.tab{background:none;border:0;color:var(--mut);font-size:11px;font-weight:800;cursor:pointer;padding:5px 0;border-radius:14px}
+.tab .ic{display:block;font-size:21px;line-height:1.25}
+.tab.on{color:var(--gold);background:#241d08}
+.cardrow{display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:9px;cursor:pointer}
+.cardrow .ic{font-size:32px;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;color:#fff;flex:0 0 52px}
+.cardrow .grow{flex:1;min-width:0}.cardrow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cardrow .mut{color:var(--mut);font-size:12px;font-weight:600}
+.sellbtn{background:var(--grn);color:#04160a;border:0;border-radius:12px;padding:9px 12px;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:18px;padding:34px 16px;text-align:center;color:var(--mut);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vcard{border-radius:20px;padding:16px 12px;text-align:center;color:#fff;cursor:pointer;border:1px solid #ffffff26}
+.vcard .ic{font-size:44px}.vcard b{display:block;margin:5px 0 2px;font-size:14px}.vcard .v{font-weight:900;color:var(--gold)}
+.codebox{background:var(--panel);border:1px solid #4a3d12;border-radius:20px;padding:18px;text-align:center;margin:12px 0}
+.codebox code{font-size:30px;font-weight:900;letter-spacing:6px;color:var(--gold)}
+.step{display:flex;gap:11px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:9px;font-size:14px;line-height:1.5}
+.step .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--gold);color:#201600;font-weight:900;display:grid;place-items:center}
+.arena{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 14px;text-align:center;margin:12px 0}
+.vs{display:flex;align-items:center;justify-content:space-around;font-size:54px}
+.vs .mid{font-size:20px;font-weight:900;color:var(--gold)}
+.fighter{transition:transform .3s}.fighter.hit{transform:scale(1.25) rotate(-6deg)}
+.sheetwrap{position:fixed;inset:0;background:#000a;z-index:60;display:none;align-items:flex-end;justify-content:center}
+.sheetwrap.on{display:flex}
+.sheet{width:100%;max-width:430px;background:#151522;border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:up .28s ease;max-height:86vh;overflow-y:auto}
+@keyframes up{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.sheet .grab{width:44px;height:5px;border-radius:99px;background:#3a3a52;margin:0 auto 14px}
+.reveal{position:fixed;inset:0;background:#05050acc;z-index:70;display:none;place-items:center;padding:20px}
+.reveal.on{display:grid}
+.reveal .in{width:100%;max-width:340px;text-align:center;position:relative}
+.burst{position:absolute;left:50%;top:38%;width:10px;height:10px;pointer-events:none}
+.burst i{position:absolute;width:8px;height:8px;border-radius:2px;animation:burst 1s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(320deg);opacity:0}}
+.flipcard{width:230px;margin:0 auto;border-radius:26px;padding:26px 16px;color:#fff;border:1px solid #ffffff3a;box-shadow:0 24px 60px #000;animation:flip .7s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes flip{0%{transform:rotateY(90deg) scale(.7);opacity:0}100%{transform:none;opacity:1}}
+.flipcard .ic{font-size:76px;line-height:1.2}.flipcard h3{font-size:21px;font-weight:900;margin:6px 0}
+.flipcard .val{font-size:30px;font-weight:900;color:var(--gold)}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(16px);background:#1d1d2e;color:var(--ink);border:1px solid #4a3d12;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:700;display:none;z-index:90;max-width:90vw;text-align:center;box-shadow:0 12px 30px #000a}
+#toast.on{display:block;animation:up .25s ease}
+.gate{position:fixed;inset:0;background:var(--bg);z-index:80;display:none;overflow-y:auto}
 .gate.on{display:block}
-.gate .in2{max-width:520px;margin:0 auto;padding:70px 24px 40px;text-align:center}
-.gate img{width:96px;height:96px;border-radius:28px;object-fit:cover;box-shadow:0 4px 18px #0002}
-.gate h2{font-size:26px;font-weight:900;margin:22px 0 10px}
-.gate p{color:var(--mut);font-size:16px;line-height:1.5;margin-bottom:26px}
-.foot{text-align:center;color:var(--mut);font-size:13px;margin:18px 0 6px;line-height:1.6}
-.foot a{color:inherit;font-weight:700;text-decoration:none}
-/* Gacha simulator */
-.ghero{background:linear-gradient(120deg,#241536,#7a1626);color:#fff;border-radius:24px;padding:18px;margin-bottom:12px;text-align:center}
-.ghero .gbal{font-size:36px;font-weight:900;letter-spacing:-1px}
-.ghero .gsub{opacity:.85;font-size:13px;font-weight:600}
-.gdisc{background:#fff7e0;color:#7a5b00;border:1.5px solid #e8c96a;border-radius:16px;padding:11px 13px;font-size:13px;font-weight:600;margin-bottom:12px;line-height:1.45}
-body.dark .gdisc{background:#2a2410;color:#f0d48a}
-.gpacks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
-.gpack{background:var(--card);border:2px solid transparent;border-radius:18px;padding:13px 6px;text-align:center;cursor:pointer;color:var(--ink);width:100%}
-.gpack.on{border-color:var(--red);background:var(--grnbg);color:#141414}
-.gpack .gp-ic{font-size:26px;line-height:1.15}
-.gpack b{display:block;font-size:14px;margin:3px 0}
-.gpack .gp-price{font-weight:800;color:var(--red);font-size:13px}
-.gpack .gp-top{color:var(--mut);font-size:11px;font-weight:600}
-.godds{background:var(--card);border-radius:18px;padding:13px 15px;margin-bottom:12px;font-size:14px}
-.godds .row{padding:7px 0}
-.rar{font-weight:900;padding:2px 9px;border-radius:99px;color:#fff;font-size:12px}
-.rar-L{background:linear-gradient(90deg,#f59e0b,#ef4444)}.rar-S{background:#e8232a}.rar-A{background:#7c3aed}
-.rar-B{background:#2563eb}.rar-C{background:#8a8a86}
-.gstage{min-height:190px;display:grid;place-items:center;margin:6px 0 12px}
-.gbigpack{font-size:96px;filter:drop-shadow(0 14px 22px #0003)}
-.gbigpack.shake{animation:gshake .12s infinite}
-@keyframes gshake{0%{transform:rotate(-4deg) scale(1.03)}50%{transform:rotate(4deg) scale(1.08)}100%{transform:rotate(-4deg) scale(1.03)}}
-.gcard{width:190px;border-radius:22px;padding:20px 14px;text-align:center;color:#fff;box-shadow:0 16px 34px #0004;animation:gflip .55s ease}
-@keyframes gflip{0%{transform:rotateY(90deg) scale(.8);opacity:0}100%{transform:rotateY(0) scale(1);opacity:1}}
-.gcard .gc-ic{font-size:52px;line-height:1.2}
-.gcard .gc-name{font-size:18px;font-weight:900;margin:6px 0 2px}
-.gcard .gc-val{font-size:24px;font-weight:900;margin-top:8px}
-.gcard-L{background:linear-gradient(140deg,#f59e0b,#ef4444,#7c3aed)}
-.gcard-S{background:linear-gradient(140deg,#e8232a,#7a1626)}
-.gcard-A{background:linear-gradient(140deg,#7c3aed,#3b1470)}
-.gcard-B{background:linear-gradient(140deg,#2563eb,#123a7a)}
-.gcard-C{background:linear-gradient(140deg,#6b6b66,#3d3d3a)}
-.gmycard{display:flex;align-items:center;gap:11px;background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:9px}
-.gmycard .gc2-ic{font-size:30px}
-.gmycard .grow{flex:1;min-width:0}
-.gmycard b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gcode{background:var(--card);border-radius:18px;padding:14px 15px;margin:12px 0;font-size:14px;line-height:1.5}
-.gcode code{background:var(--ink);color:var(--bg);padding:3px 12px;border-radius:9px;font-weight:900;letter-spacing:2px}
-</style></head><body><div class="wrap">
-<header><img src="logo.jpg" alt="Zus Pay"><h1>Zus Pay</h1>
-<div class="lang"><button data-l="bn">বাং</button><button data-l="en">EN</button></div></header>
+.gate .in2{max-width:430px;margin:0 auto;padding:70px 24px 40px;text-align:center}
+.gate img{width:96px;height:96px;border-radius:28px;object-fit:cover;border:1px solid var(--line)}
+.gate h2{font-size:26px;font-weight:900;margin:22px 0 10px}.gate p{color:var(--mut);line-height:1.55;margin-bottom:24px}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin:16px 0 4px}.foot a{color:var(--gold);text-decoration:none;font-weight:800}
+</style></head><body>
+<div class="phone">
+ <div class="topbar"><img src="logo.jpg" alt="Zus Pay">
+  <div class="brand">Zus Pay<small>GACHA</small></div>
+  <div class="balpill"><span class="dot">$</span><span id="bal">—</span></div>
+  <div class="lang"><button data-l="bn">বাং</button><button data-l="en">EN</button></div>
+ </div>
 
-<h2 class="pagehead" data-i="gachaTitle"></h2>
-<div class="ghero"><div class="gsub" data-i="gachaSimBal"></div>
- <div class="gbal" id="gBal">—</div>
- <div class="gsub" id="gStats"></div></div>
-<div class="gdisc" data-i="gachaDisc"></div>
-<div id="gachaBody"><div class="emptybox" data-i="loading"></div></div>
-<div class="gcode"><span data-i="gachaCodeText"></span> <code>GACHA</code>
- <button class="btn sm" style="margin-left:8px" onclick="copyText('GACHA')" data-i="copyAddr"></button></div>
-<div class="foot"><a href="https://t.me/zus_earning" target="_blank" rel="noopener">@zus_earning</a> · <a href="https://t.me/Shimul004" target="_blank" rel="noopener" data-i="support"></a></div>
+ <section class="view on" id="view-gacha">
+  <h2 class="title" data-i="title"></h2><div class="sub" data-i="subtitle"></div>
+  <div class="disc" data-i="disc"></div>
+  <div class="carousel" id="carousel"></div>
+  <div id="hero"></div>
+  <div class="stats" id="stats"></div>
+  <div class="odds" id="odds"></div>
+  <div class="slide" id="slide"><div class="fill" id="slideFill"></div>
+   <div class="lab" id="slideLab"></div><div class="knob" id="knob">››</div></div>
+  <button class="btn ghost" id="refillBtn" style="display:none" onclick="refill()"></button>
+ </section>
+
+ <section class="view" id="view-battle">
+  <h2 class="title">⚔️ <span data-i="battle"></span></h2><div class="sub" data-i="battleSub"></div>
+  <div class="arena"><div class="vs"><div class="fighter" id="myFighter">🃏</div>
+   <div class="mid">VS</div><div class="fighter" id="oppFighter">👾</div></div>
+   <div class="sub" id="battleInfo" style="margin-top:10px"></div></div>
+  <button class="btn gold" id="battleBtn" onclick="battle()"></button>
+  <div class="stats"><div class="stat"><div class="v" id="bWins">0</div><div class="k">Wins</div></div>
+   <div class="stat"><div class="v" id="bLoss">0</div><div class="k">Losses</div></div>
+   <div class="stat"><div class="v" id="bPts">0</div><div class="k">Points</div></div></div>
+ </section>
+
+ <section class="view" id="view-promo">
+  <h2 class="title">🎁 <span data-i="promo"></span></h2><div class="sub" data-i="promoSub"></div>
+  <div class="codebox"><div class="sub" data-i="codeLabel"></div><code>GACHA</code>
+   <button class="btn gold" onclick="copyText('GACHA')" data-i="copy"></button></div>
+  <div class="step"><div class="n">1</div><div data-i="step1"></div></div>
+  <div class="step"><div class="n">2</div><div data-i="step2"></div></div>
+  <div class="step"><div class="n">3</div><div data-i="step3"></div></div>
+  <div class="disc" data-i="disc"></div>
+ </section>
+
+ <section class="view" id="view-market">
+  <h2 class="title">🏪 <span data-i="market"></span></h2><div class="sub" data-i="marketSub"></div>
+  <div style="height:12px"></div><div id="marketList"></div>
+  <button class="btn grn" id="sellAllBtn" onclick="sellAll()"></button>
+ </section>
+
+ <section class="view" id="view-vault">
+  <h2 class="title">🔐 <span data-i="vault"></span></h2><div class="sub" id="vaultSub"></div>
+  <div class="stats" id="vaultStats"></div>
+  <div id="vaultGrid" class="grid"></div>
+ </section>
+
+ <div class="foot"><a href="https://t.me/zus_earning" target="_blank" rel="noopener">@zus_earning</a> · <a href="https://t.me/Shimul004" target="_blank" rel="noopener" data-i="support"></a></div>
 </div>
+
+<nav class="tabs" id="tabs"></nav>
+
+<div class="sheetwrap" id="sheetWrap" onclick="if(event.target===this)closeSheet()">
+ <div class="sheet"><div class="grab"></div><div id="sheetBody"></div></div></div>
+
+<div class="reveal" id="reveal"><div class="in">
+ <div class="burst" id="burst"></div><div id="revealCard"></div>
+ <button class="btn grn" id="revealSell"></button>
+ <button class="btn ghost" onclick="closeReveal()" data-i="keep"></button>
+</div></div>
 
 <div class="gate on" id="channelGate"><div class="in2">
  <img src="logo.jpg" alt="Zus Pay">
- <h2 id="gateTitle">Join our channel first</h2><p id="gateText">To use Zus Pay, join our Telegram channel @zus_earning first. Then tap Check again.</p>
- <button class="bigbtn" onclick="joinChannel()" id="gateJoin">Join channel</button>
+ <h2 id="gateTitle">Join our channel first</h2>
+ <p id="gateText">To use Zus Pay, join our Telegram channel @zus_earning first. Then tap Check again.</p>
+ <button class="btn gold" onclick="joinChannel()" id="gateJoin">Join channel</button>
  <button class="btn ghost" onclick="checkChannel()" id="gateCheck">Check again</button>
 </div></div>
 <div id="toast"></div>
+
 <script>
 const I={
-en:{loading:"Loading...",copyAddr:"Copy",copied:"Copied ✓",support:"Support",
+en:{title:"Gacha Packs",subtitle:"Open packs with simulated USDT. Real graded cards, provably fair pulls, instant buyback.",
+disc:"Free simulator with demo USDT — cards and buyback have no real value and cannot be withdrawn. Real Gacha is in Binance Wallet; prices, prizes and odds there are set by Binance.",
+slide:"Slide to open",opening:"Opening…",price:"Price",top:"Top prize",opened:"Opened",odds:"Rarity odds",
+battle:"Battle",battleSub:"Your strongest card fights a random rival. Demo points only.",fight:"Fight",
+promo:"Promo",promoSub:"Claim the code to play the real Gacha in Binance Wallet.",codeLabel:"Promo code",copy:"Copy code",copied:"Copied ✓",
+step1:"Open Binance Wallet and find the Gacha event.",step2:"Enter the promo code GACHA.",step3:"Open a real pack and claim your rewards in Binance.",
+market:"Market",marketSub:"Instant buyback at 90% of card value (demo USDT).",sellAll:"Sell all cards",sell:"Sell",
+vault:"Vault",noCards:"No cards yet. Open a pack!",keep:"Keep in Vault",support:"Support",
 gateTitle:"Join our channel first",gateText:"To use Zus Pay, join our Telegram channel @zus_earning first. Then tap Check again.",
-joinChannel:"Join channel",checkAgain:"Check again",checking:"Checking...",
+joinChannel:"Join channel",checkAgain:"Check again",checking:"Checking…",
 gateStill:"You have not joined yet. Join the channel, then check again.",gateOk:"Welcome! Channel joined ✓",
-gachaTitle:"Gacha Packs",gachaSimBal:"Simulated USDT balance (demo)",
-gachaDisc:"Free simulator with demo USDT — cards and buyback have no real value and cannot be withdrawn. Real Gacha is in Binance Wallet; prices, prizes and odds there are set by Binance.",
-gachaOpen:"Open pack",gachaOpening:"Opening…",gachaTop:"Top prize",gachaOdds:"Rarity odds",
-gachaMyCards:"My cards",gachaNoCards:"No cards yet. Open a pack!",gachaBuyback:"Buyback",
-gachaBuybackAll:"Buyback all",gachaRefill:"Refill demo balance",gachaNoBal:"Not enough demo USDT",
-gachaSold:"Sold back ✓",gachaGrade:"Grade",gachaFair:"Provably fair — seed hash",
-gachaCodeText:"Real Binance Wallet Gacha code:",gachaOpened:"packs opened"},
-bn:{loading:"লোড হচ্ছে...",copyAddr:"কপি",copied:"কপি হয়েছে ✓",support:"সাপোর্ট",
+noBal:"Not enough demo USDT",refill:"Refill demo balance",sold:"Sold ✓",grade:"Grade",value:"Value",
+fair:"Provably fair seed hash",win:"You win! +10 points 🎉",lose:"You lose. Try again!",needCard:"Open a pack first to get a card",
+power:"Power",cards:"cards",spent:"Spent",buyback:"Buyback"},
+bn:{title:"গাচা প্যাক",subtitle:"সিমুলেটেড USDT দিয়ে প্যাক খোলো। গ্রেডেড কার্ড, প্রুভেবলি ফেয়ার পুল, ইনস্ট্যান্ট বাইব্যাক।",
+disc:"ডেমো USDT দিয়ে ফ্রি সিমুলেটর — কার্ড আর বাইব্যাকের কোনো আসল মূল্য নেই, উইথড্র করা যাবে না। আসল Gacha Binance Wallet-এ; সেখানে দাম, প্রাইজ আর অডস Binance ঠিক করে।",
+slide:"স্লাইড করে খোলো",opening:"খুলছে…",price:"দাম",top:"টপ প্রাইজ",opened:"খুলেছ",odds:"রেয়ারিটি অডস",
+battle:"ব্যাটল",battleSub:"তোমার সবচেয়ে শক্তিশালী কার্ড র‍্যান্ডম প্রতিপক্ষের সাথে লড়বে। শুধু ডেমো পয়েন্ট।",fight:"লড়াই করো",
+promo:"প্রোমো",promoSub:"আসল Gacha Binance Wallet-এ খেলতে কোডটি নাও।",codeLabel:"প্রোমো কোড",copy:"কোড কপি",copied:"কপি হয়েছে ✓",
+step1:"Binance Wallet খুলে Gacha ইভেন্ট খুঁজো।",step2:"প্রোমো কোড GACHA বসাও।",step3:"আসল প্যাক খুলে Binance-এ রিওয়ার্ড নাও।",
+market:"মার্কেট",marketSub:"কার্ডের মূল্যের ৯০%-এ ইনস্ট্যান্ট বাইব্যাক (ডেমো USDT)।",sellAll:"সব কার্ড বিক্রি",sell:"বিক্রি",
+vault:"ভল্ট",noCards:"এখনো কার্ড নেই। প্যাক খোলো!",keep:"ভল্টে রাখো",support:"সাপোর্ট",
 gateTitle:"আগে আমাদের চ্যানেলে যোগ দাও",gateText:"Zus Pay ব্যবহার করতে আগে আমাদের Telegram চ্যানেল @zus_earning-এ যোগ দাও। তারপর আবার চেক করো চাপ দাও।",
-joinChannel:"চ্যানেলে যোগ দাও",checkAgain:"আবার চেক করো",checking:"চেক হচ্ছে...",
+joinChannel:"চ্যানেলে যোগ দাও",checkAgain:"আবার চেক করো",checking:"চেক হচ্ছে…",
 gateStill:"এখনো যোগ দাওনি। চ্যানেলে যোগ দিয়ে আবার চেক করো।",gateOk:"স্বাগতম! চ্যানেলে যোগ দিয়েছ ✓",
-gachaTitle:"গাচা প্যাক",gachaSimBal:"সিমুলেটেড USDT ব্যালান্স (ডেমো)",
-gachaDisc:"ডেমো USDT দিয়ে ফ্রি সিমুলেটর — কার্ড আর বাইব্যাকের কোনো আসল মূল্য নেই, উইথড্র করা যাবে না। আসল Gacha Binance Wallet-এ; সেখানে দাম, প্রাইজ আর অডস Binance ঠিক করে।",
-gachaOpen:"প্যাক খোলো",gachaOpening:"খুলছে…",gachaTop:"টপ প্রাইজ",gachaOdds:"রেয়ারিটি অডস",
-gachaMyCards:"আমার কার্ড",gachaNoCards:"এখনো কার্ড নেই। প্যাক খোলো!",gachaBuyback:"বাইব্যাক",
-gachaBuybackAll:"সব বাইব্যাক",gachaRefill:"ডেমো ব্যালান্স রিফিল",gachaNoBal:"ডেমো USDT কম",
-gachaSold:"বাইব্যাক হয়েছে ✓",gachaGrade:"গ্রেড",gachaFair:"প্রুভেবলি ফেয়ার — সিড হ্যাশ",
-gachaCodeText:"আসল Binance Wallet Gacha কোড:",gachaOpened:"প্যাক খুলেছ"}};
+noBal:"ডেমো USDT কম",refill:"ডেমো ব্যালান্স রিফিল",sold:"বিক্রি হয়েছে ✓",grade:"গ্রেড",value:"মূল্য",
+fair:"প্রুভেবলি ফেয়ার সিড হ্যাশ",win:"তুমি জিতেছ! +১০ পয়েন্ট 🎉",lose:"তুমি হেরেছ। আবার চেষ্টা করো!",needCard:"আগে প্যাক খুলে কার্ড নাও",
+power:"পাওয়ার",cards:"কার্ড",spent:"খরচ",buyback:"বাইব্যাক"}};
+const TABS=[['gacha','🎁','Gacha'],['battle','⚔️','Battle'],['promo','🎟️','Promo'],['market','🏪','Market'],['vault','🔐','Vault']];
+const PACK_ART={bonus:['🎈','linear-gradient(140deg,#0ea5e9,#1e3a8a)'],vice:['🕶️','linear-gradient(140deg,#111827,#7c2d12)'],
+bronze:['🥉','linear-gradient(140deg,#b45309,#451a03)'],silver:['🥈','linear-gradient(140deg,#94a3b8,#334155)'],
+navigator:['🧭','linear-gradient(140deg,#0d9488,#042f2e)'],gold:['🥇','linear-gradient(140deg,#f59e0b,#78350f)'],
+lucky:['🍀','linear-gradient(140deg,#22c55e,#052e16)'],storm:['⛈️','linear-gradient(140deg,#7c3aed,#1e1b4b)'],
+captain:['⚓','linear-gradient(140deg,#e8232a,#450a0a)']};
+const RAR_BG={L:'linear-gradient(140deg,#f59e0b,#ef4444,#7c3aed)',S:'linear-gradient(140deg,#e8232a,#7a1626)',
+A:'linear-gradient(140deg,#7c3aed,#3b1470)',B:'linear-gradient(140deg,#2563eb,#123a7a)',C:'linear-gradient(140deg,#52526b,#26263a)'};
+const CARD_ICON={L:'🐉',S:'🦄',A:'🦊',B:'🐢',C:'🐸'};
+const FALLBACK_PACKS=[
+{id:'bonus',name:'Bonus',price:0.01,top:100,odds:{S:2,A:5,B:45,C:48}},
+{id:'vice',name:'VICE',price:4.44,top:100,odds:{S:2,A:5,B:45,C:48}},
+{id:'bronze',name:'Bronze',price:28,top:280.18,odds:{S:2,A:5,B:45,C:48}},
+{id:'silver',name:'Silver',price:48,top:480,odds:{S:2,A:7,B:35,C:56}},
+{id:'navigator',name:'Navigator',price:68,top:688.33,odds:{S:0.85,A:15,B:24.15,C:60}},
+{id:'gold',name:'Gold',price:88,top:875,odds:{S:2,A:5,B:45,C:48}},
+{id:'lucky',name:'Lucky',price:128,top:1275.91,odds:{S:2,A:7,B:35,C:56}},
+{id:'storm',name:'Storm',price:184,top:6300,odds:{L:1.5,S:5,A:18.5,C:75}},
+{id:'captain',name:'Captain',price:244,top:12782.26,odds:{S:2,A:5,B:45,C:48}}];
 const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand();}
-let S; try{S=JSON.parse(localStorage.getItem('zus_gacha'))}catch(e){}
-if(!S)S={lang:'en',theme:'light'};
-if(S.theme!=='dark')S.theme='light';
+const DEMO=new URLSearchParams(location.search).has('demo');
+let S; try{S=JSON.parse(localStorage.getItem('zus_gacha2'))}catch(e){}
+if(!S)S={lang:'en',tab:'gacha',pack:'bonus',wins:0,loss:0,pts:0};
 if(!I[S.lang])S.lang='en';
-const save=()=>localStorage.setItem('zus_gacha',JSON.stringify(S));
+const save=()=>{try{localStorage.setItem('zus_gacha2',JSON.stringify(S))}catch(e){}};
 const t=k=>(I[S.lang]||I.en)[k]||k;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>{let v=(+n||0).toFixed(4).replace(/0+$/,'');if(v.endsWith('.'))v+='00';else if(/\.\d$/.test(v))v+='0';return '$'+v};
-function toast(m){const e=document.getElementById('toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
-async function copyText(txt){
- try{await navigator.clipboard.writeText(txt);toast(t('copied'));return}catch(e){}
- const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);
- ta.select();try{document.execCommand('copy');toast(t('copied'))}catch(e){}ta.remove();
-}
+const sellOf=c=>Math.round((+c.value||0)*0.9*1e6)/1e6;
+let toastTm;function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('on');
+ clearTimeout(toastTm);toastTm=setTimeout(()=>e.classList.remove('on'),2600)}
+async function copyText(txt){try{await navigator.clipboard.writeText(txt)}catch(e){
+ const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+ try{document.execCommand('copy')}catch(e2){}ta.remove()}toast(t('copied'))}
 const API_BASE='https://api.musgent.fun';
 async function api(path,opts={}){
- const c=new AbortController(),tm=setTimeout(()=>c.abort(),opts.timeout||8000);
- try{
-  const r=await fetch(API_BASE+path,{method:opts.method||'GET',
-   headers:{'Content-Type':'application/json','X-Init-Data':(tg&&tg.initData)||''},
-   body:opts.body?JSON.stringify(opts.body):undefined,signal:c.signal});
+ const c=new AbortController(),tm=setTimeout(()=>c.abort(),opts.timeout||9000);
+ try{const r=await fetch(API_BASE+path,{method:opts.method||'GET',
+  headers:{'Content-Type':'application/json','X-Init-Data':(tg&&tg.initData)||''},
+  body:opts.body?JSON.stringify(opts.body):undefined,signal:c.signal});
   clearTimeout(tm);let data=null;try{data=await r.json()}catch(e){}
   return{ok:r.ok,status:r.status,data};
- }catch(e){clearTimeout(tm);throw e}
-}
-const apiErr=r=>toast((r&&r.data&&r.data.error)||'Error');
-let channelJoined=null,channelUrl='https://t.me/zus_earning',gateChecking=false;
-function renderGate(){
- const g=document.getElementById('channelGate');if(!g)return;
+ }catch(e){clearTimeout(tm);throw e}}
+let G={balance:1000,packs:FALLBACK_PACKS,cards:[],stats:{opened:0,spent:0,buybackTotal:0}};
+let channelJoined=DEMO?true:null,channelUrl='https://t.me/zus_earning',gateChecking=false,opening=false,lastCard=null;
+const pack=()=>G.packs.find(p=>p.id===S.pack)||G.packs[0];
+
+function renderGate(){const g=document.getElementById('channelGate');
  g.classList.toggle('on',channelJoined!==true);
  if(channelJoined!==true){
   document.getElementById('gateTitle').textContent=t('gateTitle');
   document.getElementById('gateText').textContent=t('gateText');
   document.getElementById('gateJoin').textContent=t('joinChannel');
   const cb=document.getElementById('gateCheck');
-  cb.textContent=gateChecking?t('checking'):t('checkAgain');cb.disabled=gateChecking;
- }
-}
-function joinChannel(){
- if(tg&&typeof tg.openTelegramLink==='function'){try{tg.openTelegramLink(channelUrl);return}catch(e){}}
- window.open(channelUrl,'_blank');
-}
-async function checkChannel(){
- if(gateChecking)return;gateChecking=true;renderGate();
- try{
-  const r=await api('/api/channel/check',{method:'POST',body:{}});
-  if(r.ok&&r.data&&r.data.channel){
-   channelJoined=r.data.channel.joined===true;
+  cb.textContent=gateChecking?t('checking'):t('checkAgain');cb.disabled=gateChecking;}}
+function joinChannel(){if(tg&&tg.openTelegramLink){try{tg.openTelegramLink(channelUrl);return}catch(e){}}
+ window.open(channelUrl,'_blank')}
+async function checkChannel(){if(gateChecking)return;gateChecking=true;renderGate();
+ try{const r=await api('/api/channel/check',{method:'POST',body:{}});
+  if(r.ok&&r.data&&r.data.channel){channelJoined=r.data.channel.joined===true;
    if(r.data.channel.url)channelUrl=r.data.channel.url;
    if(channelJoined){toast(t('gateOk'));gateChecking=false;render();fetchGacha();return}
-   toast(t('gateStill'));
-  }
- }catch(e){}
- gateChecking=false;renderGate();
-}
+   toast(t('gateStill'));}}catch(e){}
+ gateChecking=false;renderGate()}
+
+function oddsRows(p){return ['L','S','A','B','C'].filter(r=>p.odds[r]).map(r=>
+ `<div class="orow"><span class="rar rar-${r}">${r}</span>
+  <span class="bar"><i style="width:${Math.min(100,p.odds[r])}%;background:${r==='L'?'#f59e0b':r==='S'?'#e8232a':r==='A'?'#7c3aed':r==='B'?'#2563eb':'#5b5b6e'}"></i></span>
+  <span>${p.odds[r]}%</span></div>`).join('')}
 function render(){
- document.body.classList.toggle('dark',S.theme==='dark');
- document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=t(e.dataset.i)});
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
- renderGate();renderGacha();save();
+ document.getElementById('bal').textContent=money(G.balance).slice(1);
+ document.getElementById('tabs').innerHTML=TABS.map(([id,ic,lab])=>
+  `<button class="tab ${S.tab===id?'on':''}" onclick="setTab('${id}')"><span class="ic">${ic}</span>${lab}</button>`).join('');
+ TABS.forEach(([id])=>document.getElementById('view-'+id).classList.toggle('on',S.tab===id));
+ const p=pack(),art=PACK_ART[p.id]||['🎁','#333'];
+ document.getElementById('carousel').innerHTML=G.packs.map(x=>{const a=PACK_ART[x.id]||['🎁','#333'];
+  return `<div class="pack foil ${x.id===p.id?'on':''}" style="background:${a[1]}" onclick="selectPack('${x.id}')">
+   <div class="art">${a[0]}</div><b>${esc(x.name)}</b><div class="pr">${money(x.price)}</div>
+   <div class="tp">${t('top')} ${money(x.top)}</div></div>`}).join('');
+ document.getElementById('hero').innerHTML=
+  `<div class="hero foil" style="background:${art[1]}"><div class="hart">${art[0]}</div>
+   <h3>${esc(p.name)}</h3><div class="hsub">${t('top')} ${money(p.top)} · ${t('price')} ${money(p.price)}</div></div>`;
+ document.getElementById('stats').innerHTML=
+  `<div class="stat"><div class="v">${money(p.price)}</div><div class="k">${t('price')}</div></div>
+   <div class="stat"><div class="v">${money(p.top)}</div><div class="k">${t('top')}</div></div>
+   <div class="stat"><div class="v">${G.stats.opened||0}</div><div class="k">${t('opened')}</div></div>`;
+ document.getElementById('odds').innerHTML=`<h4>${t('odds')}</h4>`+oddsRows(p);
+ document.getElementById('slideLab').textContent=opening?t('opening'):t('slide')+' · '+money(p.price);
+ const rf=document.getElementById('refillBtn');
+ rf.style.display=G.balance<0.01?'block':'none';rf.textContent=t('refill');
+ document.getElementById('bWins').textContent=S.wins;document.getElementById('bLoss').textContent=S.loss;
+ document.getElementById('bPts').textContent=S.pts;
+ document.getElementById('battleBtn').textContent='⚔️ '+t('fight');
+ const best=[...G.cards].sort((a,b)=>b.value-a.value)[0];
+ document.getElementById('myFighter').textContent=best?CARD_ICON[best.rarity]:'🃏';
+ document.getElementById('battleInfo').textContent=best?
+  `${best.name} · ${t('power')} ${Math.round(best.value)}` : t('needCard');
+ const ml=document.getElementById('marketList');
+ ml.innerHTML=G.cards.length?G.cards.map(c=>
+  `<div class="cardrow" onclick="cardSheet('${c.id}')"><div class="ic" style="background:${RAR_BG[c.rarity]}">${CARD_ICON[c.rarity]}</div>
+   <div class="grow"><b>${esc(c.name)}</b><div class="mut"><span class="rar rar-${c.rarity}">${c.rarity}</span>
+   ${t('grade')} ${c.grade} · ${t('value')} ${money(c.value)}</div></div>
+   <button class="sellbtn" onclick="event.stopPropagation();sellCard('${c.id}')">${t('sell')} ${money(sellOf(c))}</button></div>`).join('')
+  :`<div class="empty">${t('noCards')}</div>`;
+ const sa=document.getElementById('sellAllBtn');
+ sa.textContent=t('sellAll')+(G.cards.length?' · '+money(G.cards.reduce((s,c)=>s+sellOf(c),0)):'');
+ sa.disabled=!G.cards.length;
+ document.getElementById('vaultSub').textContent=G.cards.length+' '+t('cards')+' · '+
+  money(G.cards.reduce((s,c)=>s+(+c.value||0),0));
+ document.getElementById('vaultStats').innerHTML=
+  `<div class="stat"><div class="v">${G.stats.opened||0}</div><div class="k">${t('opened')}</div></div>
+   <div class="stat"><div class="v">${money(G.stats.spent||0)}</div><div class="k">${t('spent')}</div></div>
+   <div class="stat"><div class="v">${money(G.stats.buybackTotal||0)}</div><div class="k">${t('buyback')}</div></div>`;
+ document.getElementById('vaultGrid').innerHTML=G.cards.length?G.cards.map(c=>
+  `<div class="vcard foil" style="background:${RAR_BG[c.rarity]}" onclick="cardSheet('${c.id}')">
+   <div class="ic">${CARD_ICON[c.rarity]}</div><b>${esc(c.name)}</b>
+   <span class="rar rar-${c.rarity}">${c.rarity}</span> <span style="font-size:12px;font-weight:800">${t('grade')} ${c.grade}</span>
+   <div class="v">${money(c.value)}</div></div>`).join('')
+  :`<div class="empty" style="grid-column:1/-1">${t('noCards')}</div>`;
+ renderGate();save();
 }
-async function syncMe(){
- try{
-  const r=await api('/api/me');
-  if(r.ok&&r.data&&r.data.channel){
-   channelJoined=r.data.channel.joined===true;
-   if(r.data.channel.url)channelUrl=r.data.channel.url;
-  }
- }catch(e){}
- render();
- if(channelJoined===true)fetchGacha();
-}
+function setTab(id){S.tab=id;render();window.scrollTo({top:0})}
+function selectPack(id){S.pack=id;render();
+ const el=document.querySelector('.pack.on');
+ if(el&&el.scrollIntoView)try{el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}catch(e){}}
+function closeSheet(){document.getElementById('sheetWrap').classList.remove('on')}
+function openSheet(html){document.getElementById('sheetBody').innerHTML=html;
+ document.getElementById('sheetWrap').classList.add('on')}
+function cardSheet(id){const c=G.cards.find(x=>x.id===id);if(!c)return;
+ openSheet(`<div class="flipcard foil" style="background:${RAR_BG[c.rarity]}">
+  <div class="ic">${CARD_ICON[c.rarity]}</div><span class="rar rar-${c.rarity}">${c.rarity}</span>
+  <h3>${esc(c.name)}</h3><div>${t('grade')} ${c.grade} · ${esc(c.packName||'')}</div>
+  <div class="val">${money(c.value)}</div></div>
+  ${c.hash?`<div class="sub" style="margin-top:12px;word-break:break-all">${t('fair')}:<br>${esc(String(c.hash).slice(0,32))}…</div>`:''}
+  <button class="btn grn" onclick="closeSheet();sellCard('${c.id}')">${t('sell')} ${money(sellOf(c))} (90%)</button>
+  <button class="btn ghost" onclick="closeSheet()">${t('keep')}</button>`)}
+
+async function fetchGacha(){if(DEMO){render();return}
+ try{const r=await api('/api/gacha');
+  if(r.ok&&r.data){G=r.data;if(!G.packs.find(p=>p.id===S.pack))S.pack=G.packs[0].id}}
+ catch(e){}render()}
+async function syncMe(){if(DEMO){render();return}
+ try{const r=await api('/api/me');
+  if(r.ok&&r.data&&r.data.channel){channelJoined=r.data.channel.joined===true;
+   if(r.data.channel.url)channelUrl=r.data.channel.url}}catch(e){}
+ render();if(channelJoined===true)fetchGacha()}
+
+function demoOpen(p){ // local preview only (?demo=1), production uses server
+ if(G.balance<p.price)return null;
+ let roll=Math.random()*100,acc=0,rarity='C';
+ for(const r of['L','S','A','B','C']){if(!p.odds[r])continue;acc+=p.odds[r];if(roll<acc){rarity=r;break}}
+ const mult={L:[.4,1],S:[.25,.8],A:[.08,.3],B:[.02,.08],C:[.004,.02]}[rarity];
+ const value=Math.round(Math.min(p.top,p.top*(mult[0]+Math.random()*(mult[1]-mult[0])))*1e6)/1e6;
+ G.balance=Math.round((G.balance-p.price)*1e6)/1e6;G.stats.opened++;G.stats.spent+=p.price;
+ const card={id:'d'+Date.now(),pack:p.id,packName:p.name,rarity,name:p.name+' Card',
+  grade:rarity==='L'||rarity==='S'?10:rarity==='A'?9.5:rarity==='B'?9:8.5,value,hash:'demo'};
+ G.cards.unshift(card);return card}
+async function openPack(){if(opening)return;const p=pack();
+ if(G.balance<p.price){toast(t('noBal'));resetSlide();return}
+ opening=true;render();
+ try{let card;
+  if(DEMO){await new Promise(r=>setTimeout(r,650));card=demoOpen(p)}
+  else{const r=await api('/api/gacha/open',{method:'POST',
+    body:{pack:p.id,requestId:'r'+Date.now()+Math.random().toString(36).slice(2,8)}});
+   if(!r.ok||!r.data||!r.data.card){toast((r.data&&r.data.error)||'Error');opening=false;resetSlide();render();return}
+   card=r.data.card;G.balance=r.data.balance}
+  lastCard=card;opening=false;
+  if(tg&&tg.HapticFeedback)try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}
+  showReveal(card);fetchGacha();
+ }catch(e){opening=false;toast('Error');resetSlide();render()}}
+function showReveal(c){
+ document.getElementById('revealCard').innerHTML=
+  `<div class="flipcard foil" style="background:${RAR_BG[c.rarity]}">
+   <div class="ic">${CARD_ICON[c.rarity]}</div><span class="rar rar-${c.rarity}">${c.rarity}</span>
+   <h3>${esc(c.name)}</h3><div>${t('grade')} ${c.grade}</div><div class="val">${money(c.value)}</div></div>`;
+ const sb=document.getElementById('revealSell');
+ sb.textContent=t('sell')+' '+money(sellOf(c))+' (90%)';
+ sb.onclick=()=>{closeReveal();sellCard(c.id)};
+ const cols=['#f5c542','#ef4444','#7c3aed','#22c55e','#38bdf8'];
+ document.getElementById('burst').innerHTML=Array.from({length:26},(_,i)=>{
+  const a=i/26*Math.PI*2,d=110+Math.random()*90;
+  return `<i style="background:${cols[i%5]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px"></i>`}).join('');
+ document.getElementById('reveal').classList.add('on');resetSlide();render()}
+function closeReveal(){document.getElementById('reveal').classList.remove('on');render()}
+async function sellCard(id){const c=G.cards.find(x=>x.id===id);if(!c)return;
+ if(DEMO){G.balance+=sellOf(c);G.stats.buybackTotal+=sellOf(c);
+  G.cards=G.cards.filter(x=>x.id!==id);toast(t('sold'));render();return}
+ try{const r=await api('/api/gacha/buyback',{method:'POST',body:{cardId:id}});
+  if(r.ok){toast(t('sold')+' '+money(r.data.credited));await fetchGacha()}
+  else toast((r.data&&r.data.error)||'Error')}catch(e){toast('Error')}}
+async function sellAll(){if(!G.cards.length)return;
+ if(DEMO){const tot=G.cards.reduce((s,c)=>s+sellOf(c),0);G.balance+=tot;
+  G.stats.buybackTotal+=tot;G.cards=[];toast(t('sold'));render();return}
+ try{const r=await api('/api/gacha/buyback',{method:'POST',body:{all:true}});
+  if(r.ok){toast(t('sold')+' '+money(r.data.credited));await fetchGacha()}
+  else toast((r.data&&r.data.error)||'Error')}catch(e){toast('Error')}}
+async function refill(){if(DEMO){G.balance=1000;render();return}
+ try{const r=await api('/api/gacha/refill',{method:'POST',body:{}});
+  if(r.ok)await fetchGacha();else toast((r.data&&r.data.error)||'Error')}catch(e){toast('Error')}}
+function battle(){const best=[...G.cards].sort((a,b)=>b.value-a.value)[0];
+ if(!best){toast(t('needCard'));return}
+ const opp=document.getElementById('oppFighter'),mine=document.getElementById('myFighter');
+ const icons=['👾','🤖','👹','🦖','🐙'];opp.textContent=icons[Math.floor(Math.random()*icons.length)];
+ mine.classList.add('hit');setTimeout(()=>mine.classList.remove('hit'),350);
+ setTimeout(()=>{opp.classList.add('hit');setTimeout(()=>opp.classList.remove('hit'),350)},380);
+ const myPow=best.value*(0.7+Math.random()*0.6),oppPow=best.value*(0.55+Math.random()*0.75);
+ setTimeout(()=>{if(myPow>=oppPow){S.wins++;S.pts+=10;toast(t('win'))}
+  else{S.loss++;toast(t('lose'))}render()},800)}
+
+/* slide to open */
+const slide=document.getElementById('slide'),knob=document.getElementById('knob'),fill=document.getElementById('slideFill');
+let drag=null;
+function resetSlide(){knob.style.left='5px';fill.style.width='0';slide.classList.remove('done')}
+knob.addEventListener('pointerdown',e=>{if(opening)return;drag={x:e.clientX,left:knob.offsetLeft};
+ knob.setPointerCapture(e.pointerId)});
+knob.addEventListener('pointermove',e=>{if(!drag)return;
+ const max=slide.clientWidth-knob.offsetWidth-10;
+ const left=Math.max(5,Math.min(5+max,drag.left+(e.clientX-drag.x)));
+ knob.style.left=left+'px';fill.style.width=(left+knob.offsetWidth/2)+'px';
+ slide.classList.toggle('done',left>5+max*0.85)});
+knob.addEventListener('pointerup',()=>{if(!drag)return;drag=null;
+ const max=slide.clientWidth-knob.offsetWidth-10;
+ if(knob.offsetLeft>5+max*0.85){knob.style.left=(5+max)+'px';fill.style.width='100%';openPack()}
+ else resetSlide()});
+knob.addEventListener('pointercancel',()=>{drag=null;resetSlide()});
+slide.addEventListener('click',e=>{if(e.target!==knob&&!opening)openPack()});
 
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;render()});
 render();syncMe();
