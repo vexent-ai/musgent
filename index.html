@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>if(location.search.indexOf('v=20261227h')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227h'+location.hash)}</script>
+<script>if(location.search.indexOf('v=20261227i')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227i'+location.hash)}</script>
 <title>Zus Pay — Gacha</title>
 <meta name="description" content="Zus Pay Gacha: open packs with simulated USDT, check the odds, collect graded cards.">
 <link rel="icon" href="logo.jpg">
@@ -187,6 +187,16 @@ h2.title{font-size:24px;font-weight:900;letter-spacing:-.4px;margin:12px 0 2px}
 .btn-later{background:#f4f1e8;color:#17171f}
 .btn-sell{background:linear-gradient(180deg,#ffe27a,var(--gold));color:#201600}
 .btn-sold{background:#8a7a2e;color:#fff8dc;cursor:default}
+
+/* screenshot-matched pack art */
+.pack{display:flex;align-items:center;gap:7px;flex-basis:118px;text-align:left;padding:7px 9px}
+.pack .art{height:46px;width:32px;flex:0 0 32px;display:block;filter:drop-shadow(0 4px 6px #0009)}
+.pack .art svg,.packart svg{width:100%;height:100%;display:block}
+.pack .pmeta{min-width:0}.pack b{white-space:nowrap}
+.hero{padding-top:14px}
+.packart{width:196px;height:294px;background:none!important;box-shadow:none;overflow:visible;-webkit-box-reflect:below 6px linear-gradient(transparent 82%,#ffffff2e)}
+.packart:before,.packart:after{display:none}
+.packart svg{filter:drop-shadow(0 26px 28px #000c)}
 </style></head><body>
 <div class="phone">
  <div class="topbar"><img src="logo.jpg" alt="Zus Pay">
@@ -330,6 +340,72 @@ bronze:['🥉','linear-gradient(140deg,#b45309,#451a03)'],silver:['🥈','linear
 navigator:['🧭','linear-gradient(140deg,#0d9488,#042f2e)'],gold:['🥇','linear-gradient(140deg,#f59e0b,#78350f)'],
 lucky:['🍀','linear-gradient(140deg,#22c55e,#052e16)'],storm:['⛈️','linear-gradient(140deg,#7c3aed,#1e1b4b)'],
 captain:['⚓','linear-gradient(140deg,#e8232a,#450a0a)']};
+
+function football(cx,cy,r){return `<g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#f8fafc" stroke="#111827" stroke-width="2"/>
+<polygon points="${cx},${cy-r*.38} ${cx+r*.36},${cy-r*.12} ${cx+r*.22},${cy+r*.32} ${cx-r*.22},${cy+r*.32} ${cx-r*.36},${cy-r*.12}" fill="#111827"/>
+<path d="M${cx} ${cy-r*.38} V${cy-r} M${cx+r*.36} ${cy-r*.12} L${cx+r*.92} ${cy-r*.42} M${cx+r*.22} ${cy+r*.32} L${cx+r*.68} ${cy+r*.82} M${cx-r*.22} ${cy+r*.32} L${cx-r*.68} ${cy+r*.82} M${cx-r*.36} ${cy-r*.12} L${cx-r*.92} ${cy-r*.42}" stroke="#111827" stroke-width="2" fill="none"/>
+<path d="M${cx-r*.72} ${cy-r*.72} A${r} ${r} 0 0 1 ${cx+r*.2} ${cy-r*.98}" stroke="#fff" stroke-width="4" fill="none" opacity=".65" stroke-linecap="round"/></g>`}
+function palm(x,y,sc,col){return `<g transform="translate(${x} ${y}) scale(${sc})" stroke="${col}" fill="none" stroke-width="5" stroke-linecap="round">
+<path d="M0 70 C3 42 2 22 -4 0"/><path d="M-4 0 C-28 -18 -44 -14 -56 -2 M-4 0 C-18 -24 -34 -28 -48 -22 M-4 0 C8 -26 26 -30 40 -22 M-4 0 C22 -16 38 -10 50 2"/></g>`}
+function packSVG(id,uid){
+ const g=(a,b,c)=>`<linearGradient id="pg${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".52" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+ const shell=(inner,defs='')=>`<svg viewBox="0 0 200 300" role="img" aria-label="${id} pack"><defs>${defs}
+ <linearGradient id="sheen${uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".18" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".16"/><stop offset=".78" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+ <clipPath id="clip${uid}"><rect x="8" y="6" width="184" height="288" rx="7"/></clipPath></defs>
+ <g clip-path="url(#clip${uid})">${inner}<rect x="8" y="6" width="184" height="288" fill="url(#sheen${uid})"/>
+ <rect x="8" y="6" width="184" height="17" fill="#000" opacity=".16"/><rect x="8" y="277" width="184" height="17" fill="#000" opacity=".2"/>
+ <path d="M8 23h184M8 277h184" stroke="#ffffff55" stroke-width="2"/>
+ ${Array.from({length:23},(_,i)=>`<path d="M${14+i*8} 7v15M${14+i*8} 278v15" stroke="#00000033" stroke-width="3"/>`).join('')}
+ </g><rect x="8" y="6" width="184" height="288" rx="7" fill="none" stroke="#ffffff44"/></svg>`;
+ const vert=(txt,x,y,size=43,fill='#fff')=>`<text x="${x}" y="${y}" transform="rotate(-90 ${x} ${y})" text-anchor="middle" font-family="Inter,Arial" font-size="${size}" font-weight="900" letter-spacing="2" fill="${fill}">${txt}</text>`;
+ if(id==='bonus')return shell(`<rect width="200" height="300" fill="url(#pg${uid})"/>
+  <path d="M20 285 L78 120 L52 122 L118 18 L88 128 L116 124 L48 288Z" fill="#d9f99d" opacity=".5"/>
+  <circle cx="76" cy="112" r="34" fill="#052e16" stroke="#a3e635" stroke-width="5"/><circle cx="76" cy="112" r="22" fill="none" stroke="#65a30d" stroke-width="4"/>
+  ${football(92,226,48)}${vert('BONUS',158,150,46)}<text x="126" y="248" font-size="11" font-weight="900" letter-spacing="2" fill="#fff">SPORTS</text>`,g('#bef264','#22c55e','#14532d'));
+ if(id==='vice')return shell(`<rect width="200" height="300" fill="url(#pg${uid})"/>
+  <circle cx="132" cy="205" r="58" fill="#fde68a" opacity=".55"/>
+  <path d="M18 300v-42h18v-18h16v24h20v-34h18v70Z M112 300v-28h16v-20h18v48Z" fill="#2e1065" opacity=".75"/>
+  ${palm(158,196,.72,'#2e1065')}${palm(176,222,.5,'#2e1065')}
+  <path d="M42 118 C78 78 92 96 112 70 C104 104 128 104 142 82 C140 126 104 150 66 142 C42 137 30 130 42 118Z" fill="#7dd3fc" opacity=".8"/>
+  ${football(126,112,46)}${vert('VICE',48,168,52)}<text x="30" y="262" font-size="11" font-weight="900" letter-spacing="2" fill="#fff">SPORTS</text>`,g('#7c3aed','#ec4899','#f97316'));
+ if(['bronze','silver','gold','storm'].includes(id)){
+  const c={bronze:['#f0b27a','#b87333','#6b3410','#3f1d08'],silver:['#f8fafc','#cbd5e1','#7d8aa0','#475569'],gold:['#fff3b0','#f5c542','#b8860b','#6b4e00'],storm:['#eef6ff','#b9d2e8','#72879c','#3c4c5e']}[id];
+  const name=id.toUpperCase();
+  return shell(`<rect width="200" height="300" fill="url(#pg${uid})"/>
+   <circle cx="100" cy="138" r="66" fill="none" stroke="${c[3]}" stroke-width="3" opacity=".55"/>
+   <circle cx="100" cy="138" r="52" fill="${c[1]}" opacity=".45" stroke="#ffffff88" stroke-width="2"/>
+   <path d="M38 138a62 62 0 0 1 124 0M46 178a58 58 0 0 0 108 0" fill="none" stroke="${c[3]}" stroke-width="7" opacity=".28"/>
+   <path d="M100 82v112" stroke="${c[3]}" stroke-width="3" opacity=".65"/>
+   <rect x="91" y="129" width="18" height="18" transform="rotate(45 100 138)" fill="${c[3]}"/>
+   <text x="100" y="238" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="3" fill="${c[3]}">GRADED PACK</text>
+   <text x="100" y="264" text-anchor="middle" font-size="27" font-style="italic" font-weight="900" letter-spacing="1" fill="${c[3]}">${name}</text>`,g(c[0],c[1],c[2]));}
+ if(id==='navigator')return shell(`<rect width="200" height="300" fill="url(#pg${uid})"/>
+  <path d="M0 238c28-18 48 8 76-6s48 8 76-6 36 2 48 8v66H0Z" fill="#0369a1" opacity=".8"/>
+  <path d="M0 258c30-16 52 8 82-5s50 8 78-5 30 0 40 6v46H0Z" fill="#0ea5e9" opacity=".55"/>
+  <g><path d="M112 92v104" stroke="#3f2a14" stroke-width="6"/><path d="M116 96c34 8 48 28 44 58-16 8-32 6-44-2Z" fill="#f8fafc"/>
+  <path d="M108 108c-24 8-34 24-32 44 12 5 23 3 32-4Z" fill="#e2e8f0"/>
+  <path d="M62 198h104l-16 38H84Z" fill="#7c4a21"/><path d="M62 198h104l-5 13H68Z" fill="#a16207"/>
+  <circle cx="92" cy="222" r="6" fill="#fde68a"/><circle cx="118" cy="222" r="6" fill="#fde68a"/><circle cx="142" cy="222" r="6" fill="#fde68a"/>
+  <path d="M112 92l28 8-28 8Z" fill="#0f172a"/></g>
+  ${vert('NAVIGATOR',42,150,37)}<text x="28" y="272" font-size="10" font-weight="900" letter-spacing="2" fill="#fff">SEA ADVENTURE</text>`,g('#38bdf8','#0369a1','#082f49'));
+ if(id==='lucky')return shell(`<rect width="200" height="300" fill="url(#pg${uid})"/>
+  <g transform="translate(34 42)"><rect x="-11" y="-11" width="22" height="22" transform="rotate(45)" fill="none" stroke="#f5c542" stroke-width="3"/><rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" fill="#f5c542"/></g>
+  <path d="M126 38 L62 164h42L76 252 L154 116h-46Z" fill="url(#bolt${uid})" stroke="#fde68a" stroke-width="2"/>
+  <text x="100" y="252" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="3" fill="#f5c542">GRADED PACK</text>
+  <text x="100" y="278" text-anchor="middle" font-size="28" font-style="italic" font-weight="900" fill="#f5c542">LUCKY</text>`,
+  g('#3f3f46','#09090b','#000')+`<linearGradient id="bolt${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".55" stop-color="#f5c542"/><stop offset="1" stop-color="#92400e"/></linearGradient>`);
+ if(id==='captain')return shell(`<rect width="200" height="300" fill="url(#pg${uid})"/>
+  <circle cx="126" cy="190" r="72" fill="#fde68a" opacity=".5"/>
+  <path d="M0 262c34-22 58 6 92-8s58 6 108-10v56H0Z" fill="#f59e0b" opacity=".45"/>
+  <g transform="rotate(-14 126 150)"><ellipse cx="126" cy="168" rx="66" ry="24" fill="#b45309"/>
+  <ellipse cx="126" cy="164" rx="66" ry="24" fill="#d97706"/>
+  <path d="M82 164c2-42 20-62 44-62s42 20 44 62Z" fill="#f59e0b"/>
+  <path d="M82 164c28 10 60 10 88 0l-3-18c-26 9-56 9-82 0Z" fill="#7c2d12"/>
+  <path d="M92 132c20-12 48-12 68 0M98 112c17-8 39-8 56 0" stroke="#92400e" fill="none" stroke-width="3" opacity=".6"/></g>
+  ${vert('CAPTAIN',44,150,42)}<text x="28" y="272" font-size="10" font-weight="900" letter-spacing="2" fill="#fff">SEA ADVENTURE</text>`,g('#581c87','#db2777','#f59e0b'));
+ return shell(`<rect width="200" height="300" fill="#334155"/>`);
+}
+
 const RAR_BG={L:'linear-gradient(140deg,#f59e0b,#ef4444,#7c3aed)',S:'linear-gradient(140deg,#e8232a,#7a1626)',
 A:'linear-gradient(140deg,#7c3aed,#3b1470)',B:'linear-gradient(140deg,#2563eb,#123a7a)',C:'linear-gradient(140deg,#52526b,#26263a)'};
 const CARD_ICON={L:'🐉',S:'🦄',A:'🦊',B:'🐢',C:'🐸'};
@@ -405,15 +481,12 @@ function render(){
   `<button class="tab ${S.tab===id?'on':''}" onclick="setTab('${id}')"><span class="ic">${ic}</span>${lab}</button>`).join('');
  TABS.forEach(([id])=>document.getElementById('view-'+id).classList.toggle('on',S.tab===id));
  const p=pack(),art=PACK_ART[p.id]||['🎁','#333'];
- document.getElementById('carousel').innerHTML=G.packs.map(x=>{const a=PACK_ART[x.id]||['🎁','#333'];
-  return `<div class="pack foil ${x.id===p.id?'on':''}" style="background:${a[1]}" onclick="selectPack('${x.id}')">
-   <div class="art">${a[0]}</div><b>${esc(x.name)}</b><div class="pr">${money(x.price)}</div>
-   <div class="tp">${t('top')} ${money(x.top)}</div></div>`}).join('');
+ document.getElementById('carousel').innerHTML=G.packs.map(x=>
+  `<div class="pack ${x.id===p.id?'on':''}" onclick="selectPack('${x.id}')">
+   <div class="art">${packSVG(x.id,'c'+x.id)}</div><div class="pmeta"><b>${esc(x.name)}</b><div class="pr">${money(x.price)}</div></div></div>`).join('');
  document.getElementById('hero').innerHTML=
-  `<div class="hero"><div class="packart foil" style="background:${art[1]}">
-    <span class="pname">${esc(p.name.toUpperCase())}</span><span class="picon">${art[0]}</span>
-    <span class="psub">SPORTS</span></div>
-   <div class="hsub" style="margin-top:14px">${t('top')} ${money(p.top)} · ${t('price')} ${money(p.price)}</div></div>`;
+  `<div class="hero"><div class="packart">${packSVG(p.id,'h'+p.id)}</div>
+   <div class="hsub" style="margin-top:36px">${t('top')} ${money(p.top)} · ${t('price')} ${money(p.price)}</div></div>`;
  const st=document.getElementById('stepper');
  if(st)st.innerHTML=p.id==='bonus'
   ?`<span class="peruser">${t('perUser')}</span>`
