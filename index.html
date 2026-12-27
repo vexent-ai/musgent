@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>if(location.search.indexOf('v=20261227k')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227k'+location.hash)}</script>
+<script>if(location.search.indexOf('v=20261227l')<0&&location.protocol.indexOf('http')===0){location.replace(location.pathname+'?v=20261227l'+location.hash)}</script>
 <title>Zus Pay — Gacha</title>
 <meta name="description" content="Zus Pay Gacha: open packs with simulated USDT, check the odds, collect graded cards.">
 <link rel="icon" href="logo.jpg">
@@ -230,6 +230,14 @@ h2.title{font-size:24px;font-weight:900;letter-spacing:-.4px;margin:12px 0 2px}
 .dexrow{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:13px;font-weight:700}
 .dexrow .bar{flex:1;height:7px;background:#232c3d;border-radius:99px;overflow:hidden}
 .dexrow .bar i{display:block;height:100%;background:#f5c542}
+
+/* carousel touch-scroll fix (Telegram miniapp) */
+html,body{overflow-x:clip}
+.phone,.view{min-width:0}
+.carousel,.tierchips{overflow-x:auto!important;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;max-width:100%;min-width:0;scroll-behavior:auto}
+.carousel .pack{flex:0 0 118px;touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.carousel .pack *{pointer-events:none}
+.tierchips .tchip{touch-action:pan-x}
 </style></head><body>
 <div class="phone">
  <div class="topbar"><img src="logo.jpg" alt="Zus Pay">
@@ -435,7 +443,7 @@ const FALLBACK_PACKS=[
 {id:'lucky',name:'Lucky',price:128,top:1275.91,odds:{S:2,A:7,B:35,C:56}},
 {id:'storm',name:'Storm',price:184,top:6300,odds:{L:1.5,S:5,A:18.5,C:75}},
 {id:'captain',name:'Captain',price:244,top:12782.26,odds:{S:2,A:5,B:45,C:48}}];
-const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand();}
+const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand();try{tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}}
 const DEMO=new URLSearchParams(location.search).has('demo');
 let S; try{S=JSON.parse(localStorage.getItem('zus_gacha2'))}catch(e){}
 if(!S)S={lang:'en',tab:'gacha',pack:'bonus',wins:0,loss:0,pts:0,qty:1,bonusOpened:false};
@@ -481,9 +489,11 @@ function render(){
   `<button class="tab ${S.tab===id?'on':''}" onclick="setTab('${id}')"><span class="ic">${ic}</span>${lab}</button>`).join('');
  TABS.forEach(([id])=>document.getElementById('view-'+id).classList.toggle('on',S.tab===id));
  const p=pack(),art=PACK_ART[p.id]||['🎁','#333'];
- document.getElementById('carousel').innerHTML=G.packs.map(x=>
+ const car=document.getElementById('carousel'),carSL=car.scrollLeft;
+ car.innerHTML=G.packs.map(x=>
   `<div class="pack ${x.id===p.id?'on':''}" onclick="selectPack('${x.id}')">
    <div class="art">${packSVG(x.id,'c'+x.id)}</div><div class="pmeta"><b>${esc(x.name)}</b><div class="pr">${money(x.price)}</div></div></div>`).join('');
+ car.scrollLeft=carSL;
  document.getElementById('hero').innerHTML=
   `<div class="hero"><div class="packart">${packSVG(p.id,'h'+p.id)}</div>
    <div class="hsub" style="margin-top:36px">${t('top')} ${money(p.top)} · ${t('price')} ${money(p.price)}</div></div>`;
@@ -624,8 +634,8 @@ function histSheet(id){const c=vaultHistory().find(x=>x.id===id);if(!c)return;
 function setTab(id){S.tab=id;render();window.scrollTo({top:0})}
 function setQty(d){S.qty=Math.max(1,Math.min(10,(S.qty||1)+d));render()}
 function selectPack(id){S.pack=id;S.qty=1;render();
- const el=document.querySelector('.pack.on');
- if(el&&el.scrollIntoView)try{el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}catch(e){}}
+ const car=document.getElementById('carousel'),el=document.querySelector('.pack.on');
+ if(car&&el)try{car.scrollTo({left:el.offsetLeft-(car.clientWidth-el.offsetWidth)/2,behavior:'smooth'})}catch(e){}}
 function closeSheet(){document.getElementById('sheetWrap').classList.remove('on')}
 function openSheet(html){document.getElementById('sheetBody').innerHTML=html;
  document.getElementById('sheetWrap').classList.add('on')}
@@ -777,5 +787,21 @@ knob.addEventListener('pointercancel',()=>{drag=null;resetSlide()});
 slide.addEventListener('click',e=>{if(e.target!==knob&&!opening)openPack()});
 
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;render()});
+/* manual swipe fallback: native overflow scroll can stall in Telegram webview */
+(function(){const car=document.getElementById('carousel');if(!car)return;
+ let sx=0,sy=0,sl=0,active=false,horiz=false,moved=false;
+ car.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;sl=car.scrollLeft;active=true;horiz=false;moved=false},{passive:true});
+ car.addEventListener('touchmove',e=>{if(!active)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(!horiz&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy))horiz=true;
+  if(horiz){e.preventDefault();moved=Math.abs(dx)>8;car.scrollLeft=sl-dx}},{passive:false});
+ car.addEventListener('touchend',()=>{active=false},{passive:true});
+ car.addEventListener('touchcancel',()=>{active=false},{passive:true});
+ let mx=null,msl=0;
+ car.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){mx=e.clientX;msl=car.scrollLeft;moved=false}});
+ car.addEventListener('pointermove',e=>{if(mx===null)return;const dx=e.clientX-mx;
+  if(Math.abs(dx)>8)moved=true;if(moved)car.scrollLeft=msl-dx});
+ ['pointerup','pointercancel'].forEach(ev=>car.addEventListener(ev,()=>{mx=null}));
+ car.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+})();
 render();syncMe();
 </script></body></html>
