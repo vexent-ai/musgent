@@ -382,18 +382,14 @@ if(!S.firstSeen)S.firstSeen=Date.now();
 if(!S.uid)S.uid='d'+Math.random().toString(36).slice(2,12);
 if(S.theme!=='dark')S.theme='light';
 if(!I[S.lang])S.lang='en';
-if(!S.yibin)S.yibin={enabled:true,paused:false,cashback:0.29,reward:0.232,recipient:'0xa6cabc233bfb2865289659620a790a6f32d1af57',prereg:{}};
+if(!S.yibin)S.yibin={enabled:true,paused:false,reward:0.232,recipient:'0xa6cabc233bfb2865289659620a790a6f32d1af57',prereg:{}};
 if(!S.yibin.recipient)S.yibin.recipient='0xa6cabc233bfb2865289659620a790a6f32d1af57';
 if(!S.yibin.prereg)S.yibin.prereg={};
 if(!(S.yibin.cost>0))S.yibin.cost=0.00514;
 if(!(S.yibin.costUpdatedAt>0))S.yibin.costUpdatedAt=0;
-if(!(S.yibin.cashback>0))S.yibin.cashback=0.29;
-S.yibin.reward=Math.round(S.yibin.cashback*0.8*1e6)/1e6; // user reward computed from cashback
-if(!S.ximflow)S.ximflow={enabled:false,paused:true,pauseReason:'ended',soldOut:true,cashback:3,reward:2.4,recipient:'0xa6cabc233bfb2865289659620a790a6f32d1af57',prereg:{},cost:0.06482,costUpdatedAt:0};
+if(!S.ximflow)S.ximflow={enabled:false,paused:true,pauseReason:'ended',soldOut:true,reward:2.4,recipient:'0xa6cabc233bfb2865289659620a790a6f32d1af57',prereg:{},cost:0.06482,costUpdatedAt:0};
 if(!S.ximflow.prereg)S.ximflow.prereg={};
 if(!(S.ximflow.cost>0))S.ximflow.cost=0.06482;
-if(!(S.ximflow.cashback>0))S.ximflow.cashback=3;
-S.ximflow.reward=Math.round(S.ximflow.cashback*0.8*1e6)/1e6;
 const save=()=>localStorage.setItem('zus_v1',JSON.stringify(S));
 const t=k=>(I[S.lang]||I.en)[k]||k;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1263,7 +1259,6 @@ async function fetchYibinQueue(){
 async function fetchYibinConfig(){
  try{const r=await api('/api/offers/'+curProj);
   if(r.ok&&r.data){P().enabled=!!r.data.enabled;P().paused=!!r.data.paused;P().pauseReason=r.data.pauseReason||'';P().soldOut=!!r.data.soldOut;
-   if(r.data.cashback>0)P().cashback=r.data.cashback;
    if(r.data.reward!=null)P().reward=r.data.reward;
    if(r.data.cost>0)P().cost=r.data.cost;
    if(r.data.costUpdatedAt>0)P().costUpdatedAt=r.data.costUpdatedAt;
@@ -1445,7 +1440,6 @@ async function syncAll(force){
    for(const d of pr.data.projects){const k=d.project;ensureProj(k,d);
     S[k].enabled=!!d.enabled;S[k].paused=!!d.paused;S[k].pauseReason=d.pauseReason||'';
     S[k].mintable=!!d.mintable;
-    if(d.cashback>0)S[k].cashback=d.cashback;
     S[k].reward=d.reward;
     if(d.cost>0)S[k].cost=d.cost;
     if(d.costUpdatedAt>0)S[k].costUpdatedAt=d.costUpdatedAt;
